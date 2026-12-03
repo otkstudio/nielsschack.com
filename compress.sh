@@ -4,7 +4,7 @@
 #   ./compress.sh <project> [--force]
 #
 # Reads   src/<project>/*      stills (png jpg tif heic webp) and films (mov mp4), in name order
-# Writes  media/<project>/     and prints a <details> block to paste into index.html
+# Writes  content/<project>/    and prints a <details> block to paste into index.html
 #
 # An authoring tool, not a build step: the output is committed, the HTML is written by hand.
 # Run one at a time. After changing which asset is first on the page, run ./first_paint.py.
@@ -38,7 +38,7 @@ SRGB="/System/Library/ColorSync/Profiles/sRGB Profile.icc"
 # ── Arguments ───────────────────────────────────────────────────────────────────
 [[ $# -ge 1 ]] || { echo "usage: ./compress.sh <project> [--force]" >&2; exit 1; }
 PROJECT="$1"; FORCE="${2:-}"
-SRC="src/$PROJECT"; OUT="media/$PROJECT"
+SRC="src/$PROJECT"; OUT="content/$PROJECT"
 [[ -d "$SRC" ]] || { echo "no such folder: $SRC" >&2; exit 1; }
 command -v magick >/dev/null && command -v ffmpeg >/dev/null || { echo "needs: brew install imagemagick ffmpeg" >&2; exit 1; }
 mkdir -p "$OUT"
