@@ -1,0 +1,6 @@
+originals
+interim/
+src/
+.DS_Store
+*.part.mp4
+*.part.avif
