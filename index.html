@@ -246,7 +246,7 @@ img, video { flex: none }
 <details name="p">
 <summary>Goodbye Horses</summary>
 <div>
-  <video muted loop playsinline preload="none" poster="content/goodbye_horses/goodbye_horses_1080p-poster.avif" width="853" height="480" loading="lazy" src="content/goodbye_horses/goodbye_horses_1080p.mp4" data-sound="content/audio/goodbye_horses_1080p.m4a"></video>
+  <video muted loop playsinline preload="none" poster="content/goodbye_horses/goodbye_horses_1080p-poster.avif" width="853" height="480" loading="lazy" src="content/goodbye_horses/goodbye_horses_1080p.mp4" data-start="604" data-end="741" data-sound="content/audio/goodbye_horses_1080p.m4a"></video>
   <img src="content/goodbye_horses/film_niels_schack-480.avif" srcset="content/goodbye_horses/film_niels_schack-480.avif 382w, content/goodbye_horses/film_niels_schack-720.avif 573w, content/goodbye_horses/film_niels_schack-960.avif 764w" sizes="(max-width:398px) calc(100vw - 16px), 382px" width="382" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
   <img src="content/goodbye_horses/goodbye_horses_re_my_barreyat-480.avif" srcset="content/goodbye_horses/goodbye_horses_re_my_barreyat-480.avif 978w" sizes="(max-width:994px) calc(100vw - 16px), 978px" width="978" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
   <img src="content/goodbye_horses/natura_fuji_372_animal_market_hd-480.avif" srcset="content/goodbye_horses/natura_fuji_372_animal_market_hd-480.avif 613w, content/goodbye_horses/natura_fuji_372_animal_market_hd-720.avif 920w, content/goodbye_horses/natura_fuji_372_animal_market_hd-960.avif 1226w" sizes="(max-width:629px) calc(100vw - 16px), 613px" width="613" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
@@ -570,6 +570,12 @@ img, video { flex: none }
 // because of preload="none", fetches nothing again. toggle does not bubble, hence capture.
 const films = (project, act) => project.querySelectorAll("video").forEach(act);
 addEventListener("toggle", (e) => films(e.target, (v) => (e.target.open ? v.play() : v.load())), true);
+// A film with data-start and data-end only shows that part, looped (in the row and full screen).
+const clip = (v, start, end) => {
+  v.addEventListener("loadedmetadata", () => { if (v.currentTime < start) v.currentTime = start; });
+  v.addEventListener("timeupdate", () => { if (v.currentTime < start - 1 || v.currentTime >= end) v.currentTime = start; });
+};
+document.querySelectorAll("details video[data-start]").forEach((v) => clip(v, +v.dataset.start, +v.dataset.end));
 films(document.querySelector("details[open]"), (v) => v.play());
 // Phones (868px and narrower): each project's first photo or film fills the screen's width,
 // and the rest of its row takes the same height. Computers keep the 480px rows.
@@ -597,6 +603,8 @@ const dialog = document.querySelector("dialog"), big = dialog.querySelector("vid
 sound.loop = true;
 document.querySelectorAll("details video").forEach((v) => v.addEventListener("click", () => {
   big.src = v.currentSrc || v.src;
+  big.dataset.start = v.dataset.start || "";
+  big.dataset.end = v.dataset.end || "";
   big.currentTime = v.currentTime;
   big.muted = true;
   dialog.className = "";
@@ -604,7 +612,9 @@ document.querySelectorAll("details video").forEach((v) => v.addEventListener("cl
   big.play();
   if (v.dataset.sound) { sound.src = v.dataset.sound; sound.currentTime = v.currentTime; sound.play(); }
 }));
+big.addEventListener("loadedmetadata", () => { if (big.dataset.end && big.currentTime < +big.dataset.start) big.currentTime = +big.dataset.start; });
 big.addEventListener("timeupdate", () => {
+  if (big.dataset.end && (big.currentTime < +big.dataset.start - 1 || big.currentTime >= +big.dataset.end)) big.currentTime = +big.dataset.start;
   if (sound.src && Math.abs(sound.currentTime - big.currentTime) > 0.25) sound.currentTime = big.currentTime;
 });
 // Paintings and Photography: a click opens the photo full screen, at its largest size.
