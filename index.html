@@ -12,10 +12,12 @@
    Assets are sized by their width and height attributes, so nothing moves when one loads.
    The height attribute is the height of an open project, the same for every photo and
    film: a row wider than the screen is swiped through, never shrunk to fit. */
-/* Futura, as on every Mac and iPhone. Elsewhere Jost, a free Futura revival, from
-   content/fonts (OFL licence beside it); fetched only where Futura is missing. */
-@font-face { font-family: Jost; src: url(content/fonts/jost-500.woff) format("woff"); font-weight: 500; font-display: swap }
-html { font-family: Futura, Jost, sans-serif; font-weight: 500; -webkit-user-select: none; user-select: none }
+/* Jost, a free Futura revival, from content/fonts (OFL licence beside it): Light for the
+   projects, Thin for the name, the title, the email and back. */
+@font-face { font-family: Jost; src: url(content/fonts/jost-300.woff) format("woff"); font-weight: 300; font-display: swap }
+@font-face { font-family: Jost; src: url(content/fonts/jost-200.woff) format("woff"); font-weight: 200; font-display: swap }
+html { font-family: Jost, Futura, sans-serif; font-weight: 300; -webkit-user-select: none; user-select: none }
+html h1, html p, html body > a, html dialog button, html dialog a { font-weight: 200 }
 h1, p { font: inherit; margin: 0 }
 p { margin-bottom: 1em }
 summary { cursor: pointer }
