@@ -46,8 +46,6 @@ dialog img { display: none }
 dialog.still img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: contain }
 dialog.still video { display: none }
 .big img { cursor: pointer }
-/* A film with black bars in its file (data-wide) is shown cropped to the picture, here and full screen. */
-dialog.wide video { flex: none; margin: auto 0; height: auto; aspect-ratio: 960 / 396; max-height: 100%; object-fit: cover }
 div { display: flex; align-items: start; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 8px -8px; padding: 0 8px }
 img, video { flex: none }
 /* A photo shown cropped: the frame is the visible part, the photo inside it is offset. */
@@ -244,7 +242,7 @@ img, video { flex: none }
 <details name="p">
 <summary>Goodbye Horses</summary>
 <div>
-  <video muted loop playsinline preload="none" poster="content/goodbye_horses/goodbye_horses_1080p-poster.avif" width="1164" height="480" style="object-fit:cover" data-wide loading="lazy" src="content/goodbye_horses/goodbye_horses_1080p.mp4" data-start="604" data-end="741" data-sound="content/audio/goodbye_horses_1080p.m4a"></video>
+  <video muted loop playsinline preload="none" poster="content/goodbye_horses/goodbye_horses_1080p-poster.avif" width="853" height="480" loading="lazy" src="content/goodbye_horses/goodbye_horses_1080p.mp4" data-start="604" data-end="741" data-sound="content/audio/goodbye_horses_1080p.m4a"></video>
   <img src="content/goodbye_horses/film_niels_schack-480.avif" srcset="content/goodbye_horses/film_niels_schack-480.avif 382w, content/goodbye_horses/film_niels_schack-720.avif 573w, content/goodbye_horses/film_niels_schack-960.avif 764w" sizes="(max-width:398px) calc(100vw - 16px), 382px" width="382" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
   <img src="content/goodbye_horses/goodbye_horses_re_my_barreyat-480.avif" srcset="content/goodbye_horses/goodbye_horses_re_my_barreyat-480.avif 978w" sizes="(max-width:994px) calc(100vw - 16px), 978px" width="978" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
   <img src="content/goodbye_horses/natura_fuji_372_animal_market_hd-480.avif" srcset="content/goodbye_horses/natura_fuji_372_animal_market_hd-480.avif 613w, content/goodbye_horses/natura_fuji_372_animal_market_hd-720.avif 920w, content/goodbye_horses/natura_fuji_372_animal_market_hd-960.avif 1226w" sizes="(max-width:629px) calc(100vw - 16px), 613px" width="613" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
@@ -605,7 +603,7 @@ document.querySelectorAll("details video").forEach((v) => v.addEventListener("cl
   big.dataset.end = v.dataset.end || "";
   big.currentTime = v.currentTime;
   big.muted = true;
-  dialog.className = "wide" in v.dataset ? "wide" : "";
+  dialog.className = "";
   dialog.showModal();
   big.play();
   if (v.dataset.sound) { sound.src = v.dataset.sound; sound.currentTime = v.currentTime; sound.play(); }
