@@ -54,7 +54,7 @@ img, video { flex: none }
 body > p { color: #999 }
 html p.label { margin: 2.5em 0 0 }
 /* Phones: a small grey arrow on the open project's line says the row continues to the right. */
-@media (max-width: 868px) { details[open].more > summary::after { content: "\2192"; float: right; color: #999; font-weight: 300 } }
+@media (max-width: 868px) { details[open].more > summary::after { content: "\2192"; float: right; color: #d4d4d4; font-weight: 300 } }
 </style>
 
 <h1>Niels Schack</h1>
@@ -567,7 +567,7 @@ const fit = () => {
   const phone = matchMedia("(max-width: 868px)").matches;
   document.querySelectorAll("details > div").forEach((row) => {
     // On phones only, some projects are shown smaller than the others; computers show every project at full size.
-    const s = { "Music": 0.85, "JDS Architects": 0.85, "Robert Mendoza": 0.95 }[row.parentElement.querySelector("summary").textContent] || 1;
+    const s = { "Music": 0.85, "JDS Architects": 0.72, "Robert Mendoza": 0.95 }[row.parentElement.querySelector("summary").textContent] || 1;
     const k = phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) * s : "";
     for (const el of row.children) el.style.zoom = k;
   });
@@ -634,8 +634,9 @@ dialog.addEventListener("close", () => {
   sound.pause(); sound.removeAttribute("src"); sound.load();
   still.removeAttribute("src");
 });
-// Phones: the arrow shows only when the open project has more to swipe to.
-document.querySelectorAll("details").forEach((d) => d.addEventListener("toggle", () => {
-  const r = d.querySelector("div"); d.classList.toggle("more", r.scrollWidth > r.clientWidth + 1);
-}));
+// Phones: the arrow shows while the open project has more to swipe to, and goes at the last image.
+document.querySelectorAll("details").forEach((d) => {
+  const r = d.querySelector("div"), upd = () => d.classList.toggle("more", r.scrollLeft + r.clientWidth < r.scrollWidth - 8);
+  d.addEventListener("toggle", upd); r.addEventListener("scroll", upd, { passive: true });
+});
 </script>
