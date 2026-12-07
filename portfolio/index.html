@@ -564,9 +564,9 @@ const base = (el) => {
 const fit = () => {
   const phone = matchMedia("(max-width: 868px)").matches;
   document.querySelectorAll("details > div").forEach((row) => {
-    // Music is shown 10% smaller and JDS Architects 15% smaller than the other projects, on phones and computers.
-    const s = { "Music": 0.9, "JDS Architects": 0.85 }[row.parentElement.querySelector("summary").textContent] || 1;
-    const k = phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) * s : s === 1 ? "" : s;
+    // On phones only, some projects are shown smaller than the others; computers show every project at full size.
+    const s = { "Music": 0.9, "JDS Architects": 0.85, "Robert Mendoza": 0.95 }[row.parentElement.querySelector("summary").textContent] || 1;
+    const k = phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) * s : "";
     for (const el of row.children) el.style.zoom = k;
   });
 };
