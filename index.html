@@ -32,7 +32,9 @@ dialog { box-sizing: border-box; width: 100%; height: 100%; max-width: none; max
 dialog[open] { display: flex }
 dialog::backdrop { background: #fff }
 dialog video { flex: 1; min-height: 0; width: 100%; object-fit: contain; zoom: 1; cursor: auto }
-dialog button { all: unset; font: inherit; padding-top: 1em; align-self: start; cursor: pointer }
+/* back sits where the name does, the email where it does on the page */
+dialog button { all: unset; font: inherit; padding-bottom: 1em; align-self: start; cursor: pointer }
+dialog a { padding-top: 1em; align-self: start; color: inherit; text-decoration: none }
 div { display: flex; align-items: start; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 8px -8px; padding: 0 8px }
 img, video { flex: none }
 /* A photo shown cropped: the frame is the visible part, the photo inside it is offset. */
@@ -557,7 +559,7 @@ img, video { flex: none }
 
 <a href="mailto:schack.niels@gmail.com">schack.niels@gmail.com</a>
 
-<dialog><video playsinline loop></video><button>back</button></dialog>
+<dialog><button>back</button><video playsinline loop></video><a href="mailto:schack.niels@gmail.com">schack.niels@gmail.com</a></dialog>
 
 <script>
 // The only script. HTML can open and close a project but cannot start its films or let go
