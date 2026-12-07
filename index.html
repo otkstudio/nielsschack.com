@@ -8,12 +8,14 @@
 <link rel="icon" href="data:,">
 <style>
 /* The whole stylesheet. Everything else is the browser's own: the 8px page margin, the
-   triangle, the open and closed state, and the system monospace, so no font is ever
-   fetched. The details elements share a name, so opening one closes the others.
+   triangle and the open and closed state. The details elements share a name, so opening one closes the others.
    Assets are sized by their width and height attributes, so nothing moves when one loads.
    The height attribute is the height of an open project, the same for every photo and
    film: a row wider than the screen is swiped through, never shrunk to fit. */
-html { font-family: monospace; -webkit-user-select: none; user-select: none }
+/* Futura, as on every Mac and iPhone. Elsewhere Jost, a free Futura revival, from
+   content/fonts (OFL licence beside it); fetched only where Futura is missing. */
+@font-face { font-family: Jost; src: url(content/fonts/jost-500.woff) format("woff"); font-weight: 500; font-display: swap }
+html { font-family: Futura, Jost, sans-serif; font-weight: 500; -webkit-user-select: none; user-select: none }
 h1, p { font: inherit; margin: 0 }
 p { margin-bottom: 1em }
 summary { cursor: pointer }
@@ -30,7 +32,7 @@ dialog { box-sizing: border-box; width: 100%; height: 100%; max-width: none; max
 dialog[open] { display: flex }
 dialog::backdrop { background: #fff }
 dialog video { flex: 1; min-height: 0; width: 100%; object-fit: contain; zoom: 1; cursor: auto }
-dialog button { all: unset; font-family: monospace; padding-top: 1em; align-self: start; cursor: pointer }
+dialog button { all: unset; font: inherit; padding-top: 1em; align-self: start; cursor: pointer }
 div { display: flex; align-items: start; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 8px -8px; padding: 0 8px }
 img, video { flex: none }
 /* A photo shown cropped: the frame is the visible part, the photo inside it is offset. */
