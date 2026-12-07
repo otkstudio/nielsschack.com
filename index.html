@@ -581,7 +581,9 @@ const base = (el) => {
 const fit = () => {
   const phone = matchMedia("(max-width: 868px)").matches;
   document.querySelectorAll("details > div").forEach((row) => {
-    const k = phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) : "";
+    // Music is shown 10% smaller than the other projects, on phones and computers.
+    const s = row.parentElement.querySelector("summary").textContent === "Music" ? 0.9 : 1;
+    const k = phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) * s : s === 1 ? "" : s;
     for (const el of row.children) el.style.zoom = k;
   });
 };
