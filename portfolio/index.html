@@ -229,7 +229,7 @@ img, video { flex: none }
 <details name="p">
 <summary>Goodbye Horses</summary>
 <div>
-  <video muted loop playsinline preload="none" poster="content/goodbye_horses/goodbye_horses_1080p-poster.avif" width="853" height="480" loading="lazy" src="content/goodbye_horses/goodbye_horses_1080p.mp4" data-start="604" data-end="741" data-sound="content/audio/goodbye_horses_1080p.m4a"></video>
+  <video muted loop playsinline preload="none" poster="content/goodbye_horses/goodbye_horses_1080p-poster.avif" width="853" height="480" loading="lazy" src="content/goodbye_horses/goodbye_horses_1080p.mp4" data-start="663" data-end="1209" data-sound="content/audio/goodbye_horses_1080p.m4a"></video>
   <img src="content/goodbye_horses/film_niels_schack-480.avif" srcset="content/goodbye_horses/film_niels_schack-480.avif 382w, content/goodbye_horses/film_niels_schack-720.avif 573w, content/goodbye_horses/film_niels_schack-960.avif 764w" sizes="(max-width:398px) calc(100vw - 16px), 382px" width="382" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
   <img src="content/goodbye_horses/goodbye_horses_re_my_barreyat-480.avif" srcset="content/goodbye_horses/goodbye_horses_re_my_barreyat-480.avif 978w" sizes="(max-width:994px) calc(100vw - 16px), 978px" width="978" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
   <img src="content/goodbye_horses/natura_fuji_372_animal_market_hd-480.avif" srcset="content/goodbye_horses/natura_fuji_372_animal_market_hd-480.avif 613w, content/goodbye_horses/natura_fuji_372_animal_market_hd-720.avif 920w, content/goodbye_horses/natura_fuji_372_animal_market_hd-960.avif 1226w" sizes="(max-width:629px) calc(100vw - 16px), 613px" width="613" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
@@ -593,13 +593,19 @@ document.querySelectorAll("details video").forEach((v) => v.addEventListener("cl
   dialog.className = "";
   dialog.showModal();
   big.play();
-  if (v.dataset.sound) { sound.src = v.dataset.sound; sound.currentTime = v.currentTime; sound.play(); }
+  // The sound starts with the click (phones only allow it then), then waits for the picture.
+  if (v.dataset.sound) { sound.src = v.dataset.sound; sound.currentTime = big.currentTime; sound.play(); }
 }));
 big.addEventListener("loadedmetadata", () => { if (big.dataset.end && big.currentTime < +big.dataset.start) big.currentTime = +big.dataset.start; });
 big.addEventListener("timeupdate", () => {
   if (big.dataset.end && (big.currentTime < +big.dataset.start - 1 || big.currentTime >= +big.dataset.end)) big.currentTime = +big.dataset.start;
-  if (sound.src && Math.abs(sound.currentTime - big.currentTime) > 0.25) sound.currentTime = big.currentTime;
+  if (sound.src && !sound.paused && !sound.seeking && Math.abs(sound.currentTime - big.currentTime) > 0.4) sound.currentTime = big.currentTime;
 });
+// While the film is still loading the sound pauses, and it picks up in step once the film
+// plays: on a phone the first opening loads the film from scratch, and the sound used to
+// race ahead and keep jumping back.
+big.addEventListener("waiting", () => { if (sound.src) sound.pause(); });
+big.addEventListener("playing", () => { if (sound.src) { sound.currentTime = big.currentTime; sound.play(); } });
 // Paintings and Photography: a click opens the photo full screen, at its largest size.
 const still = dialog.querySelector("dialog img");
 document.querySelectorAll("details").forEach((d) => {
