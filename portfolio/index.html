@@ -55,6 +55,10 @@ body > p { color: #999 }
 html p.label { margin: 2.5em 0 0 }
 /* Phones: a small grey arrow on the open project's line says the row continues to the right. */
 @media (max-width: 868px) { details[open].more > summary::after { content: "\2192"; float: right; color: #d4d4d4; font-weight: 300 } }
+/* Full screen photos: a light grey arrow at the bottom right shows you can go to the next one. */
+dialog .nx { display: none; position: absolute; right: 8px; bottom: 8px; padding-top: 1em; color: #d4d4d4; cursor: pointer }
+dialog .nx::after { content: "\2192" }
+dialog.still.many .nx { display: block }
 </style>
 
 <h1>Niels Schack</h1>
@@ -251,7 +255,7 @@ html p.label { margin: 2.5em 0 0 }
 <div>
   <img src="content/painting/une_apne_e_a_deux-480.avif" srcset="content/painting/une_apne_e_a_deux-480.avif 573w" sizes="(max-width:589px) calc(100vw - 16px), 573px" width="561" height="480" style="width:561.4px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/dscf1240w-480.avif" srcset="content/painting/dscf1240w-480.avif 843w, content/painting/dscf1240w-720.avif 1265w, content/painting/dscf1240w-960.avif 1687w" sizes="(max-width:859px) calc(100vw - 16px), 843px" width="843" height="480" alt="Painting" loading="lazy" decoding="async">
-  <img src="content/painting/img_0855-480.avif" srcset="content/painting/img_0855-480.avif 640w, content/painting/img_0855-720.avif 960w, content/painting/img_0855-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Painting" loading="lazy" decoding="async">
+  <img src="content/painting/rhino_painting-960.avif" srcset="content/painting/rhino_painting-960.avif 1284w" sizes="(max-width:658px) calc(100vw - 16px), 642px" width="642" height="480" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/img_3031-480.avif" srcset="content/painting/img_3031-480.avif 384w, content/painting/img_3031-720.avif 576w, content/painting/img_3031-960.avif 768w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/img_3032-480.avif" srcset="content/painting/img_3032-480.avif 384w, content/painting/img_3032-720.avif 576w, content/painting/img_3032-960.avif 768w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/img_3582-480.avif" srcset="content/painting/img_3582-480.avif 480w, content/painting/img_3582-720.avif 720w, content/painting/img_3582-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Painting" loading="lazy" decoding="async">
@@ -611,7 +615,7 @@ document.querySelectorAll("details").forEach((d) => {
   const imgs = [...d.querySelectorAll("div img")];
   imgs.forEach((i) => i.addEventListener("click", () => {
     stills = imgs; show(imgs.indexOf(i));
-    dialog.className = "still";
+    dialog.className = imgs.length > 1 ? "still many" : "still";
     dialog.showModal();
   }));
 });
@@ -624,10 +628,18 @@ function show(n) {
 }
 dialog.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
 dialog.addEventListener("touchend", (e) => {
-  if (x0 === null || dialog.className !== "still") return;
+  if (x0 === null || !dialog.classList.contains("still")) return;
   const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
   if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
 }, { passive: true });
+// The arrow (or the arrow keys on a computer) also goes to the next photo.
+const nx = document.createElement("span"); nx.className = "nx"; dialog.append(nx);
+nx.addEventListener("click", () => show(at + 1));
+addEventListener("keydown", (e) => {
+  if (!dialog.open || !dialog.classList.contains("still")) return;
+  if (e.key === "ArrowRight") show(at + 1);
+  if (e.key === "ArrowLeft") show(at - 1);
+});
 dialog.querySelector("button").addEventListener("click", () => dialog.close());
 dialog.addEventListener("close", () => {
   big.pause(); big.removeAttribute("src"); big.load();
