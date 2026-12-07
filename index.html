@@ -38,6 +38,11 @@ dialog video { flex: 1; min-height: 0; width: 100%; object-fit: contain; zoom: 1
 /* back sits where the name does, the email where it does on the page */
 dialog button { all: unset; font: inherit; padding-bottom: 1em; align-self: start; cursor: pointer }
 dialog a { padding-top: 1em; align-self: start; color: inherit; text-decoration: none }
+/* Paintings and photographs open full screen too: the dialog shows either the film or the still */
+dialog img { display: none }
+dialog.still img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: contain }
+dialog.still video { display: none }
+.big img { cursor: pointer }
 div { display: flex; align-items: start; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 8px -8px; padding: 0 8px }
 img, video { flex: none }
 /* A photo shown cropped: the frame is the visible part, the photo inside it is offset. */
@@ -265,6 +270,7 @@ img, video { flex: none }
 <details name="p">
 <summary>Painting</summary>
 <div>
+  <img src="content/painting/une_apne_e_a_deux-480.avif" srcset="content/painting/une_apne_e_a_deux-480.avif 573w" sizes="(max-width:589px) calc(100vw - 16px), 573px" width="561" height="480" style="width:561.4px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/dscf1240w-480.avif" srcset="content/painting/dscf1240w-480.avif 843w, content/painting/dscf1240w-720.avif 1265w, content/painting/dscf1240w-960.avif 1687w" sizes="(max-width:859px) calc(100vw - 16px), 843px" width="843" height="480" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/img_0855-480.avif" srcset="content/painting/img_0855-480.avif 640w, content/painting/img_0855-720.avif 960w, content/painting/img_0855-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/img_3031-480.avif" srcset="content/painting/img_3031-480.avif 384w, content/painting/img_3031-720.avif 576w, content/painting/img_3031-960.avif 768w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Painting" loading="lazy" decoding="async">
@@ -281,7 +287,6 @@ img, video { flex: none }
   <img src="content/painting/la_dame_de_carreau-480.avif" srcset="content/painting/la_dame_de_carreau-480.avif 382w" sizes="(max-width:398px) calc(100vw - 16px), 382px" width="394" height="480" style="width:394.2px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/la_promenade-480.avif" srcset="content/painting/la_promenade-480.avif 376w" sizes="(max-width:392px) calc(100vw - 16px), 376px" width="389" height="480" style="width:389.0px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/un_tigre_a_bon_port-480.avif" srcset="content/painting/un_tigre_a_bon_port-480.avif 477w" sizes="(max-width:493px) calc(100vw - 16px), 477px" width="477" height="480" style="width:477.4px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
-  <img src="content/painting/une_apne_e_a_deux-480.avif" srcset="content/painting/une_apne_e_a_deux-480.avif 573w" sizes="(max-width:589px) calc(100vw - 16px), 573px" width="561" height="480" style="width:561.4px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/une_halte_dans_l_anitchambre-480.avif" srcset="content/painting/une_halte_dans_l_anitchambre-480.avif 375w" sizes="(max-width:391px) calc(100vw - 16px), 375px" width="388" height="480" style="width:388.1px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/une_pause_pour_les_dieux-480.avif" srcset="content/painting/une_pause_pour_les_dieux-480.avif 486w" sizes="(max-width:502px) calc(100vw - 16px), 486px" width="485" height="480" style="width:485.2px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
 </div>
@@ -556,7 +561,7 @@ img, video { flex: none }
 
 <a href="mailto:schack.niels@gmail.com">schack.niels@gmail.com</a>
 
-<dialog><button>Back</button><video playsinline loop></video><a href="mailto:schack.niels@gmail.com">schack.niels@gmail.com</a></dialog>
+<dialog><button>Back</button><video playsinline loop></video><img alt=""><a href="mailto:schack.niels@gmail.com">schack.niels@gmail.com</a></dialog>
 
 <script>
 // The only script. HTML can open and close a project but cannot start its films or let go
@@ -592,6 +597,7 @@ document.querySelectorAll("details video").forEach((v) => v.addEventListener("cl
   big.src = v.currentSrc || v.src;
   big.currentTime = v.currentTime;
   big.muted = true;
+  dialog.className = "";
   dialog.showModal();
   big.play();
   if (v.dataset.sound) { sound.src = v.dataset.sound; sound.currentTime = v.currentTime; sound.play(); }
@@ -599,9 +605,22 @@ document.querySelectorAll("details video").forEach((v) => v.addEventListener("cl
 big.addEventListener("timeupdate", () => {
   if (sound.src && Math.abs(sound.currentTime - big.currentTime) > 0.25) sound.currentTime = big.currentTime;
 });
+// Paintings and Photography: a click opens the photo full screen, at its largest size.
+const still = dialog.querySelector("dialog img");
+document.querySelectorAll("details").forEach((d) => {
+  if (!["Painting", "Photography"].includes(d.querySelector("summary").textContent)) return;
+  d.classList.add("big");
+  d.querySelectorAll("div img").forEach((i) => i.addEventListener("click", () => {
+    const sizes = i.srcset.split(",").map((c) => c.trim().split(" ")[0]);
+    still.src = sizes[sizes.length - 1] || i.src;
+    dialog.className = "still";
+    dialog.showModal();
+  }));
+});
 dialog.querySelector("button").addEventListener("click", () => dialog.close());
 dialog.addEventListener("close", () => {
   big.pause(); big.removeAttribute("src"); big.load();
   sound.pause(); sound.removeAttribute("src"); sound.load();
+  still.removeAttribute("src");
 });
 </script>
