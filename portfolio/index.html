@@ -61,7 +61,7 @@ html p.label { margin: 2.5em 0 0 }
 <!-- A project is one details element. The first asset on the page is the only one fetched
      eagerly; ./first_paint.py sets that up. -->
 
-<details name="p" open>
+<details name="p">
 <summary>Timisola Shasanya SS27</summary>
 <div>
   <video muted loop playsinline preload="none" poster="content/timisola_shasanya/ss27_site_film-poster.avif" width="853" height="480" loading="lazy" src="content/row/ss27_site_film-row.mp4" data-full="content/timisola_shasanya/ss27_site_film.mp4" data-sound="content/audio/ss27_site_film.m4a"></video>
@@ -553,7 +553,7 @@ const clip = (v, start, end) => {
   v.addEventListener("timeupdate", () => { if (v.currentTime < start - 1 || v.currentTime >= end) v.currentTime = start; });
 };
 document.querySelectorAll("details video[data-start]").forEach((v) => clip(v, +v.dataset.start, +v.dataset.end));
-films(document.querySelector("details[open]"), (v) => v.play());
+if (document.querySelector("details[open]")) films(document.querySelector("details[open]"), (v) => v.play());
 // Phones (868px and narrower): each project's first photo or film fills the screen's width,
 // and the rest of its row takes the same height. Computers keep the 480px rows.
 const base = (el) => {
