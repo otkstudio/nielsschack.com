@@ -50,6 +50,8 @@ img, video { flex: none }
 /* "Art Director" and the "Personal" label in grey; personal work after a pause. */
 body > p { color: #999 }
 html p.label { margin: 2.5em 0 0 }
+/* Phones: a small grey arrow on the open project's line says the row continues to the right. */
+@media (max-width: 868px) { details[open].more > summary::after { content: "\2192"; float: right; color: #999; font-weight: 300 } }
 </style>
 
 <h1>Niels Schack</h1>
@@ -645,4 +647,8 @@ dialog.addEventListener("close", () => {
   sound.pause(); sound.removeAttribute("src"); sound.load();
   still.removeAttribute("src");
 });
+// Phones: the arrow shows only when the open project has more to swipe to.
+document.querySelectorAll("details").forEach((d) => d.addEventListener("toggle", () => {
+  const r = d.querySelector("div"); d.classList.toggle("more", r.scrollWidth > r.clientWidth + 1);
+}));
 </script>
