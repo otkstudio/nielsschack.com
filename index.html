@@ -43,6 +43,8 @@ dialog img { display: none }
 dialog.still img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: contain }
 dialog.still video { display: none }
 .big img { cursor: pointer }
+/* A film with black bars in its file (data-wide) is shown cropped to the picture, here and full screen. */
+dialog.wide video { flex: none; margin: auto 0; height: auto; aspect-ratio: 960 / 396; max-height: 100%; object-fit: cover }
 div { display: flex; align-items: start; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 8px -8px; padding: 0 8px }
 img, video { flex: none }
 /* A photo shown cropped: the frame is the visible part, the photo inside it is offset. */
@@ -127,7 +129,6 @@ img, video { flex: none }
   <img src="content/oakley/willemjones_photo_shared_by_truecolor_on_november_20_2026_tagging_w-480.avif" srcset="content/oakley/willemjones_photo_shared_by_truecolor_on_november_20_2026_tagging_w-480.avif 718w, content/oakley/willemjones_photo_shared_by_truecolor_on_november_20_2026_tagging_w-720.avif 1077w" sizes="(max-width:734px) calc(100vw - 16px), 718px" width="718" height="480" alt="Oakley" loading="lazy" decoding="async">
   <img src="content/oakley/favs_tatutoivanen_3-480.avif" srcset="content/oakley/favs_tatutoivanen_3-480.avif 320w, content/oakley/favs_tatutoivanen_3-720.avif 480w, content/oakley/favs_tatutoivanen_3-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Oakley" loading="lazy" decoding="async">
   <img src="content/oakley/favs_tatutoivanen_6-480.avif" srcset="content/oakley/favs_tatutoivanen_6-480.avif 320w, content/oakley/favs_tatutoivanen_6-720.avif 480w, content/oakley/favs_tatutoivanen_6-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Oakley" loading="lazy" decoding="async">
-  <img src="content/oakley/favs_tatutoivanen_9-480.avif" srcset="content/oakley/favs_tatutoivanen_9-480.avif 320w, content/oakley/favs_tatutoivanen_9-720.avif 480w, content/oakley/favs_tatutoivanen_9-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Oakley" loading="lazy" decoding="async">
   <img src="content/oakley/favs_tatutoivanen-480.avif" srcset="content/oakley/favs_tatutoivanen-480.avif 720w, content/oakley/favs_tatutoivanen-720.avif 1080w, content/oakley/favs_tatutoivanen-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Oakley" loading="lazy" decoding="async">
 </div>
 </details>
@@ -246,7 +247,7 @@ img, video { flex: none }
 <details name="p">
 <summary>Goodbye Horses</summary>
 <div>
-  <video muted loop playsinline preload="none" poster="content/goodbye_horses/goodbye_horses_1080p-poster.avif" width="853" height="480" loading="lazy" src="content/goodbye_horses/goodbye_horses_1080p.mp4" data-start="604" data-end="741" data-sound="content/audio/goodbye_horses_1080p.m4a"></video>
+  <video muted loop playsinline preload="none" poster="content/goodbye_horses/goodbye_horses_1080p-poster.avif" width="1164" height="480" style="object-fit:cover" data-wide loading="lazy" src="content/goodbye_horses/goodbye_horses_1080p.mp4" data-start="604" data-end="741" data-sound="content/audio/goodbye_horses_1080p.m4a"></video>
   <img src="content/goodbye_horses/film_niels_schack-480.avif" srcset="content/goodbye_horses/film_niels_schack-480.avif 382w, content/goodbye_horses/film_niels_schack-720.avif 573w, content/goodbye_horses/film_niels_schack-960.avif 764w" sizes="(max-width:398px) calc(100vw - 16px), 382px" width="382" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
   <img src="content/goodbye_horses/goodbye_horses_re_my_barreyat-480.avif" srcset="content/goodbye_horses/goodbye_horses_re_my_barreyat-480.avif 978w" sizes="(max-width:994px) calc(100vw - 16px), 978px" width="978" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
   <img src="content/goodbye_horses/natura_fuji_372_animal_market_hd-480.avif" srcset="content/goodbye_horses/natura_fuji_372_animal_market_hd-480.avif 613w, content/goodbye_horses/natura_fuji_372_animal_market_hd-720.avif 920w, content/goodbye_horses/natura_fuji_372_animal_market_hd-960.avif 1226w" sizes="(max-width:629px) calc(100vw - 16px), 613px" width="613" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
@@ -607,7 +608,7 @@ document.querySelectorAll("details video").forEach((v) => v.addEventListener("cl
   big.dataset.end = v.dataset.end || "";
   big.currentTime = v.currentTime;
   big.muted = true;
-  dialog.className = "";
+  dialog.className = "wide" in v.dataset ? "wide" : "";
   dialog.showModal();
   big.play();
   if (v.dataset.sound) { sound.src = v.dataset.sound; sound.currentTime = v.currentTime; sound.play(); }
