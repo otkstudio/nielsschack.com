@@ -21,7 +21,16 @@ summary { cursor: pointer }
    window tall, and the link's auto margin takes whatever space is left, so on a long page
    it follows the list and never covers the work. */
 body { display: flex; flex-direction: column; min-height: calc(100svh - 16px) }
-a { margin-top: auto; padding-top: 1em; align-self: start; color: inherit; text-decoration: none }
+body > a { margin-top: auto; padding-top: 1em; align-self: start; color: inherit; text-decoration: none }
+/* Music photos link to Spotify, with no sign of it beyond the pointer. */
+div > a { flex: none; line-height: 0 }
+/* A film opens full screen on click, sound on, with "back" where the email sits. */
+details video { cursor: pointer }
+dialog { box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 8px; border: 0; background: #fff; flex-direction: column }
+dialog[open] { display: flex }
+dialog::backdrop { background: #fff }
+dialog video { flex: 1; min-height: 0; width: 100%; object-fit: contain; zoom: 1; cursor: auto }
+dialog button { all: unset; font-family: monospace; padding-top: 1em; align-self: start; cursor: pointer }
 div { display: flex; align-items: start; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 8px -8px; padding: 0 8px }
 img, video { flex: none }
 /* A photo shown cropped: the frame is the visible part, the photo inside it is offset. */
@@ -324,11 +333,11 @@ img, video { flex: none }
 <details name="p">
 <summary>Music</summary>
 <div>
-  <img src="content/music/niels_schack_albums_chansons_concerts_deezer-480.avif" srcset="content/music/niels_schack_albums_chansons_concerts_deezer-480.avif 480w, content/music/niels_schack_albums_chansons_concerts_deezer-720.avif 720w, content/music/niels_schack_albums_chansons_concerts_deezer-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Music" loading="lazy" decoding="async">
-  <img src="content/music/niels_schack_albums_songs_concerts_deezer_3-480.avif" srcset="content/music/niels_schack_albums_songs_concerts_deezer_3-480.avif 480w, content/music/niels_schack_albums_songs_concerts_deezer_3-720.avif 720w, content/music/niels_schack_albums_songs_concerts_deezer_3-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Music" loading="lazy" decoding="async">
-  <img src="content/music/niels_schack_albums_songs_concerts_deezer-480.avif" srcset="content/music/niels_schack_albums_songs_concerts_deezer-480.avif 480w, content/music/niels_schack_albums_songs_concerts_deezer-720.avif 720w, content/music/niels_schack_albums_songs_concerts_deezer-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Music" loading="lazy" decoding="async">
+  <a href="https://open.spotify.com/artist/3OKemcnj5vE83dE29cd7Ma" target="_blank" rel="noopener"><img src="content/music/niels_schack_albums_chansons_concerts_deezer-480.avif" srcset="content/music/niels_schack_albums_chansons_concerts_deezer-480.avif 480w, content/music/niels_schack_albums_chansons_concerts_deezer-720.avif 720w, content/music/niels_schack_albums_chansons_concerts_deezer-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Music" loading="lazy" decoding="async"></a>
+  <a href="https://open.spotify.com/artist/3OKemcnj5vE83dE29cd7Ma" target="_blank" rel="noopener"><img src="content/music/niels_schack_albums_songs_concerts_deezer_3-480.avif" srcset="content/music/niels_schack_albums_songs_concerts_deezer_3-480.avif 480w, content/music/niels_schack_albums_songs_concerts_deezer_3-720.avif 720w, content/music/niels_schack_albums_songs_concerts_deezer_3-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Music" loading="lazy" decoding="async"></a>
+  <a href="https://open.spotify.com/artist/3OKemcnj5vE83dE29cd7Ma" target="_blank" rel="noopener"><img src="content/music/niels_schack_albums_songs_concerts_deezer-480.avif" srcset="content/music/niels_schack_albums_songs_concerts_deezer-480.avif 480w, content/music/niels_schack_albums_songs_concerts_deezer-720.avif 720w, content/music/niels_schack_albums_songs_concerts_deezer-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Music" loading="lazy" decoding="async"></a>
   <video muted loop playsinline preload="none" poster="content/music/niels_april_horizontal-poster.avif" width="853" height="480" loading="lazy" src="content/music/niels_april_horizontal.mp4"></video>
-  <img src="content/music/premiere_skyline_by_niels_schack_robin_watine-480.avif" srcset="content/music/premiere_skyline_by_niels_schack_robin_watine-480.avif 658w, content/music/premiere_skyline_by_niels_schack_robin_watine-720.avif 987w, content/music/premiere_skyline_by_niels_schack_robin_watine-960.avif 1316w" sizes="(max-width:674px) calc(100vw - 16px), 658px" width="658" height="480" alt="Music" loading="lazy" decoding="async">
+  <a href="https://open.spotify.com/artist/3OKemcnj5vE83dE29cd7Ma" target="_blank" rel="noopener"><img src="content/music/premiere_skyline_by_niels_schack_robin_watine-480.avif" srcset="content/music/premiere_skyline_by_niels_schack_robin_watine-480.avif 658w, content/music/premiere_skyline_by_niels_schack_robin_watine-720.avif 987w, content/music/premiere_skyline_by_niels_schack_robin_watine-960.avif 1316w" sizes="(max-width:674px) calc(100vw - 16px), 658px" width="658" height="480" alt="Music" loading="lazy" decoding="async"></a>
   <video muted loop playsinline preload="none" poster="content/music/teaser_insta_2_29_avril_b-poster.avif" width="270" height="480" loading="lazy" src="content/music/teaser_insta_2_29_avril_b.mp4"></video>
 </div>
 </details>
@@ -552,6 +561,8 @@ img, video { flex: none }
 
 <a href="mailto:schack.niels@gmail.com">schack.niels@gmail.com</a>
 
+<dialog><video playsinline loop></video><button>back</button></dialog>
+
 <script>
 // The only script. HTML can open and close a project but cannot start its films or let go
 // of them. Films carry preload="none", so a closed project fetches nothing. Opening one
@@ -560,4 +571,15 @@ img, video { flex: none }
 const films = (project, act) => project.querySelectorAll("video").forEach(act);
 addEventListener("toggle", (e) => films(e.target, (v) => (e.target.open ? v.play() : v.load())), true);
 films(document.querySelector("details[open]"), (v) => v.play());
+// Clicking a film opens it full screen in the dialog, with sound, from where it was;
+// back (or Escape) closes it and lets go of the stream.
+const dialog = document.querySelector("dialog"), big = dialog.querySelector("video");
+document.querySelectorAll("details video").forEach((v) => v.addEventListener("click", () => {
+  big.src = v.currentSrc || v.src;
+  big.currentTime = v.currentTime;
+  dialog.showModal();
+  big.play();
+}));
+dialog.querySelector("button").addEventListener("click", () => dialog.close());
+dialog.addEventListener("close", () => { big.pause(); big.removeAttribute("src"); big.load(); });
 </script>
