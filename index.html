@@ -56,6 +56,7 @@ html p.label { margin: 2.5em 0 0 }
 dialog .nx { display: none; position: absolute; right: 8px; bottom: 8px; padding-top: 1em; color: #d4d4d4; cursor: pointer }
 dialog .nx::after { content: "\2192" }
 dialog.many .nx { display: block }
+details > div img { cursor: pointer }
 </style>
 
 <h1>Niels Schack</h1>
@@ -678,6 +679,16 @@ addEventListener("keydown", (e) => {
   if (!dialog.open) return;
   if (e.key === "ArrowRight") show(at + 1);
   if (e.key === "ArrowLeft") show(at - 1);
+});
+// Every other photo opens full screen too, with its project's films and photos one swipe away
+// (the Music photos keep their link to Spotify).
+document.querySelectorAll("details > div img").forEach((i) => {
+  if (i.closest("a") || i.closest(".big")) return;
+  i.addEventListener("click", () => {
+    stills = [...i.closest("div").children].map(media).filter(Boolean);
+    show(stills.indexOf(i));
+    dialog.showModal();
+  });
 });
 dialog.querySelector("button").addEventListener("click", () => dialog.close());
 dialog.addEventListener("close", () => {
