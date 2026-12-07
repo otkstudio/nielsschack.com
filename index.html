@@ -42,8 +42,6 @@ div { display: flex; align-items: start; gap: 8px; overflow-x: auto; scrollbar-w
 img, video { flex: none }
 /* A photo shown cropped: the frame is the visible part, the photo inside it is offset. */
 .crop { flex: none; overflow: hidden; width: 341px; height: 480px }
-/* Phones (868px and narrower): every photo and film is shown 15% smaller. */
-@media (max-width: 868px) { img, video, .crop { zoom: 0.85 } .crop img { zoom: 1 } }
 </style>
 
 <h1>Niels Schack</h1>
@@ -572,6 +570,22 @@ img, video { flex: none }
 const films = (project, act) => project.querySelectorAll("video").forEach(act);
 addEventListener("toggle", (e) => films(e.target, (v) => (e.target.open ? v.play() : v.load())), true);
 films(document.querySelector("details[open]"), (v) => v.play());
+// Phones (868px and narrower): each project's first photo or film fills the screen's width,
+// and the rest of its row takes the same height. Computers keep the 480px rows.
+const base = (el) => {
+  if (el.matches("a")) el = el.firstElementChild;
+  if (el.classList.contains("crop")) return parseFloat(el.style.width) || 341;
+  return parseFloat(el.style.width) || +el.getAttribute("width");
+};
+const fit = () => {
+  const phone = matchMedia("(max-width: 868px)").matches;
+  document.querySelectorAll("details > div").forEach((row) => {
+    const k = phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) : "";
+    for (const el of row.children) el.style.zoom = k;
+  });
+};
+fit();
+addEventListener("resize", fit);
 // Clicking a film opens it full screen in the dialog, with sound, from where it was;
 // back (or Escape) closes it and lets go of the stream.
 // A film's sound is kept in its own small file (data-sound) and only plays here, kept in
