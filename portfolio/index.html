@@ -58,7 +58,7 @@ html p.label { margin: 2.5em 0 0 }
 /* Full screen photos: a light grey arrow at the bottom right shows you can go to the next one. */
 dialog .nx { display: none; position: absolute; right: 8px; bottom: 8px; padding-top: 1em; color: #d4d4d4; cursor: pointer }
 dialog .nx::after { content: "\2192" }
-dialog.still.many .nx { display: block }
+dialog.many .nx { display: block }
 </style>
 
 <h1>Niels Schack</h1>
@@ -585,17 +585,10 @@ addEventListener("resize", fit);
 const dialog = document.querySelector("dialog"), big = dialog.querySelector("video"), sound = new Audio();
 sound.loop = true;
 document.querySelectorAll("details video").forEach((v) => v.addEventListener("click", () => {
-  // The row plays a light copy (content/row); full screen plays the full-quality film.
-  big.src = v.dataset.full || v.currentSrc || v.src;
-  big.dataset.start = v.dataset.start || "";
-  big.dataset.end = v.dataset.end || "";
-  big.currentTime = v.currentTime;
-  big.muted = true;
-  dialog.className = "";
+  // Full screen holds the film's whole project: swipe (or the arrow) for its other films and photos.
+  stills = [...v.closest("div").children].map(media).filter(Boolean);
+  show(stills.indexOf(v), true);
   dialog.showModal();
-  big.play();
-  // The sound starts with the click (phones only allow it then), then waits for the picture.
-  if (v.dataset.sound) { sound.src = v.dataset.sound; sound.currentTime = big.currentTime; sound.play(); }
 }));
 big.addEventListener("loadedmetadata", () => { if (big.dataset.end && big.currentTime < +big.dataset.start) big.currentTime = +big.dataset.start; });
 big.addEventListener("timeupdate", () => {
@@ -615,28 +608,48 @@ document.querySelectorAll("details").forEach((d) => {
   const imgs = [...d.querySelectorAll("div img")];
   imgs.forEach((i) => i.addEventListener("click", () => {
     stills = imgs; show(imgs.indexOf(i));
-    dialog.className = imgs.length > 1 ? "still many" : "still";
     dialog.showModal();
   }));
 });
-// In full screen, a swipe left shows the next photo and a swipe right the previous one.
+// In full screen, a swipe left shows the next photo or film and a swipe right the previous one.
 let stills = [], at = 0, x0 = null, y0 = 0;
-function show(n) {
+const media = (el) => (el.matches("img, video") ? el : el.querySelector("img, video"));
+function show(n, fromRow) {
   at = (n + stills.length) % stills.length;
-  const i = stills[at], sizes = i.srcset.split(",").map((c) => c.trim().split(" ")[0]);
-  still.src = sizes[sizes.length - 1] || i.src;
+  const m = stills[at], many = stills.length > 1 ? " many" : "";
+  big.pause(); sound.pause();
+  if (m.matches("video")) {
+    still.removeAttribute("src");
+    // The row plays a light copy (content/row); full screen plays the full-quality film.
+    big.src = m.dataset.full || m.currentSrc || m.src;
+    big.dataset.start = m.dataset.start || "";
+    big.dataset.end = m.dataset.end || "";
+    big.currentTime = fromRow ? m.currentTime : +(m.dataset.start || 0);
+    big.muted = true;
+    dialog.className = many.trim();
+    big.play().catch(() => {});
+    // The sound starts with the tap (phones only allow it then), then waits for the picture.
+    if (m.dataset.sound) { sound.src = m.dataset.sound; sound.currentTime = big.currentTime; sound.play().catch(() => {}); }
+    else { sound.removeAttribute("src"); sound.load(); }
+  } else {
+    big.removeAttribute("src"); big.load();
+    sound.removeAttribute("src"); sound.load();
+    const sizes = m.srcset ? m.srcset.split(",").map((c) => c.trim().split(" ")[0]) : [];
+    still.src = sizes[sizes.length - 1] || m.src;
+    dialog.className = "still" + many;
+  }
 }
 dialog.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
 dialog.addEventListener("touchend", (e) => {
-  if (x0 === null || !dialog.classList.contains("still")) return;
+  if (x0 === null || !dialog.open) return;
   const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
   if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
 }, { passive: true });
-// The arrow (or the arrow keys on a computer) also goes to the next photo.
+// The arrow (or the arrow keys on a computer) also goes to the next one.
 const nx = document.createElement("span"); nx.className = "nx"; dialog.append(nx);
 nx.addEventListener("click", () => show(at + 1));
 addEventListener("keydown", (e) => {
-  if (!dialog.open || !dialog.classList.contains("still")) return;
+  if (!dialog.open) return;
   if (e.key === "ArrowRight") show(at + 1);
   if (e.key === "ArrowLeft") show(at - 1);
 });
