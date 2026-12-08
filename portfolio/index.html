@@ -637,7 +637,14 @@ big.addEventListener("timeupdate", () => {
 big.addEventListener("waiting", () => { if (sound.src) sound.pause(); });
 big.addEventListener("playing", () => { if (sound.src) { sound.currentTime = big.currentTime; sound.play(); } });
 // Paintings and Photography: a click opens the photo full screen, at its largest size.
-document.querySelectorAll("p.contact").forEach((ct) => ct.lastElementChild.addEventListener("click", (e) => { e.preventDefault(); ct.firstElementChild.hidden = !ct.firstElementChild.hidden; }));
+document.querySelectorAll("p.contact").forEach((ct) => ct.lastElementChild.addEventListener("click", (e) => {
+  e.preventDefault(); ct.firstElementChild.hidden = !ct.firstElementChild.hidden;
+  // When it opens lower than the screen (a project is open above it), the page glides down to show it all.
+  if (!ct.firstElementChild.hidden && !ct.closest("dialog")) requestAnimationFrame(() => {
+    const vh = visualViewport ? visualViewport.height : innerHeight, b = ct.getBoundingClientRect().bottom;
+    if (b > vh - 8) scrollBy({ top: b - vh + 8, behavior: "smooth" });
+  });
+}));
 const still = dialog.querySelector("dialog img");
 // A painting shows its label in full screen, like a gallery wall label: title in italics, then medium and size.
 const cap = document.createElement("p"); cap.className = "cap"; cap.hidden = true;
