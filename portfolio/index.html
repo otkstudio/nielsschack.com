@@ -729,4 +729,15 @@ show = function (n, fromRow) {
     new Image().src = s[s.length - 1] || m.src;
   });
 };
+// Computers: a two-finger sideways swipe on the trackpad goes to the next or previous one in full
+// screen (one step per swipe, and the browser's own back gesture is held off).
+let wx = 0, wLock = false, wTimer;
+dialog.addEventListener("wheel", (e) => {
+  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+  e.preventDefault();
+  clearTimeout(wTimer); wTimer = setTimeout(() => { wx = 0; wLock = false; }, 200);
+  if (wLock) return;
+  wx += e.deltaX;
+  if (Math.abs(wx) > 50) { show(at + (wx > 0 ? 1 : -1)); wLock = true; wx = 0; }
+}, { passive: false });
 </script>
