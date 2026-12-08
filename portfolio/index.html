@@ -691,9 +691,10 @@ dialog.addEventListener("close", () => {
 document.querySelectorAll("details").forEach((d) => {
   const r = d.querySelector("div"), upd = () => d.classList.toggle("more", r.scrollLeft + r.clientWidth < r.scrollWidth - 8);
   d.addEventListener("toggle", upd); r.addEventListener("scroll", upd, { passive: true });
-  // Phones: opening a project lower down moves the page up a little, so its photos are fully in view.
+  // Opening a project lower down glides the page up a little, so its photos are fully in view
+  // (phones and computers).
   d.addEventListener("toggle", () => {
-    if (!d.open || !matchMedia("(max-width: 868px)").matches) return;
+    if (!d.open) return;
     setTimeout(() => {
       const b = r.getBoundingClientRect().bottom, t = d.getBoundingClientRect().top;
       if (b > innerHeight - 8) scrollBy({ top: Math.min(b - innerHeight + 24, t - 8), behavior: "smooth" });
