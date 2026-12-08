@@ -670,7 +670,7 @@ big.addEventListener("timeupdate", () => {
 // plays: on a phone the first opening loads the film from scratch, and the sound used to
 // race ahead and keep jumping back.
 big.addEventListener("waiting", () => { if (sound.src) sound.pause(); });
-big.addEventListener("playing", () => { if (sound.src) { sound.currentTime = big.currentTime; sound.play(); } });
+big.addEventListener("playing", () => { if (sound.src) { sound.currentTime = big.currentTime; sound.play().catch(() => {}); } });
 // Once a film plays, Safari is nudged to redraw it, in case it missed the first frame.
 big.addEventListener("playing", () => { big.style.opacity = "0.999"; requestAnimationFrame(() => (big.style.opacity = "")); });
 // Paintings and Photography: a click opens the photo full screen, at its largest size.
@@ -760,6 +760,16 @@ addEventListener("keydown", (e) => {
   if (!dialog.open) return;
   if (e.key === "ArrowRight") show(at + 1);
   if (e.key === "ArrowLeft") show(at - 1);
+  // Down (or up) goes to the first photo or film of the next (or previous) project.
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    const all = [...document.querySelectorAll("details")].filter((d) => d.querySelector(":scope > div"));
+    const d = all[all.indexOf(stills[at] && stills[at].closest("details")) + (e.key === "ArrowDown" ? 1 : -1)];
+    if (!d) return;
+    d.open = true;
+    stills = [...d.querySelector(":scope > div").children].map(media).filter(Boolean);
+    show(0);
+  }
 });
 // Every other photo opens full screen too, with its project's films and photos one swipe away
 // (the Music photos keep their link to Spotify).
