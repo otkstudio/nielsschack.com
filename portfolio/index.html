@@ -721,7 +721,13 @@ document.querySelectorAll("details").forEach((d) => {
       let n = d.nextElementSibling; if (n && n.matches("details")) n = n.querySelector("summary");
       const end = n || r;
       const b = end.getBoundingClientRect().bottom, t = d.getBoundingClientRect().top;
-      if (b > innerHeight - 8) scrollBy({ top: Math.min(b - innerHeight + 16, t - 8), behavior: "smooth" });
+      if (matchMedia("(max-width: 868px)").matches && n) {
+        // Phones: the next project's name sits exactly at the bottom of the screen, and the one
+        // after it stays out of view, so nothing shows cut in half.
+        const vh = visualViewport ? visualViewport.height : innerHeight, after = (n.closest("details") || n).nextElementSibling;
+        const peek = b <= vh && after && after.getBoundingClientRect().top < vh - 1;
+        if (b > vh || peek) scrollBy({ top: Math.min(b - vh, t - 8), behavior: "smooth" });
+      } else if (b > innerHeight - 8) scrollBy({ top: Math.min(b - innerHeight + 16, t - 8), behavior: "smooth" });
     }, 60);
   });
 });
