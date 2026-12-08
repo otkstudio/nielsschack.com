@@ -654,7 +654,9 @@ addEventListener("resize", fit);
 // A film's sound is kept in its own small file (data-sound) and only plays here, kept in
 // step with the picture.
 const dialog = document.querySelector("dialog"), big = dialog.querySelector("video"), sound = new Audio();
-sound.loop = true;
+// The sound does not loop on its own: it follows the picture when the film starts over.
+sound.preload = "auto";
+let drift = 0, fixedAt = 0;
 document.querySelectorAll("details video").forEach((v) => v.addEventListener("click", () => {
   // Full screen holds the film's whole project: swipe (or the arrow) for its other films and photos.
   stills = [...v.closest("div").children].map(media).filter(Boolean);
@@ -666,24 +668,22 @@ document.querySelectorAll("details video").forEach((v) => v.addEventListener("cl
 big.addEventListener("loadedmetadata", () => { if (big.dataset.end && big.currentTime < +big.dataset.start) big.currentTime = +big.dataset.start; });
 big.addEventListener("timeupdate", () => {
   if (big.dataset.end && (big.currentTime < +big.dataset.start - 1 || big.currentTime >= +big.dataset.end)) big.currentTime = +big.dataset.start;
-  // The sound is kept tightly in step with the picture: a small drift is eased out by playing the
-  // sound a touch faster or slower; anything over a quarter of a second jumps straight back.
-  if (sound.src && !sound.paused && !sound.seeking && !big.seeking) {
-    const d = sound.currentTime - big.currentTime;
-    // The speed only changes between three steps, and only when it has to: Safari breaks up
-    // the sound each time its speed is set.
-    if (Math.abs(d) > 0.3) { sound.currentTime = big.currentTime; if (sound.playbackRate !== 1) sound.playbackRate = 1; }
-    else {
-      const r = d > 0.06 ? 0.98 : d < -0.06 ? 1.02 : Math.abs(d) < 0.02 ? 1 : sound.playbackRate;
-      if (sound.playbackRate !== r) sound.playbackRate = r;
-    }
-  }
+  // The sound plays at its own steady speed (Safari breaks it up whenever its speed or position
+  // is touched). Its gap to the picture is averaged over a few readings, since Safari reports the
+  // time of the sound unevenly, and it is put back in step only when it has really drifted by
+  // a tenth of a second, at most once every two seconds, or at once when the film starts over.
+  if (!sound.src || big.paused || big.seeking || sound.seeking) return;
+  if (sound.ended) { if (big.currentTime < sound.duration - 0.5) { sound.currentTime = big.currentTime; sound.play().catch(() => {}); } return; }
+  if (sound.paused) return;
+  const d = sound.currentTime - big.currentTime, now = performance.now();
+  drift = Math.abs(d) > 1 ? d : drift * 0.6 + d * 0.4;
+  if (Math.abs(d) > 1 || (Math.abs(drift) > 0.1 && now - fixedAt > 2000)) { sound.currentTime = big.currentTime; drift = 0; fixedAt = now; }
 });
 // While the film is still loading the sound pauses, and it picks up in step once the film
 // plays: on a phone the first opening loads the film from scratch, and the sound used to
 // race ahead and keep jumping back.
 big.addEventListener("waiting", () => { if (sound.src) sound.pause(); });
-big.addEventListener("playing", () => { if (sound.src) { sound.currentTime = big.currentTime; sound.play().catch(() => {}); } });
+big.addEventListener("playing", () => { if (sound.src) { sound.currentTime = big.currentTime; drift = 0; fixedAt = performance.now(); sound.play().catch(() => {}); } });
 // Once a film plays, Safari is nudged to redraw it, in case it missed the first frame.
 big.addEventListener("playing", () => { big.style.opacity = "0.999"; requestAnimationFrame(() => (big.style.opacity = "")); });
 // Paintings and Photography: a click opens the photo full screen, at its largest size.
