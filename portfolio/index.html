@@ -68,6 +68,11 @@ dialog.many .nx { display: block }
 dialog .cap { align-self: end; text-align: right; margin-right: 16px; padding-top: 1em; line-height: 1.4; font-weight: 300; color: #999 }
 dialog .cap i { color: #000 }
 dialog .cap[hidden] { display: none }
+/* Contact sits where the email was; a click opens phone, email and Instagram just above it. */
+body > p.contact { margin: auto 0 0; padding-top: 1em; color: #000; display: flex; flex-direction: column; align-items: start }
+p.contact span { display: flex; flex-direction: column; align-items: start; margin-bottom: 1em }
+p.contact span[hidden] { display: none }
+p.contact a { color: inherit; text-decoration: none }
 details > div img { cursor: pointer }
 /* Smoothness: no grey flash when tapping on phones; a sideways swipe in a row never turns into
    the browser's back gesture; no scrollbar in Safari either. On phones each swipe settles neatly
@@ -566,7 +571,7 @@ details > div::-webkit-scrollbar { display: none }
 </div>
 </details>
 
-<a href="mailto:schack.niels@gmail.com">schack.niels@gmail.com</a>
+<p class="contact"><span hidden><a href="tel:+33620113247">+33 6 20 11 32 47</a><a href="mailto:schack.niels@gmail.com">schack.niels@gmail.com</a><a href="https://instagram.com/niels_schack" target="_blank" rel="noopener">@niels_schack</a></span><a href="#contact">Contact</a></p>
 
 <dialog><button>Back</button><video playsinline loop></video><img alt=""><a href="mailto:schack.niels@gmail.com">schack.niels@gmail.com</a></dialog>
 
@@ -626,6 +631,8 @@ big.addEventListener("timeupdate", () => {
 big.addEventListener("waiting", () => { if (sound.src) sound.pause(); });
 big.addEventListener("playing", () => { if (sound.src) { sound.currentTime = big.currentTime; sound.play(); } });
 // Paintings and Photography: a click opens the photo full screen, at its largest size.
+const ct = document.querySelector("p.contact");
+ct.lastElementChild.addEventListener("click", (e) => { e.preventDefault(); ct.firstElementChild.hidden = !ct.firstElementChild.hidden; });
 const still = dialog.querySelector("dialog img");
 // A painting shows its label in full screen, like a gallery wall label: title in italics, then medium and size.
 const cap = document.createElement("p"); cap.className = "cap"; cap.hidden = true;
