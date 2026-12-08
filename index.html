@@ -838,6 +838,10 @@ dialog.addEventListener("wheel", (e) => {
 }, { passive: false });
 // Test mode (nielsschack.com/?debug): shows what the full screen film is doing. Temporary.
 if (location.search.includes("debug")) {
+  const q = location.search, st = document.createElement("style"); document.head.append(st);
+  if (q.includes("nocap")) st.textContent += "dialog:not(.still) .cap{display:none!important}";
+  if (q.includes("layer")) st.textContent += "dialog video{transform:translateZ(0);will-change:transform}";
+  if (q.includes("toggle")) big.addEventListener("playing", () => setTimeout(() => { big.style.display = "none"; void big.offsetWidth; big.style.display = ""; }, 60));
   const box = document.createElement("pre"); box.style.cssText = "position:absolute;left:8px;top:40px;margin:0;font:11px/1.3 monospace;color:#c00;background:#fffe;z-index:9;pointer-events:none;white-space:pre-wrap;max-width:60vw";
   dialog.append(box); const log = [];
   ["loadstart","loadedmetadata","loadeddata","canplay","playing","waiting","stalled","suspend","seeking","seeked","error","emptied","abort","pause"].forEach((ev) => big.addEventListener(ev, () => { log.push((performance.now() / 1000).toFixed(1) + " " + ev); if (log.length > 14) log.shift(); }));
