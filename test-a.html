@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niels Schack Website</title>
+<meta name="description" content="Niels Schack, Art Director">
+<!-- An empty icon: without it every browser asks the server for /favicon.ico. -->
+<link rel="icon" href="data:,">
+<!-- The two weights of Jost start loading straight away, so the text never jumps when they arrive. -->
+<link rel="preload" href="content/fonts/jost-300.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="content/fonts/jost-400.woff" as="font" type="font/woff" crossorigin>
+<style>
+/* The whole stylesheet. Everything else is the browser's own: the 8px page margin and
+   the open and closed state (the triangles are hidden). The details elements share a name, so opening one closes the others.
+   Assets are sized by their width and height attributes, so nothing moves when one loads.
+   The height attribute is the height of an open project, the same for every photo and
+   film: a row wider than the screen is swiped through, never shrunk to fit. */
+/* Jost, a free Futura revival, from content/fonts (OFL licence beside it): Book for the
+   projects, Light for the name, the title, the email and back. */
+@font-face { font-family: Jost; src: url(content/fonts/jost-400.woff) format("woff"); font-weight: 400; font-display: swap }
+@font-face { font-family: Jost; src: url(content/fonts/jost-300.woff) format("woff"); font-weight: 300; font-display: swap }
+html { font-family: Jost, Futura, sans-serif; font-weight: 400; -webkit-user-select: none; user-select: none }
+html h1, html p, html body > a, html dialog button, html dialog a { font-weight: 300 }
+h1, p { font: inherit; margin: 0 }
+p { margin-bottom: 1em }
+summary { cursor: pointer; list-style: none }
+summary::-webkit-details-marker { display: none }
+/* The email sits at the bottom left of the window. The body is a column at least one
+   window tall, and the link's auto margin takes whatever space is left, so on a long page
+   it follows the list and never covers the work. */
+body { display: flex; flex-direction: column; min-height: calc(100svh - 16px) }
+body > a { margin-top: auto; padding-top: 1em; align-self: start; color: inherit; text-decoration: none }
+/* Music photos link to Spotify, with no sign of it beyond the pointer. */
+div > a { flex: none; line-height: 0 }
+/* A film opens full screen on click, sound on, with "back" where the email sits. */
+details video { cursor: pointer }
+dialog { box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 8px; border: 0; background: #fff; flex-direction: column }
+dialog[open] { display: flex }
+/* Full screen fills exactly the visible screen on phones too, and the page behind it does not scroll. */
+dialog { height: 100dvh; overflow: hidden; overscroll-behavior: contain }
+html:has(dialog[open]) { overflow: hidden }
+dialog::backdrop { background: #fff }
+dialog video { flex: 1; min-height: 0; width: 100%; object-fit: contain; zoom: 1; cursor: auto }
+/* back sits where the name does, the email where it does on the page */
+dialog button { all: unset; font: inherit; padding-bottom: 1em; align-self: start; cursor: pointer }
+dialog a { padding-top: 1em; align-self: start; color: inherit; text-decoration: none }
+/* Paintings and photographs open full screen too: the dialog shows either the film or the still */
+dialog img { display: none }
+dialog.still img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: contain }
+dialog.still video { display: none }
+.big img { cursor: pointer }
+div { display: flex; align-items: start; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 8px -8px; padding: 0 8px }
+img, video { flex: none }
+/* A photo shown cropped: the frame is the visible part, the photo inside it is offset. */
+.crop { flex: none; overflow: hidden; width: 341px; height: 480px }
+/* "Art Director" and the "Personal" label in grey; personal work after a pause. */
+body > p { color: #999 }
+html p.label { margin: 2.5em 0 0 }
+/* Phones: a small grey arrow on the open project's line says the row continues to the right. */
+@media (max-width: 868px) { details[open].more > summary::after { content: "\2192"; float: right; color: #d4d4d4; font-weight: 300 } }
+/* Full screen photos: a light grey arrow at the bottom right shows you can go to the next one. */
+dialog .nx { display: none; position: absolute; right: 24px; bottom: 8px; padding-top: 1em; color: #000; cursor: pointer }
+dialog .nx::after { content: "\2192" }
+dialog.many .nx { display: block }
+dialog .cap { align-self: end; text-align: right; margin-right: 16px; padding-top: 1em; line-height: 1.4; font-weight: 300; color: #999 }
+dialog .cap i { color: #000 }
+dialog .cap[hidden] { display: none }
+@media (max-width: 868px) { dialog .cap { font-size: 0.85em } }
+/* Contact sits where the email was; a click opens phone, email and Instagram just above it. */
+body > p.contact { margin: auto 0 0; padding-top: 1em; color: #000; display: flex; flex-direction: column; align-items: start }
+p.contact span { display: flex; flex-direction: column; align-items: start; margin-bottom: 1em }
+p.contact span[hidden] { display: none }
+p.contact a { color: inherit; text-decoration: none }
+/* In full screen it sits where the email was, bottom left. */
+dialog p.contact { margin: 0; padding-top: 1em; align-self: start; display: flex; flex-direction: column; align-items: start; color: #000 }
+dialog p.contact a { padding-top: 0 }
+details > div img { cursor: pointer }
+/* Smoothness: no grey flash when tapping on phones; a sideways swipe in a row never turns into
+   the browser's back gesture; no scrollbar in Safari either. On phones each swipe settles neatly
+   on the next photo or film. */
+html { -webkit-tap-highlight-color: transparent }
+details > div { overscroll-behavior-x: contain }
+details > div::-webkit-scrollbar { display: none }
+@media (max-width: 868px) {
+  details > div { scroll-snap-type: x mandatory; scroll-padding: 0 8px }
+  details > div > * { scroll-snap-align: start }
+}
+</style>
+
+<h1>Niels Schack</h1>
+<p>Art Director</p>
+
+<!-- A project is one details element. The first asset on the page is the only one fetched
+     eagerly; ./first_paint.py sets that up. -->
+
+<details name="p">
+<summary>Timisola Shasanya SS27</summary>
+<div>
+  <video muted loop playsinline preload="none" poster="content/timisola_shasanya/ss27_site_film-poster.avif" width="853" height="480" loading="lazy" src="content/row/ss27_site_film-row.mp4" data-full="content/timisola_shasanya/ss27_site_film.mp4" data-sound="content/audio/ss27_site_film.m4a"></video>
+  <img src="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_01-480.avif" srcset="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_01-480.avif 320w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_01-720.avif 480w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_01-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Timisola Shasanya SS27" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_02-480.avif" srcset="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_02-480.avif 320w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_02-720.avif 480w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_02-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Timisola Shasanya SS27" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_10-480.avif" srcset="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_10-480.avif 320w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_10-720.avif 480w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_10-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Timisola Shasanya SS27" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_12-480.avif" srcset="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_12-480.avif 320w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_12-720.avif 480w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_12-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Timisola Shasanya SS27" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_25-480.avif" srcset="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_25-480.avif 320w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_25-720.avif 480w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_25-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Timisola Shasanya SS27" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_26-480.avif" srcset="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_26-480.avif 320w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_26-720.avif 480w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_26-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Timisola Shasanya SS27" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_34-480.avif" srcset="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_34-480.avif 320w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_34-720.avif 480w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_34-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Timisola Shasanya SS27" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_35-480.avif" srcset="content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_35-480.avif 320w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_35-720.avif 480w, content/timisola_shasanya/ss27_photos_look_book_ss27_final_page_35-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Timisola Shasanya SS27" loading="lazy" decoding="async">
+  <video muted loop playsinline preload="none" poster="content/timisola_shasanya/ss27_videos_timisola_shasanya_ss27_crescent_500_mb_film_mfw-poster.avif" width="853" height="480" loading="lazy" src="content/row/ss27_videos_timisola_shasanya_ss27_crescent_500_mb_film_mfw-row.mp4" data-full="content/timisola_shasanya/ss27_videos_timisola_shasanya_ss27_crescent_500_mb_film_mfw.mp4" data-sound="content/audio/ss27_videos_timisola_shasanya_ss27_crescent_500_mb_film_mfw.m4a"></video>
+</div>
+</details>
+
+<!-- Best Secret: hidden for now. Delete this line and the closing one below to bring it back.
+<details name="p">
+<summary>Best Secret</summary>
+<div>
+  <video muted loop playsinline preload="none" poster="content/best_secret/sport_editorial_landscape-poster.avif" width="853" height="480" loading="lazy" src="content/row/sport_editorial_landscape-row.mp4" data-full="content/best_secret/sport_editorial_landscape.mp4"></video>
+  <img src="content/best_secret/bestsecret_sports_2026_01_0256_v1preview-480.avif" srcset="content/best_secret/bestsecret_sports_2026_01_0256_v1preview-480.avif 720w, content/best_secret/bestsecret_sports_2026_01_0256_v1preview-720.avif 1080w, content/best_secret/bestsecret_sports_2026_01_0256_v1preview-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Best Secret" loading="lazy" decoding="async">
+  <img src="content/best_secret/bestsecret_sports_2026_01_0267_v1preview-480.avif" srcset="content/best_secret/bestsecret_sports_2026_01_0267_v1preview-480.avif 320w, content/best_secret/bestsecret_sports_2026_01_0267_v1preview-720.avif 480w, content/best_secret/bestsecret_sports_2026_01_0267_v1preview-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Best Secret" loading="lazy" decoding="async">
+  <img src="content/best_secret/bestsecret_sports_2026_01_0322_v1preview-480.avif" srcset="content/best_secret/bestsecret_sports_2026_01_0322_v1preview-480.avif 720w, content/best_secret/bestsecret_sports_2026_01_0322_v1preview-720.avif 1080w, content/best_secret/bestsecret_sports_2026_01_0322_v1preview-960.avif 1439w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Best Secret" loading="lazy" decoding="async">
+  <img src="content/best_secret/bestsecret_sports_2026_01_0878_v1preview-480.avif" srcset="content/best_secret/bestsecret_sports_2026_01_0878_v1preview-480.avif 720w, content/best_secret/bestsecret_sports_2026_01_0878_v1preview-720.avif 1080w, content/best_secret/bestsecret_sports_2026_01_0878_v1preview-960.avif 1439w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Best Secret" loading="lazy" decoding="async">
+  <img src="content/best_secret/bestsecret_sports_2026_02_underwater_1641_v1preview-480.avif" srcset="content/best_secret/bestsecret_sports_2026_02_underwater_1641_v1preview-480.avif 320w, content/best_secret/bestsecret_sports_2026_02_underwater_1641_v1preview-720.avif 480w, content/best_secret/bestsecret_sports_2026_02_underwater_1641_v1preview-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Best Secret" loading="lazy" decoding="async">
+  <img src="content/best_secret/bestsecret_sports_2026_06_0058_v1preview-480.avif" srcset="content/best_secret/bestsecret_sports_2026_06_0058_v1preview-480.avif 720w, content/best_secret/bestsecret_sports_2026_06_0058_v1preview-720.avif 1080w, content/best_secret/bestsecret_sports_2026_06_0058_v1preview-960.avif 1439w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Best Secret" loading="lazy" decoding="async">
+  <img src="content/best_secret/bestsecret_sports_2026_06_0245_v1preview-480.avif" srcset="content/best_secret/bestsecret_sports_2026_06_0245_v1preview-480.avif 720w, content/best_secret/bestsecret_sports_2026_06_0245_v1preview-720.avif 1080w, content/best_secret/bestsecret_sports_2026_06_0245_v1preview-960.avif 1439w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Best Secret" loading="lazy" decoding="async">
+  <img src="content/best_secret/bestsecret_sports_2026_06_0282_v1preview-480.avif" srcset="content/best_secret/bestsecret_sports_2026_06_0282_v1preview-480.avif 720w, content/best_secret/bestsecret_sports_2026_06_0282_v1preview-720.avif 1080w, content/best_secret/bestsecret_sports_2026_06_0282_v1preview-960.avif 1439w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Best Secret" loading="lazy" decoding="async">
+</div>
+</details>
+-->
+
+<details name="p">
+<summary>Pauline Anna Gudet</summary>
+<div>
+  <video muted loop playsinline preload="none" poster="content/pauline_anne_gudet/me_myself_and_i_final-poster.avif" width="720" height="480" loading="lazy" src="content/row/me_myself_and_i_final-row.mp4" data-full="content/pauline_anne_gudet/me_myself_and_i_final.mp4" data-sound="content/audio/me_myself_and_i_final.m4a"></video>
+  <span class="crop" style="width:640px"><img src="content/pauline_anne_gudet/screenshot_2026_05_16_at_21_06_54-480.avif" srcset="content/pauline_anne_gudet/screenshot_2026_05_16_at_21_06_54-480.avif 640w, content/pauline_anne_gudet/screenshot_2026_05_16_at_21_06_54-720.avif 960w, content/pauline_anne_gudet/screenshot_2026_05_16_at_21_06_54-960.avif 1279w" sizes="(max-width:656px) calc(100vw - 16px), 660px" width="659" height="494" style="width:659.2px;height:494.4px;margin:-7.2px 0 0 -9.6px" alt="Pauline Anna Gudet" loading="lazy" decoding="async"></span>
+  <img src="content/pauline_anne_gudet/sequence_01_01_35_35_17_still143-480.avif" srcset="content/pauline_anne_gudet/sequence_01_01_35_35_17_still143-480.avif 641w, content/pauline_anne_gudet/sequence_01_01_35_35_17_still143-720.avif 961w" sizes="(max-width:657px) calc(100vw - 16px), 641px" width="641" height="480" alt="Pauline Anna Gudet" loading="lazy" decoding="async">
+  <img src="content/pauline_anne_gudet/sequence_01_01_41_34_00_still227-480.avif" srcset="content/pauline_anne_gudet/sequence_01_01_41_34_00_still227-480.avif 641w, content/pauline_anne_gudet/sequence_01_01_41_34_00_still227-720.avif 961w, content/pauline_anne_gudet/sequence_01_01_41_34_00_still227-960.avif 1281w" sizes="(max-width:657px) calc(100vw - 16px), 641px" width="641" height="480" alt="Pauline Anna Gudet" loading="lazy" decoding="async">
+  <img src="content/pauline_anne_gudet/sequence_01_01_43_01_04_still252-480.avif" srcset="content/pauline_anne_gudet/sequence_01_01_43_01_04_still252-480.avif 640w, content/pauline_anne_gudet/sequence_01_01_43_01_04_still252-720.avif 959w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Pauline Anna Gudet" loading="lazy" decoding="async">
+  <img src="content/pauline_anne_gudet/sequence_01_01_43_08_27_still258-480.avif" srcset="content/pauline_anne_gudet/sequence_01_01_43_08_27_still258-480.avif 640w, content/pauline_anne_gudet/sequence_01_01_43_08_27_still258-720.avif 959w, content/pauline_anne_gudet/sequence_01_01_43_08_27_still258-960.avif 1279w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Pauline Anna Gudet" loading="lazy" decoding="async">
+  <img src="content/pauline_anne_gudet/screenshot_2026_05_16_at_12_19_25-480.avif" srcset="content/pauline_anne_gudet/screenshot_2026_05_16_at_12_19_25-480.avif 721w, content/pauline_anne_gudet/screenshot_2026_05_16_at_12_19_25-720.avif 1081w, content/pauline_anne_gudet/screenshot_2026_05_16_at_12_19_25-960.avif 1441w" sizes="(max-width:737px) calc(100vw - 16px), 721px" width="721" height="480" alt="Pauline Anna Gudet" loading="lazy" decoding="async">
+</div>
+</details>
+
+<details name="p">
+<summary>Burton Blossom</summary>
+<div>
+  <video muted loop playsinline preload="none" poster="content/burton_blossom/blossom_burton_final-poster.avif" width="853" height="480" loading="lazy" src="content/row/blossom_burton_final-row.mp4" data-full="content/burton_blossom/blossom_burton_final.mp4" data-sound="content/audio/blossom_burton_final.m4a"></video>
+  <img src="content/burton_blossom/boards_blossom_2526-480.avif" srcset="content/burton_blossom/boards_blossom_2526-480.avif 480w, content/burton_blossom/boards_blossom_2526-720.avif 720w, content/burton_blossom/boards_blossom_2526-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Burton Blossom" loading="lazy" decoding="async">
+  <img src="content/burton_blossom/boards_burton_blossom_158_snowboard_from_ld_mountain_centre_uk-480.avif" srcset="content/burton_blossom/boards_burton_blossom_158_snowboard_from_ld_mountain_centre_uk-480.avif 480w, content/burton_blossom/boards_burton_blossom_158_snowboard_from_ld_mountain_centre_uk-720.avif 720w, content/burton_blossom/boards_burton_blossom_158_snowboard_from_ld_mountain_centre_uk-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Burton Blossom" loading="lazy" decoding="async">
+  <img src="content/burton_blossom/boards_burton_blossom_b_grade_seahorse_155-480.avif" srcset="content/burton_blossom/boards_burton_blossom_b_grade_seahorse_155-480.avif 480w, content/burton_blossom/boards_burton_blossom_b_grade_seahorse_155-720.avif 720w, content/burton_blossom/boards_burton_blossom_b_grade_seahorse_155-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Burton Blossom" loading="lazy" decoding="async">
+  <img src="content/burton_blossom/boards_burton_blossom_camber_snowboard_true_twin_park_massilia_surf_shop-480.avif" srcset="content/burton_blossom/boards_burton_blossom_camber_snowboard_true_twin_park_massilia_surf_shop-480.avif 480w, content/burton_blossom/boards_burton_blossom_camber_snowboard_true_twin_park_massilia_surf_shop-720.avif 720w, content/burton_blossom/boards_burton_blossom_camber_snowboard_true_twin_park_massilia_surf_shop-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Burton Blossom" loading="lazy" decoding="async">
+  <img src="content/burton_blossom/boards_burton_blossom_camber_snowboard-480.avif" srcset="content/burton_blossom/boards_burton_blossom_camber_snowboard-480.avif 372w" sizes="(max-width:388px) calc(100vw - 16px), 372px" width="372" height="480" alt="Burton Blossom" loading="lazy" decoding="async">
+  <img src="content/burton_blossom/boards_burton_mens_blossom_snowboard_2024_boyne_country_sports-480.avif" srcset="content/burton_blossom/boards_burton_mens_blossom_snowboard_2024_boyne_country_sports-480.avif 480w, content/burton_blossom/boards_burton_mens_blossom_snowboard_2024_boyne_country_sports-720.avif 720w, content/burton_blossom/boards_burton_mens_blossom_snowboard_2024_boyne_country_sports-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Burton Blossom" loading="lazy" decoding="async">
+  <img src="content/burton_blossom/boards_burton_blossom_seahorse_snowboard_2027_corbetts_ski_snowboard-480.avif" srcset="content/burton_blossom/boards_burton_blossom_seahorse_snowboard_2027_corbetts_ski_snowboard-480.avif 720w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Burton Blossom" loading="lazy" decoding="async">
+  <img src="content/burton_blossom/boards_line_art_niels_schack_the_2627_burton_blossom_seahorse_burton_snowb-480.avif" srcset="content/burton_blossom/boards_line_art_niels_schack_the_2627_burton_blossom_seahorse_burton_snowb-480.avif 720w, content/burton_blossom/boards_line_art_niels_schack_the_2627_burton_blossom_seahorse_burton_snowb-720.avif 1080w, content/burton_blossom/boards_line_art_niels_schack_the_2627_burton_blossom_seahorse_burton_snowb-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Burton Blossom" loading="lazy" decoding="async">
+  <video muted loop playsinline preload="none" poster="content/burton_blossom/teaser_blossom_final-poster.avif" width="270" height="480" loading="lazy" src="content/row/teaser_blossom_final-row.mp4" data-full="content/burton_blossom/teaser_blossom_final.mp4" data-sound="content/audio/teaser_blossom_final.m4a"></video>
+</div>
+</details>
+
+<details name="p">
+<summary>Oakley W26</summary>
+<div>
+  <video muted loop playsinline preload="none" poster="content/oakley/oakley_snow_collection_fw26-poster.avif" width="853" height="480" loading="lazy" src="content/row/oakley_snow_collection_fw26-row.mp4" data-full="content/oakley/oakley_snow_collection_fw26.mp4" data-sound="content/audio/oakley_snow_collection_fw26.m4a"></video>
+  <img src="content/oakley/renerinnekangas_photo_shared_by_truecolor_on_november_12_2026_taggin-480.avif" srcset="content/oakley/renerinnekangas_photo_shared_by_truecolor_on_november_12_2026_taggin-480.avif 384w, content/oakley/renerinnekangas_photo_shared_by_truecolor_on_november_12_2026_taggin-720.avif 576w, content/oakley/renerinnekangas_photo_shared_by_truecolor_on_november_12_2026_taggin-960.avif 768w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Oakley" loading="lazy" decoding="async">
+  <img src="content/oakley/renerinnekangas_photo_shared_by_truecolor_on_november_20_2026_taggin-480.avif" srcset="content/oakley/renerinnekangas_photo_shared_by_truecolor_on_november_20_2026_taggin-480.avif 717w, content/oakley/renerinnekangas_photo_shared_by_truecolor_on_november_20_2026_taggin-720.avif 1076w" sizes="(max-width:733px) calc(100vw - 16px), 717px" width="717" height="480" alt="Oakley" loading="lazy" decoding="async">
+  <img src="content/oakley/tatupekka_photo_shared_by_truecolor_on_november_20_2026_tagging_wie-480.avif" srcset="content/oakley/tatupekka_photo_shared_by_truecolor_on_november_20_2026_tagging_wie-480.avif 717w, content/oakley/tatupekka_photo_shared_by_truecolor_on_november_20_2026_tagging_wie-720.avif 1076w" sizes="(max-width:733px) calc(100vw - 16px), 717px" width="717" height="480" alt="Oakley" loading="lazy" decoding="async">
+  <img src="content/oakley/willemjones_photo_shared_by_truecolor_on_november_20_2026_tagging_w-480.avif" srcset="content/oakley/willemjones_photo_shared_by_truecolor_on_november_20_2026_tagging_w-480.avif 718w, content/oakley/willemjones_photo_shared_by_truecolor_on_november_20_2026_tagging_w-720.avif 1077w" sizes="(max-width:734px) calc(100vw - 16px), 718px" width="718" height="480" alt="Oakley" loading="lazy" decoding="async">
+  <img src="content/oakley/favs_tatutoivanen_3-480.avif" srcset="content/oakley/favs_tatutoivanen_3-480.avif 320w, content/oakley/favs_tatutoivanen_3-720.avif 480w, content/oakley/favs_tatutoivanen_3-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Oakley" loading="lazy" decoding="async">
+  <img src="content/oakley/favs_tatutoivanen_6-480.avif" srcset="content/oakley/favs_tatutoivanen_6-480.avif 320w, content/oakley/favs_tatutoivanen_6-720.avif 480w, content/oakley/favs_tatutoivanen_6-960.avif 640w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="320" height="480" alt="Oakley" loading="lazy" decoding="async">
+  <img src="content/oakley/favs_tatutoivanen-480.avif" srcset="content/oakley/favs_tatutoivanen-480.avif 720w, content/oakley/favs_tatutoivanen-720.avif 1080w, content/oakley/favs_tatutoivanen-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Oakley" loading="lazy" decoding="async">
+</div>
+</details>
+
+<!-- Satisfy: hidden for now. Delete this line and the closing one below to bring it back.
+<details name="p">
+<summary>Satisfy</summary>
+<div>
+  <img src="content/satisfy/1_day1_jacob_huge_rock-480.avif" srcset="content/satisfy/1_day1_jacob_huge_rock-480.avif 364w, content/satisfy/1_day1_jacob_huge_rock-720.avif 546w, content/satisfy/1_day1_jacob_huge_rock-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/2_day1_jacob_run_yellowflowers2_png-480.avif" srcset="content/satisfy/2_day1_jacob_run_yellowflowers2_png-480.avif 364w, content/satisfy/2_day1_jacob_run_yellowflowers2_png-720.avif 546w, content/satisfy/2_day1_jacob_run_yellowflowers2_png-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/4_day1_jacob_blur_profile-480.avif" srcset="content/satisfy/4_day1_jacob_blur_profile-480.avif 364w, content/satisfy/4_day1_jacob_blur_profile-720.avif 546w, content/satisfy/4_day1_jacob_blur_profile-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/5_day1_flower_blur-480.avif" srcset="content/satisfy/5_day1_flower_blur-480.avif 364w, content/satisfy/5_day1_flower_blur-720.avif 546w, content/satisfy/5_day1_flower_blur-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/6_day1_jacob_profile-480.avif" srcset="content/satisfy/6_day1_jacob_profile-480.avif 633w, content/satisfy/6_day1_jacob_profile-720.avif 949w, content/satisfy/6_day1_jacob_profile-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/7_day1_flowe-480.avif" srcset="content/satisfy/7_day1_flowe-480.avif 633w, content/satisfy/7_day1_flowe-720.avif 949w, content/satisfy/7_day1_flowe-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/8_day1_jacob_blur_still-480.avif" srcset="content/satisfy/8_day1_jacob_blur_still-480.avif 364w, content/satisfy/8_day1_jacob_blur_still-720.avif 546w, content/satisfy/8_day1_jacob_blur_still-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/9_day1_jacob_tee_sky-480.avif" srcset="content/satisfy/9_day1_jacob_tee_sky-480.avif 364w, content/satisfy/9_day1_jacob_tee_sky-720.avif 546w, content/satisfy/9_day1_jacob_tee_sky-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/10_day1_jacob_tee_crop-480.avif" srcset="content/satisfy/10_day1_jacob_tee_crop-480.avif 364w, content/satisfy/10_day1_jacob_tee_crop-720.avif 546w, content/satisfy/10_day1_jacob_tee_crop-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/11_day1_jacob_run_crop-480.avif" srcset="content/satisfy/11_day1_jacob_run_crop-480.avif 364w, content/satisfy/11_day1_jacob_run_crop-720.avif 546w, content/satisfy/11_day1_jacob_run_crop-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/12_day1_jacob_contrejour-480.avif" srcset="content/satisfy/12_day1_jacob_contrejour-480.avif 364w, content/satisfy/12_day1_jacob_contrejour-720.avif 546w, content/satisfy/12_day1_jacob_contrejour-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/13_day1_cowhead-480.avif" srcset="content/satisfy/13_day1_cowhead-480.avif 364w, content/satisfy/13_day1_cowhead-720.avif 546w, content/satisfy/13_day1_cowhead-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/14_day1_stian_blur_run-480.avif" srcset="content/satisfy/14_day1_stian_blur_run-480.avif 364w, content/satisfy/14_day1_stian_blur_run-720.avif 546w, content/satisfy/14_day1_stian_blur_run-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/15_day1_stian_stand_lake-480.avif" srcset="content/satisfy/15_day1_stian_stand_lake-480.avif 362w, content/satisfy/15_day1_stian_stand_lake-720.avif 543w, content/satisfy/15_day1_stian_stand_lake-960.avif 724w" sizes="(max-width:378px) calc(100vw - 16px), 362px" width="362" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/16_day1_doghead-480.avif" srcset="content/satisfy/16_day1_doghead-480.avif 627w" sizes="(max-width:643px) calc(100vw - 16px), 627px" width="627" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/17_day1_fishhead-480.avif" srcset="content/satisfy/17_day1_fishhead-480.avif 633w, content/satisfy/17_day1_fishhead-720.avif 949w, content/satisfy/17_day1_fishhead-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/18_day1_stian_johen_lake-480.avif" srcset="content/satisfy/18_day1_stian_johen_lake-480.avif 633w, content/satisfy/18_day1_stian_johen_lake-720.avif 949w, content/satisfy/18_day1_stian_johen_lake-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/19_day1_johen_lake-480.avif" srcset="content/satisfy/19_day1_johen_lake-480.avif 364w, content/satisfy/19_day1_johen_lake-720.avif 546w, content/satisfy/19_day1_johen_lake-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/20_day1_horse-480.avif" srcset="content/satisfy/20_day1_horse-480.avif 633w, content/satisfy/20_day1_horse-720.avif 949w, content/satisfy/20_day1_horse-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/21_day1_flower2-480.avif" srcset="content/satisfy/21_day1_flower2-480.avif 364w, content/satisfy/21_day1_flower2-720.avif 546w, content/satisfy/21_day1_flower2-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/24_day1_johen_rocker-480.avif" srcset="content/satisfy/24_day1_johen_rocker-480.avif 633w, content/satisfy/24_day1_johen_rocker-720.avif 949w, content/satisfy/24_day1_johen_rocker-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/25_day1_johen_hair-480.avif" srcset="content/satisfy/25_day1_johen_hair-480.avif 364w, content/satisfy/25_day1_johen_hair-720.avif 546w, content/satisfy/25_day1_johen_hair-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/28_day1_stian_lookback-480.avif" srcset="content/satisfy/28_day1_stian_lookback-480.avif 633w, content/satisfy/28_day1_stian_lookback-720.avif 949w, content/satisfy/28_day1_stian_lookback-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/29_day1_riana_goat-480.avif" srcset="content/satisfy/29_day1_riana_goat-480.avif 364w, content/satisfy/29_day1_riana_goat-720.avif 546w, content/satisfy/29_day1_riana_goat-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/30_day1_stian_noshirt_lake-480.avif" srcset="content/satisfy/30_day1_stian_noshirt_lake-480.avif 633w, content/satisfy/30_day1_stian_noshirt_lake-720.avif 949w, content/satisfy/30_day1_stian_noshirt_lake-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/31_day1_stian_goat-480.avif" srcset="content/satisfy/31_day1_stian_goat-480.avif 633w, content/satisfy/31_day1_stian_goat-720.avif 949w, content/satisfy/31_day1_stian_goat-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/32_day1_stian_back_goats-480.avif" srcset="content/satisfy/32_day1_stian_back_goats-480.avif 633w, content/satisfy/32_day1_stian_back_goats-720.avif 949w, content/satisfy/32_day1_stian_back_goats-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/33_day1_stian_pointy_rock-480.avif" srcset="content/satisfy/33_day1_stian_pointy_rock-480.avif 364w, content/satisfy/33_day1_stian_pointy_rock-720.avif 546w, content/satisfy/33_day1_stian_pointy_rock-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/34_day1_stian_sitting_horse-480.avif" srcset="content/satisfy/34_day1_stian_sitting_horse-480.avif 633w, content/satisfy/34_day1_stian_sitting_horse-720.avif 949w, content/satisfy/34_day1_stian_sitting_horse-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/35_day1_stian_sitting-480.avif" srcset="content/satisfy/35_day1_stian_sitting-480.avif 364w, content/satisfy/35_day1_stian_sitting-720.avif 546w, content/satisfy/35_day1_stian_sitting-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/36_day2_cloud-480.avif" srcset="content/satisfy/36_day2_cloud-480.avif 633w, content/satisfy/36_day2_cloud-720.avif 949w, content/satisfy/36_day2_cloud-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/40_day2_stian_profile_clouds-480.avif" srcset="content/satisfy/40_day2_stian_profile_clouds-480.avif 364w, content/satisfy/40_day2_stian_profile_clouds-720.avif 546w, content/satisfy/40_day2_stian_profile_clouds-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/41_day2_butterfly-480.avif" srcset="content/satisfy/41_day2_butterfly-480.avif 364w, content/satisfy/41_day2_butterfly-720.avif 546w, content/satisfy/41_day2_butterfly-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/44_day3_stian_profile_blur-480.avif" srcset="content/satisfy/44_day3_stian_profile_blur-480.avif 364w, content/satisfy/44_day3_stian_profile_blur-720.avif 546w, content/satisfy/44_day3_stian_profile_blur-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/45_day3_leafwater-480.avif" srcset="content/satisfy/45_day3_leafwater-480.avif 364w, content/satisfy/45_day3_leafwater-720.avif 546w, content/satisfy/45_day3_leafwater-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/46_day3_stian_hair_sky-480.avif" srcset="content/satisfy/46_day3_stian_hair_sky-480.avif 364w, content/satisfy/46_day3_stian_hair_sky-720.avif 546w, content/satisfy/46_day3_stian_hair_sky-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/47_day3_stian_hair-480.avif" srcset="content/satisfy/47_day3_stian_hair-480.avif 364w, content/satisfy/47_day3_stian_hair-720.avif 546w, content/satisfy/47_day3_stian_hair-960.avif 728w" sizes="(max-width:380px) calc(100vw - 16px), 364px" width="364" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/48_day3_rocker_print-480.avif" srcset="content/satisfy/48_day3_rocker_print-480.avif 633w, content/satisfy/48_day3_rocker_print-720.avif 949w, content/satisfy/48_day3_rocker_print-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/49_day3_moutain_haze-480.avif" srcset="content/satisfy/49_day3_moutain_haze-480.avif 633w, content/satisfy/49_day3_moutain_haze-720.avif 949w, content/satisfy/49_day3_moutain_haze-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+  <img src="content/satisfy/51_day3_stian_blur-480.avif" srcset="content/satisfy/51_day3_stian_blur-480.avif 633w, content/satisfy/51_day3_stian_blur-720.avif 949w, content/satisfy/51_day3_stian_blur-960.avif 1265w" sizes="(max-width:649px) calc(100vw - 16px), 633px" width="633" height="480" alt="Satisfy" loading="lazy" decoding="async">
+</div>
+</details>
+-->
+
+<details name="p">
+<summary>Sean Serror</summary>
+<div>
+  <video muted loop playsinline preload="none" poster="content/sean_serror/videos_seanserror_last-poster.avif" width="853" height="480" loading="lazy" src="content/row/videos_seanserror_last-row.mp4" data-full="content/sean_serror/videos_seanserror_last.mp4" data-sound="content/audio/videos_seanserror_last.m4a"></video>
+  <img src="content/sean_serror/photos_seanserror_photo_by_niels_schack_on_april_16_2026-480.avif" srcset="content/sean_serror/photos_seanserror_photo_by_niels_schack_on_april_16_2026-480.avif 361w, content/sean_serror/photos_seanserror_photo_by_niels_schack_on_april_16_2026-720.avif 541w, content/sean_serror/photos_seanserror_photo_by_niels_schack_on_april_16_2026-960.avif 722w" sizes="(max-width:377px) calc(100vw - 16px), 361px" width="361" height="480" alt="Sean Serror" loading="lazy" decoding="async">
+  <img src="content/sean_serror/photos_seanserror_photo_shared_by_niels_schack_on_april_16_2026_tagging_se-480.avif" srcset="content/sean_serror/photos_seanserror_photo_shared_by_niels_schack_on_april_16_2026_tagging_se-480.avif 360w, content/sean_serror/photos_seanserror_photo_shared_by_niels_schack_on_april_16_2026_tagging_se-720.avif 540w, content/sean_serror/photos_seanserror_photo_shared_by_niels_schack_on_april_16_2026_tagging_se-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Sean Serror" loading="lazy" decoding="async">
+  <img src="content/sean_serror/photos_serrortest1-480.avif" srcset="content/sean_serror/photos_serrortest1-480.avif 672w, content/sean_serror/photos_serrortest1-720.avif 1008w, content/sean_serror/photos_serrortest1-960.avif 1344w" sizes="(max-width:688px) calc(100vw - 16px), 672px" width="672" height="480" alt="Sean Serror" loading="lazy" decoding="async">
+  <img src="content/sean_serror/photos_serrortest5-480.avif" srcset="content/sean_serror/photos_serrortest5-480.avif 672w, content/sean_serror/photos_serrortest5-720.avif 1008w, content/sean_serror/photos_serrortest5-960.avif 1344w" sizes="(max-width:688px) calc(100vw - 16px), 672px" width="672" height="480" alt="Sean Serror" loading="lazy" decoding="async">
+  <img src="content/sean_serror/photos_serrortest6-480.avif" srcset="content/sean_serror/photos_serrortest6-480.avif 672w, content/sean_serror/photos_serrortest6-720.avif 1008w, content/sean_serror/photos_serrortest6-960.avif 1344w" sizes="(max-width:688px) calc(100vw - 16px), 672px" width="672" height="480" alt="Sean Serror" loading="lazy" decoding="async">
+</div>
+</details>
+
+<!-- JDS: hidden for now. Delete this line and the closing one below to bring it back.
+<details name="p">
+<summary>JDS</summary>
+<div>
+  <img src="content/jds/photos_img_1030-480.avif" srcset="content/jds/photos_img_1030-480.avif 360w, content/jds/photos_img_1030-720.avif 540w, content/jds/photos_img_1030-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="JDS" loading="lazy" decoding="async">
+  <img src="content/jds/photos_img_1036-480.avif" srcset="content/jds/photos_img_1036-480.avif 360w, content/jds/photos_img_1036-720.avif 540w, content/jds/photos_img_1036-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="JDS" loading="lazy" decoding="async">
+  <img src="content/jds/photos_img_1054-480.avif" srcset="content/jds/photos_img_1054-480.avif 360w, content/jds/photos_img_1054-720.avif 540w, content/jds/photos_img_1054-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="JDS" loading="lazy" decoding="async">
+  <img src="content/jds/photos_img_1055-480.avif" srcset="content/jds/photos_img_1055-480.avif 360w, content/jds/photos_img_1055-720.avif 540w, content/jds/photos_img_1055-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="JDS" loading="lazy" decoding="async">
+  <img src="content/jds/photos_img_1211-480.avif" srcset="content/jds/photos_img_1211-480.avif 360w, content/jds/photos_img_1211-720.avif 540w, content/jds/photos_img_1211-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="JDS" loading="lazy" decoding="async">
+  <img src="content/jds/photos_img_1246-480.avif" srcset="content/jds/photos_img_1246-480.avif 640w, content/jds/photos_img_1246-720.avif 960w, content/jds/photos_img_1246-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="JDS" loading="lazy" decoding="async">
+  <img src="content/jds/photos_img_1248-480.avif" srcset="content/jds/photos_img_1248-480.avif 360w, content/jds/photos_img_1248-720.avif 540w, content/jds/photos_img_1248-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="JDS" loading="lazy" decoding="async">
+  <img src="content/jds/photos_img_1261-480.avif" srcset="content/jds/photos_img_1261-480.avif 360w, content/jds/photos_img_1261-720.avif 540w, content/jds/photos_img_1261-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="JDS" loading="lazy" decoding="async">
+  <img src="content/jds/photos_img_1269-480.avif" srcset="content/jds/photos_img_1269-480.avif 360w, content/jds/photos_img_1269-720.avif 540w, content/jds/photos_img_1269-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="JDS" loading="lazy" decoding="async">
+  <img src="content/jds/photos_img_1312-480.avif" srcset="content/jds/photos_img_1312-480.avif 360w, content/jds/photos_img_1312-720.avif 540w, content/jds/photos_img_1312-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="JDS" loading="lazy" decoding="async">
+  <img src="content/jds/photos_img_1327-480.avif" srcset="content/jds/photos_img_1327-480.avif 360w, content/jds/photos_img_1327-720.avif 540w, content/jds/photos_img_1327-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="JDS" loading="lazy" decoding="async">
+</div>
+</details>
+-->
+
+<details name="p">
+<summary>Timisola Shasanya SS26</summary>
+<div>
+  <img src="content/timisola_shasanya/ss26_photos_shoes-480.avif" srcset="content/timisola_shasanya/ss26_photos_shoes-480.avif 560w, content/timisola_shasanya/ss26_photos_shoes-720.avif 840w, content/timisola_shasanya/ss26_photos_shoes-960.avif 1120w" sizes="(max-width:576px) calc(100vw - 16px), 560px" width="560" height="480" alt="Timisola Shasanya SS26" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss26_photos_r1_01459_0009_2-480.avif" srcset="content/timisola_shasanya/ss26_photos_r1_01459_0009_2-480.avif 390w, content/timisola_shasanya/ss26_photos_r1_01459_0009_2-720.avif 585w, content/timisola_shasanya/ss26_photos_r1_01459_0009_2-960.avif 781w" sizes="(max-width:406px) calc(100vw - 16px), 390px" width="390" height="480" alt="Timisola Shasanya SS26" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss26_photos_r1_01463_0003_3-480.avif" srcset="content/timisola_shasanya/ss26_photos_r1_01463_0003_3-480.avif 382w, content/timisola_shasanya/ss26_photos_r1_01463_0003_3-720.avif 574w, content/timisola_shasanya/ss26_photos_r1_01463_0003_3-960.avif 765w" sizes="(max-width:398px) calc(100vw - 16px), 382px" width="382" height="480" alt="Timisola Shasanya SS26" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss26_photos_r1_01464_0005-480.avif" srcset="content/timisola_shasanya/ss26_photos_r1_01464_0005-480.avif 394w, content/timisola_shasanya/ss26_photos_r1_01464_0005-720.avif 590w, content/timisola_shasanya/ss26_photos_r1_01464_0005-960.avif 787w" sizes="(max-width:410px) calc(100vw - 16px), 394px" width="394" height="480" alt="Timisola Shasanya SS26" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss26_photos_r1_01465_0000-480.avif" srcset="content/timisola_shasanya/ss26_photos_r1_01465_0000-480.avif 652w, content/timisola_shasanya/ss26_photos_r1_01465_0000-720.avif 978w, content/timisola_shasanya/ss26_photos_r1_01465_0000-960.avif 1304w" sizes="(max-width:668px) calc(100vw - 16px), 652px" width="652" height="480" alt="Timisola Shasanya SS26" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss26_photos_r1_01465_0010_2-480.avif" srcset="content/timisola_shasanya/ss26_photos_r1_01465_0010_2-480.avif 592w, content/timisola_shasanya/ss26_photos_r1_01465_0010_2-720.avif 888w, content/timisola_shasanya/ss26_photos_r1_01465_0010_2-960.avif 1185w" sizes="(max-width:608px) calc(100vw - 16px), 592px" width="592" height="480" alt="Timisola Shasanya SS26" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss26_photos_r1_01466_0001_2-480.avif" srcset="content/timisola_shasanya/ss26_photos_r1_01466_0001_2-480.avif 389w, content/timisola_shasanya/ss26_photos_r1_01466_0001_2-720.avif 584w, content/timisola_shasanya/ss26_photos_r1_01466_0001_2-960.avif 778w" sizes="(max-width:405px) calc(100vw - 16px), 389px" width="389" height="480" alt="Timisola Shasanya SS26" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss26_photos_r1_01466_0003_2-480.avif" srcset="content/timisola_shasanya/ss26_photos_r1_01466_0003_2-480.avif 389w, content/timisola_shasanya/ss26_photos_r1_01466_0003_2-720.avif 584w, content/timisola_shasanya/ss26_photos_r1_01466_0003_2-960.avif 778w" sizes="(max-width:405px) calc(100vw - 16px), 389px" width="389" height="480" alt="Timisola Shasanya SS26" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss26_photos_r1_01466_0009-480.avif" srcset="content/timisola_shasanya/ss26_photos_r1_01466_0009-480.avif 591w, content/timisola_shasanya/ss26_photos_r1_01466_0009-720.avif 887w, content/timisola_shasanya/ss26_photos_r1_01466_0009-960.avif 1182w" sizes="(max-width:607px) calc(100vw - 16px), 591px" width="591" height="480" alt="Timisola Shasanya SS26" loading="lazy" decoding="async">
+  <img src="content/timisola_shasanya/ss26_photos_r1_01467_0002_2-480.avif" srcset="content/timisola_shasanya/ss26_photos_r1_01467_0002_2-480.avif 389w, content/timisola_shasanya/ss26_photos_r1_01467_0002_2-720.avif 583w, content/timisola_shasanya/ss26_photos_r1_01467_0002_2-960.avif 777w" sizes="(max-width:405px) calc(100vw - 16px), 389px" width="389" height="480" alt="Timisola Shasanya SS26" loading="lazy" decoding="async">
+</div>
+</details>
+
+<details name="p">
+<summary>Paula Canovas Del Vas</summary>
+<div>
+  <span class="crop" style="width:720px"><img src="content/paula_canovas_del_vas/photos_paulacanovas_lg_2-480.avif" srcset="content/paula_canovas_del_vas/photos_paulacanovas_lg_2-480.avif 720w, content/paula_canovas_del_vas/photos_paulacanovas_lg_2-720.avif 1080w, content/paula_canovas_del_vas/photos_paulacanovas_lg_2-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 833px" width="833" height="556" style="width:833.4px;height:555.6px;margin:-31.4px 0 0 -54.4px" alt="Paula Canovas Del Vas" loading="lazy" decoding="async"></span>
+  <span class="crop" style="width:720px"><img src="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_02-480.avif" srcset="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_02-480.avif 720w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_02-720.avif 1080w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_02-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 786px" width="786" height="524" style="width:786.1px;height:524.0px;margin:-19.6px 0 0 -25.1px" alt="Paula Canovas Del Vas" loading="lazy" decoding="async"></span>
+  <span class="crop" style="width:720px"><img src="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_04-480.avif" srcset="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_04-480.avif 720w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_04-720.avif 1080w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_04-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 792px" width="792" height="528" style="width:791.8px;height:527.8px;margin:-23.1px 0 0 -48.5px" alt="Paula Canovas Del Vas" loading="lazy" decoding="async"></span>
+  <span class="crop" style="width:720px"><img src="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_05-480.avif" srcset="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_05-480.avif 720w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_05-720.avif 1080w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_05-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 785px" width="785" height="524" style="width:785.5px;height:523.6px;margin:-29.5px 0 0 -34.1px" alt="Paula Canovas Del Vas" loading="lazy" decoding="async"></span>
+  <span class="crop" style="width:720px"><img src="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_06-480.avif" srcset="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_06-480.avif 720w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_06-720.avif 1080w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_06-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 779px" width="779" height="520" style="width:779.3px;height:519.5px;margin:-23.3px 0 0 -30.7px" alt="Paula Canovas Del Vas" loading="lazy" decoding="async"></span>
+  <span class="crop" style="width:720px"><img src="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_08-480.avif" srcset="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_08-480.avif 720w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_08-720.avif 1080w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_08-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 799px" width="799" height="533" style="width:799.1px;height:532.7px;margin:-26.1px 0 0 -40.4px" alt="Paula Canovas Del Vas" loading="lazy" decoding="async"></span>
+  <span class="crop" style="width:720px"><img src="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_09-480.avif" srcset="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_09-480.avif 720w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_09-720.avif 1080w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_09-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 803px" width="803" height="535" style="width:802.8px;height:535.2px;margin:-32.3px 0 0 -28.6px" alt="Paula Canovas Del Vas" loading="lazy" decoding="async"></span>
+  <span class="crop" style="width:720px"><img src="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_11-480.avif" srcset="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_11-480.avif 720w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_11-720.avif 1080w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_11-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 847px" width="847" height="565" style="width:847.1px;height:564.7px;margin:-38.8px 0 0 -32.1px" alt="Paula Canovas Del Vas" loading="lazy" decoding="async"></span>
+  <span class="crop" style="width:720px"><img src="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_12-480.avif" srcset="content/paula_canovas_del_vas/photos_paulacanovas_lg_0_12-480.avif 720w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_12-720.avif 1080w, content/paula_canovas_del_vas/photos_paulacanovas_lg_0_12-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 802px" width="802" height="535" style="width:801.9px;height:534.6px;margin:-15.6px 0 0 -34.5px" alt="Paula Canovas Del Vas" loading="lazy" decoding="async"></span>
+  <span class="crop" style="width:720px"><img src="content/paula_canovas_del_vas/photos_paulacanovas_lg_1-480.avif" srcset="content/paula_canovas_del_vas/photos_paulacanovas_lg_1-480.avif 720w, content/paula_canovas_del_vas/photos_paulacanovas_lg_1-720.avif 1080w, content/paula_canovas_del_vas/photos_paulacanovas_lg_1-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 800px" width="800" height="533" style="width:800.0px;height:533.3px;margin:-30.0px 0 0 -42.8px" alt="Paula Canovas Del Vas" loading="lazy" decoding="async"></span>
+</div>
+</details>
+
+<details name="p">
+<summary>Goodbye Horses</summary>
+<div>
+  <video muted loop playsinline preload="none" poster="content/goodbye_horses/goodbye_horses_trailer-poster.avif" width="853" height="480" loading="lazy" src="content/row/goodbye_horses_trailer-row.mp4" data-full="content/goodbye_horses/goodbye_horses_trailer.mp4" data-sound="content/goodbye_horses/goodbye_horses_trailer.m4a"></video>
+  <img src="content/goodbye_horses/film_niels_schack-480.avif" srcset="content/goodbye_horses/film_niels_schack-480.avif 382w, content/goodbye_horses/film_niels_schack-720.avif 573w, content/goodbye_horses/film_niels_schack-960.avif 764w" sizes="(max-width:398px) calc(100vw - 16px), 382px" width="382" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
+  <img src="content/goodbye_horses/goodbye_horses_re_my_barreyat-480.avif" srcset="content/goodbye_horses/goodbye_horses_re_my_barreyat-480.avif 978w" sizes="(max-width:994px) calc(100vw - 16px), 978px" width="978" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
+  <img src="content/goodbye_horses/natura_fuji_372_animal_market_hd-480.avif" srcset="content/goodbye_horses/natura_fuji_372_animal_market_hd-480.avif 613w, content/goodbye_horses/natura_fuji_372_animal_market_hd-720.avif 920w, content/goodbye_horses/natura_fuji_372_animal_market_hd-960.avif 1226w" sizes="(max-width:629px) calc(100vw - 16px), 613px" width="613" height="480" alt="Goodbye Horses" loading="lazy" decoding="async">
+</div>
+</details>
+
+<details name="p">
+<summary>Robert Mendoza</summary>
+<div>
+  <img src="content/rob_mendoza/robert_mendoza_smeurle_selects_9-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects_9-480.avif 513w, content/rob_mendoza/robert_mendoza_smeurle_selects_9-720.avif 770w, content/rob_mendoza/robert_mendoza_smeurle_selects_9-960.avif 1026w" sizes="(max-width:529px) calc(100vw - 16px), 513px" width="513" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
+  <img src="content/rob_mendoza/robert_mendoza_smeurle_selects-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects-480.avif 383w, content/rob_mendoza/robert_mendoza_smeurle_selects-720.avif 574w, content/rob_mendoza/robert_mendoza_smeurle_selects-960.avif 765w" sizes="(max-width:399px) calc(100vw - 16px), 383px" width="383" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
+  <img src="content/rob_mendoza/robert_mendoza_smeurle_selects_11-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects_11-480.avif 713w, content/rob_mendoza/robert_mendoza_smeurle_selects_11-720.avif 1070w, content/rob_mendoza/robert_mendoza_smeurle_selects_11-960.avif 1427w" sizes="(max-width:729px) calc(100vw - 16px), 713px" width="713" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
+  <img src="content/rob_mendoza/robert_mendoza_smeurle_selects_2-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects_2-480.avif 383w, content/rob_mendoza/robert_mendoza_smeurle_selects_2-720.avif 575w, content/rob_mendoza/robert_mendoza_smeurle_selects_2-960.avif 767w" sizes="(max-width:399px) calc(100vw - 16px), 383px" width="383" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
+  <img src="content/rob_mendoza/robert_mendoza_smeurle_selects_4-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects_4-480.avif 384w, content/rob_mendoza/robert_mendoza_smeurle_selects_4-720.avif 575w, content/rob_mendoza/robert_mendoza_smeurle_selects_4-960.avif 767w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
+  <img src="content/rob_mendoza/robert_mendoza_smeurle_selects_6-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects_6-480.avif 385w, content/rob_mendoza/robert_mendoza_smeurle_selects_6-720.avif 578w, content/rob_mendoza/robert_mendoza_smeurle_selects_6-960.avif 770w" sizes="(max-width:401px) calc(100vw - 16px), 385px" width="385" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
+  <img src="content/rob_mendoza/robert_mendoza_smeurle_selects_7-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects_7-480.avif 388w, content/rob_mendoza/robert_mendoza_smeurle_selects_7-720.avif 582w, content/rob_mendoza/robert_mendoza_smeurle_selects_7-960.avif 776w" sizes="(max-width:404px) calc(100vw - 16px), 388px" width="388" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
+  <img src="content/rob_mendoza/robert_mendoza_smeurle_selects_16-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects_16-480.avif 362w, content/rob_mendoza/robert_mendoza_smeurle_selects_16-720.avif 542w, content/rob_mendoza/robert_mendoza_smeurle_selects_16-960.avif 723w" sizes="(max-width:378px) calc(100vw - 16px), 362px" width="362" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
+</div>
+</details>
+
+<p class="label">Personal</p>
+<details name="p">
+<summary>Painting</summary>
+<div>
+  <img data-cap="Une apnée à deux||Acrylic on canvas|210 × 250 cm" src="content/painting/une_apnee_a_deux-1200.avif" srcset="content/painting/une_apnee_a_deux-1200.avif 1428w" sizes="(max-width:516px) calc(100vw - 16px), 500px" width="560" height="480" style="width:559.8px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="Le Comte du W. Bonatti||Geneva|Espace 3353" src="content/painting/dscf1240w-480.avif" srcset="content/painting/dscf1240w-480.avif 843w, content/painting/dscf1240w-720.avif 1265w, content/painting/dscf1240w-960.avif 1687w" sizes="(max-width:859px) calc(100vw - 16px), 843px" width="843" height="480" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="Hide and seek||Oil, acrylic, pastels and sand on canvas|160 × 240 cm" src="content/painting/rhino_painting-960.avif" srcset="content/painting/rhino_painting-960.avif 1284w" sizes="(max-width:578px) calc(100vw - 16px), 562px" width="622" height="480" style="width:621.8px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="The beginning||Oil on canvas|100 × 80 cm" src="content/painting/img_3031-480.avif" srcset="content/painting/img_3031-480.avif 384w, content/painting/img_3031-720.avif 576w, content/painting/img_3031-960.avif 768w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="Boy at the beach||Oil on canvas|100 × 80 cm" src="content/painting/img_3032-480.avif" srcset="content/painting/img_3032-480.avif 384w, content/painting/img_3032-720.avif 576w, content/painting/img_3032-960.avif 768w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="Little forest||Oil and sand on canvas|80 × 60 cm" src="content/painting/img_3582-480.avif" srcset="content/painting/img_3582-480.avif 480w, content/painting/img_3582-720.avif 720w, content/painting/img_3582-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="First breath||Oil on linen canvas|80 × 60 cm" src="content/painting/img_3583-480.avif" srcset="content/painting/img_3583-480.avif 480w, content/painting/img_3583-720.avif 720w, content/painting/img_3583-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="A fish out of water||Oil, acrylic, sand and pastel on canvas|160 × 120 cm" src="content/painting/img_3586-480.avif" srcset="content/painting/img_3586-480.avif 384w, content/painting/img_3586-720.avif 576w, content/painting/img_3586-960.avif 768w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="The red door||Oil, pastel and sand on linen canvas|30 × 20 cm" src="content/painting/img_3652-480.avif" srcset="content/painting/img_3652-480.avif 384w, content/painting/img_3652-720.avif 576w, content/painting/img_3652-960.avif 768w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="Pillars||Oil and sand on linen canvas|30 × 20 cm" src="content/painting/img_3653-480.avif" srcset="content/painting/img_3653-480.avif 384w, content/painting/img_3653-720.avif 576w, content/painting/img_3653-960.avif 768w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="Rust||Oil on linen canvas|160 × 120 cm" src="content/painting/img_4505-480.avif" srcset="content/painting/img_4505-480.avif 371w, content/painting/img_4505-720.avif 556w, content/painting/img_4505-960.avif 742w" sizes="(max-width:387px) calc(100vw - 16px), 371px" width="371" height="480" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="Medusa||Acrylic on canvas|100 × 100 cm" src="content/painting/img_0314-crop.avif" srcset="content/painting/img_0314-crop.avif 842w" sizes="(max-width:422px) calc(100vw - 16px), 406px" width="476" height="480" style="width:476.1px;padding:35px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="A lion in the penthouse||Acrylic on canvas|100 × 100 cm" src="content/painting/img_0401-crop.avif" srcset="content/painting/img_0401-crop.avif 826w" sizes="(max-width:429px) calc(100vw - 16px), 413px" width="483" height="480" style="width:483.0px;padding:35px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="All the time in the world||Acrylic on canvas|100 × 100 cm" src="content/painting/img_7234-crop.avif" srcset="content/painting/img_7234-crop.avif 856w" sizes="(max-width:423px) calc(100vw - 16px), 407px" width="477" height="480" style="width:477.1px;padding:35px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="La dame de carreau||Acrylic on canvas|160 × 125 cm" src="content/painting/la_dame_de_carreau-1200.avif" srcset="content/painting/la_dame_de_carreau-1200.avif 963w" sizes="(max-width:353px) calc(100vw - 16px), 337px" width="397" height="480" style="width:397.1px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="La promenade||Acrylic on canvas|210 × 160 cm" src="content/painting/la_promenade-1200.avif" srcset="content/painting/la_promenade-1200.avif 937w" sizes="(max-width:344px) calc(100vw - 16px), 328px" width="388" height="480" style="width:388.0px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="L’île||Acrylic on canvas|80 × 64 cm" src="content/painting/dscf1216w-1200.avif" srcset="content/painting/dscf1216w-1200.avif 933w" sizes="(max-width:343px) calc(100vw - 16px), 327px" width="387" height="480" style="width:386.6px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="Un tigre à bon port||Acrylic on canvas|80 × 80 cm" src="content/painting/un_tigre_a_bon_port-1200.avif" srcset="content/painting/un_tigre_a_bon_port-1200.avif 1189w" sizes="(max-width:432px) calc(100vw - 16px), 416px" width="476" height="480" style="width:476.1px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="Une halte dans l’antichambre||Acrylic on canvas|210 × 164 cm" src="content/painting/une_halte_dans_l_antichambre-1200.avif" srcset="content/painting/une_halte_dans_l_antichambre-1200.avif 935w" sizes="(max-width:343px) calc(100vw - 16px), 327px" width="387" height="480" style="width:387.2px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="Une pause pour les dieux||Acrylic on canvas|80 × 80 cm" src="content/painting/une_pause_pour_les_dieux-1200.avif" srcset="content/painting/une_pause_pour_les_dieux-1200.avif 1196w" sizes="(max-width:435px) calc(100vw - 16px), 419px" width="479" height="480" style="width:478.6px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="Le goûter des boxers||Acrylic on canvas|130 × 200 cm" src="content/painting/les_boxeurs-1200.avif" srcset="content/painting/les_boxeurs-1200.avif 1506w" sizes="(max-width:543px) calc(100vw - 16px), 527px" width="587" height="480" style="width:587.1px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="The shower||Acrylic and oil pastels on linen canvas|85 × 61 cm" src="content/painting/img_7507-1200.avif" srcset="content/painting/img_7507-1200.avif 943w" sizes="(max-width:346px) calc(100vw - 16px), 330px" width="390" height="480" style="width:390.1px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+  <img data-cap="Les méduses||Acrylic and oil pastels on linen canvas|80 × 80 cm" src="content/painting/img_7508-1200.avif" srcset="content/painting/img_7508-1200.avif 1178w" sizes="(max-width:428px) calc(100vw - 16px), 412px" width="472" height="480" style="width:472.3px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
+</div>
+</details>
+
+<details name="p">
+<summary>Photography</summary>
+<div>
+  <img src="content/personal_photos/000015470014-480.avif" srcset="content/personal_photos/000015470014-480.avif 724w, content/personal_photos/000015470014-720.avif 1086w, content/personal_photos/000015470014-960.avif 1448w" sizes="(max-width:740px) calc(100vw - 16px), 724px" width="724" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015470015-480.avif" srcset="content/personal_photos/000015470015-480.avif 724w, content/personal_photos/000015470015-720.avif 1086w, content/personal_photos/000015470015-960.avif 1448w" sizes="(max-width:740px) calc(100vw - 16px), 724px" width="724" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015470019_2-480.avif" srcset="content/personal_photos/000015470019_2-480.avif 724w, content/personal_photos/000015470019_2-720.avif 1086w, content/personal_photos/000015470019_2-960.avif 1448w" sizes="(max-width:740px) calc(100vw - 16px), 724px" width="724" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015470021-480.avif" srcset="content/personal_photos/000015470021-480.avif 724w, content/personal_photos/000015470021-720.avif 1086w, content/personal_photos/000015470021-960.avif 1448w" sizes="(max-width:740px) calc(100vw - 16px), 724px" width="724" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015470024-480.avif" srcset="content/personal_photos/000015470024-480.avif 724w, content/personal_photos/000015470024-720.avif 1086w, content/personal_photos/000015470024-960.avif 1448w" sizes="(max-width:740px) calc(100vw - 16px), 724px" width="724" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015470025-480.avif" srcset="content/personal_photos/000015470025-480.avif 724w, content/personal_photos/000015470025-720.avif 1086w, content/personal_photos/000015470025-960.avif 1448w" sizes="(max-width:740px) calc(100vw - 16px), 724px" width="724" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015470028_2-480.avif" srcset="content/personal_photos/000015470028_2-480.avif 318w, content/personal_photos/000015470028_2-720.avif 477w, content/personal_photos/000015470028_2-960.avif 636w" sizes="(max-width:334px) calc(100vw - 16px), 318px" width="318" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015470031_2-480.avif" srcset="content/personal_photos/000015470031_2-480.avif 724w, content/personal_photos/000015470031_2-720.avif 1086w, content/personal_photos/000015470031_2-960.avif 1448w" sizes="(max-width:740px) calc(100vw - 16px), 724px" width="724" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015470033-480.avif" srcset="content/personal_photos/000015470033-480.avif 724w, content/personal_photos/000015470033-720.avif 1086w, content/personal_photos/000015470033-960.avif 1448w" sizes="(max-width:740px) calc(100vw - 16px), 724px" width="724" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015470037_2-480.avif" srcset="content/personal_photos/000015470037_2-480.avif 724w, content/personal_photos/000015470037_2-720.avif 1086w, content/personal_photos/000015470037_2-960.avif 1448w" sizes="(max-width:740px) calc(100vw - 16px), 724px" width="724" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015480008_2-480.avif" srcset="content/personal_photos/000015480008_2-480.avif 724w, content/personal_photos/000015480008_2-720.avif 1086w, content/personal_photos/000015480008_2-960.avif 1448w" sizes="(max-width:740px) calc(100vw - 16px), 724px" width="724" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015480009_2-480.avif" srcset="content/personal_photos/000015480009_2-480.avif 724w, content/personal_photos/000015480009_2-720.avif 1086w, content/personal_photos/000015480009_2-960.avif 1448w" sizes="(max-width:740px) calc(100vw - 16px), 724px" width="724" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015480011-480.avif" srcset="content/personal_photos/000015480011-480.avif 724w, content/personal_photos/000015480011-720.avif 1086w, content/personal_photos/000015480011-960.avif 1448w" sizes="(max-width:740px) calc(100vw - 16px), 724px" width="724" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015480014-480.avif" srcset="content/personal_photos/000015480014-480.avif 724w, content/personal_photos/000015480014-720.avif 1086w, content/personal_photos/000015480014-960.avif 1448w" sizes="(max-width:740px) calc(100vw - 16px), 724px" width="724" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015480015_2-480.avif" srcset="content/personal_photos/000015480015_2-480.avif 318w, content/personal_photos/000015480015_2-720.avif 477w, content/personal_photos/000015480015_2-960.avif 636w" sizes="(max-width:334px) calc(100vw - 16px), 318px" width="318" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015480018_2-480.avif" srcset="content/personal_photos/000015480018_2-480.avif 318w, content/personal_photos/000015480018_2-720.avif 477w, content/personal_photos/000015480018_2-960.avif 636w" sizes="(max-width:334px) calc(100vw - 16px), 318px" width="318" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015480019_2-480.avif" srcset="content/personal_photos/000015480019_2-480.avif 318w, content/personal_photos/000015480019_2-720.avif 477w, content/personal_photos/000015480019_2-960.avif 636w" sizes="(max-width:334px) calc(100vw - 16px), 318px" width="318" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/000015480020_2-480.avif" srcset="content/personal_photos/000015480020_2-480.avif 318w, content/personal_photos/000015480020_2-720.avif 477w, content/personal_photos/000015480020_2-960.avif 636w" sizes="(max-width:334px) calc(100vw - 16px), 318px" width="318" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/r0000681-480.avif" srcset="content/personal_photos/r0000681-480.avif 852w, content/personal_photos/r0000681-720.avif 1279w, content/personal_photos/r0000681-960.avif 1705w" sizes="(max-width:868px) calc(100vw - 16px), 852px" width="852" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/r0000691-480.avif" srcset="content/personal_photos/r0000691-480.avif 852w, content/personal_photos/r0000691-720.avif 1279w, content/personal_photos/r0000691-960.avif 1705w" sizes="(max-width:868px) calc(100vw - 16px), 852px" width="852" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/r0000711-480.avif" srcset="content/personal_photos/r0000711-480.avif 852w, content/personal_photos/r0000711-720.avif 1279w, content/personal_photos/r0000711-960.avif 1705w" sizes="(max-width:868px) calc(100vw - 16px), 852px" width="852" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/r0000729-480.avif" srcset="content/personal_photos/r0000729-480.avif 852w, content/personal_photos/r0000729-720.avif 1279w, content/personal_photos/r0000729-960.avif 1705w" sizes="(max-width:868px) calc(100vw - 16px), 852px" width="852" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/ricoh_niels_schack_bus-480.avif" srcset="content/personal_photos/ricoh_niels_schack_bus-480.avif 720w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/ricoh_niels_schack_clouds-480.avif" srcset="content/personal_photos/ricoh_niels_schack_clouds-480.avif 720w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/ricoh_niels_schack_face2-480.avif" srcset="content/personal_photos/ricoh_niels_schack_face2-480.avif 720w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/ricoh_niels_schack_lady-480.avif" srcset="content/personal_photos/ricoh_niels_schack_lady-480.avif 720w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/ricoh_niels_schack_mountain-480.avif" srcset="content/personal_photos/ricoh_niels_schack_mountain-480.avif 720w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/ricoh_niels_schack_phone2-480.avif" srcset="content/personal_photos/ricoh_niels_schack_phone2-480.avif 720w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/ricoh_niels_schack_pool_final-480.avif" srcset="content/personal_photos/ricoh_niels_schack_pool_final-480.avif 720w, content/personal_photos/ricoh_niels_schack_pool_final-720.avif 1080w, content/personal_photos/ricoh_niels_schack_pool_final-960.avif 1440w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/ricoh_niels_schack_reflection-480.avif" srcset="content/personal_photos/ricoh_niels_schack_reflection-480.avif 720w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/ricoh_niels_schack_restaurant-480.avif" srcset="content/personal_photos/ricoh_niels_schack_restaurant-480.avif 720w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Photography" loading="lazy" decoding="async">
+  <img src="content/personal_photos/ricoh_niels_schack_umbrella2-480.avif" srcset="content/personal_photos/ricoh_niels_schack_umbrella2-480.avif 720w" sizes="(max-width:736px) calc(100vw - 16px), 720px" width="720" height="480" alt="Photography" loading="lazy" decoding="async">
+</div>
+</details>
+
+<details name="p">
+<summary>Music</summary>
+<div>
+  <a href="https://open.spotify.com/artist/3OKemcnj5vE83dE29cd7Ma" target="_blank" rel="noopener"><img src="content/music/niels_schack_albums_chansons_concerts_deezer-480.avif" srcset="content/music/niels_schack_albums_chansons_concerts_deezer-480.avif 480w, content/music/niels_schack_albums_chansons_concerts_deezer-720.avif 720w, content/music/niels_schack_albums_chansons_concerts_deezer-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Music" loading="lazy" decoding="async"></a>
+  <a href="https://open.spotify.com/artist/3OKemcnj5vE83dE29cd7Ma" target="_blank" rel="noopener"><img src="content/music/niels_schack_albums_songs_concerts_deezer_3-480.avif" srcset="content/music/niels_schack_albums_songs_concerts_deezer_3-480.avif 480w, content/music/niels_schack_albums_songs_concerts_deezer_3-720.avif 720w, content/music/niels_schack_albums_songs_concerts_deezer_3-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Music" loading="lazy" decoding="async"></a>
+  <a href="https://open.spotify.com/artist/3OKemcnj5vE83dE29cd7Ma" target="_blank" rel="noopener"><img src="content/music/niels_schack_albums_songs_concerts_deezer-480.avif" srcset="content/music/niels_schack_albums_songs_concerts_deezer-480.avif 480w, content/music/niels_schack_albums_songs_concerts_deezer-720.avif 720w, content/music/niels_schack_albums_songs_concerts_deezer-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Music" loading="lazy" decoding="async"></a>
+  <video muted loop playsinline preload="none" poster="content/music/niels_april_horizontal-poster.avif" width="853" height="480" loading="lazy" src="content/row/niels_april_horizontal-row.mp4" data-full="content/music/niels_april_horizontal.mp4" data-sound="content/audio/niels_april_horizontal.m4a"></video>
+  <a href="https://open.spotify.com/artist/3OKemcnj5vE83dE29cd7Ma" target="_blank" rel="noopener"><img src="content/music/premiere_skyline_by_niels_schack_robin_watine-480.avif" srcset="content/music/premiere_skyline_by_niels_schack_robin_watine-480.avif 658w, content/music/premiere_skyline_by_niels_schack_robin_watine-720.avif 987w, content/music/premiere_skyline_by_niels_schack_robin_watine-960.avif 1316w" sizes="(max-width:674px) calc(100vw - 16px), 658px" width="658" height="480" alt="Music" loading="lazy" decoding="async"></a>
+  <video muted loop playsinline preload="none" poster="content/music/teaser_insta_2_29_avril_b-poster.avif" width="270" height="480" loading="lazy" src="content/row/teaser_insta_2_29_avril_b-row.mp4" data-full="content/music/teaser_insta_2_29_avril_b.mp4" data-sound="content/audio/teaser_insta_2_29_avril_b.m4a"></video>
+</div>
+</details>
+
+<details name="p">
+<summary>&lt;3</summary>
+<div>
+  <img src="content/me/189_copy_1800x_jpg-480.avif" srcset="content/me/189_copy_1800x_jpg-480.avif 640w, content/me/189_copy_1800x_jpg-720.avif 960w, content/me/189_copy_1800x_jpg-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/171_copy_1800x_jpg-480.avif" srcset="content/me/171_copy_1800x_jpg-480.avif 640w, content/me/171_copy_1800x_jpg-720.avif 960w, content/me/171_copy_1800x_jpg-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/173_copy_1800x_jpg-480.avif" srcset="content/me/173_copy_1800x_jpg-480.avif 640w, content/me/173_copy_1800x_jpg-720.avif 960w, content/me/173_copy_1800x_jpg-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/4daa5ad4_09c0_4786_8b57_ce18a930b493-480.avif" srcset="content/me/4daa5ad4_09c0_4786_8b57_ce18a930b493-480.avif 270w, content/me/4daa5ad4_09c0_4786_8b57_ce18a930b493-720.avif 405w, content/me/4daa5ad4_09c0_4786_8b57_ce18a930b493-960.avif 540w" sizes="(max-width:286px) calc(100vw - 16px), 270px" width="270" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/37c65489_88ab_4af3_8ce0_3ffd68baade9-480.avif" srcset="content/me/37c65489_88ab_4af3_8ce0_3ffd68baade9-480.avif 270w, content/me/37c65489_88ab_4af3_8ce0_3ffd68baade9-720.avif 405w, content/me/37c65489_88ab_4af3_8ce0_3ffd68baade9-960.avif 540w" sizes="(max-width:286px) calc(100vw - 16px), 270px" width="270" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/81a52196_7288_46c1_9c7b_c3290705379b-480.avif" srcset="content/me/81a52196_7288_46c1_9c7b_c3290705379b-480.avif 270w, content/me/81a52196_7288_46c1_9c7b_c3290705379b-720.avif 405w, content/me/81a52196_7288_46c1_9c7b_c3290705379b-960.avif 540w" sizes="(max-width:286px) calc(100vw - 16px), 270px" width="270" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/98c4f1d0_5e72_4aed_a80c_bbb67f8d39ae-480.avif" srcset="content/me/98c4f1d0_5e72_4aed_a80c_bbb67f8d39ae-480.avif 480w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/c2a5eb58_23d8_49b1_a99c_8e0fed2d5aea-480.avif" srcset="content/me/c2a5eb58_23d8_49b1_a99c_8e0fed2d5aea-480.avif 270w, content/me/c2a5eb58_23d8_49b1_a99c_8e0fed2d5aea-720.avif 405w, content/me/c2a5eb58_23d8_49b1_a99c_8e0fed2d5aea-960.avif 540w" sizes="(max-width:286px) calc(100vw - 16px), 270px" width="270" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/ec783f16_24b3_43d3_9b48_5605e7be8831-480.avif" srcset="content/me/ec783f16_24b3_43d3_9b48_5605e7be8831-480.avif 270w, content/me/ec783f16_24b3_43d3_9b48_5605e7be8831-720.avif 405w, content/me/ec783f16_24b3_43d3_9b48_5605e7be8831-960.avif 540w" sizes="(max-width:286px) calc(100vw - 16px), 270px" width="270" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0049-480.avif" srcset="content/me/img_0049-480.avif 360w, content/me/img_0049-720.avif 540w, content/me/img_0049-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0093-480.avif" srcset="content/me/img_0093-480.avif 480w, content/me/img_0093-720.avif 720w, content/me/img_0093-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0100-480.avif" srcset="content/me/img_0100-480.avif 360w, content/me/img_0100-720.avif 540w, content/me/img_0100-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0167-480.avif" srcset="content/me/img_0167-480.avif 360w, content/me/img_0167-720.avif 540w, content/me/img_0167-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0178-480.avif" srcset="content/me/img_0178-480.avif 360w, content/me/img_0178-720.avif 540w, content/me/img_0178-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0184-480.avif" srcset="content/me/img_0184-480.avif 343w, content/me/img_0184-720.avif 515w, content/me/img_0184-960.avif 686w" sizes="(max-width:359px) calc(100vw - 16px), 343px" width="343" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0185-480.avif" srcset="content/me/img_0185-480.avif 334w, content/me/img_0185-720.avif 501w, content/me/img_0185-960.avif 668w" sizes="(max-width:350px) calc(100vw - 16px), 334px" width="334" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0187-480.avif" srcset="content/me/img_0187-480.avif 360w, content/me/img_0187-720.avif 540w, content/me/img_0187-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0301-480.avif" srcset="content/me/img_0301-480.avif 360w, content/me/img_0301-720.avif 540w, content/me/img_0301-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0391-480.avif" srcset="content/me/img_0391-480.avif 360w, content/me/img_0391-720.avif 540w, content/me/img_0391-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0393-480.avif" srcset="content/me/img_0393-480.avif 404w, content/me/img_0393-720.avif 606w, content/me/img_0393-960.avif 808w" sizes="(max-width:420px) calc(100vw - 16px), 404px" width="404" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0597-480.avif" srcset="content/me/img_0597-480.avif 360w, content/me/img_0597-720.avif 540w, content/me/img_0597-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0679-480.avif" srcset="content/me/img_0679-480.avif 360w, content/me/img_0679-720.avif 540w, content/me/img_0679-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_0739-480.avif" srcset="content/me/img_0739-480.avif 360w, content/me/img_0739-720.avif 540w, content/me/img_0739-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1012-480.avif" srcset="content/me/img_1012-480.avif 360w, content/me/img_1012-720.avif 540w, content/me/img_1012-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1042-480.avif" srcset="content/me/img_1042-480.avif 360w, content/me/img_1042-720.avif 540w, content/me/img_1042-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1259-480.avif" srcset="content/me/img_1259-480.avif 569w, content/me/img_1259-720.avif 853w, content/me/img_1259-960.avif 1137w" sizes="(max-width:585px) calc(100vw - 16px), 569px" width="569" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1360-480.avif" srcset="content/me/img_1360-480.avif 360w, content/me/img_1360-720.avif 540w, content/me/img_1360-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <span class="crop" style="width:263.7px"><img src="content/me/img_1447-480.avif" srcset="content/me/img_1447-480.avif 221w, content/me/img_1447-720.avif 331w, content/me/img_1447-960.avif 442w" sizes="279px" width="221" height="480" alt="Universe" style="width:278.8px;height:605.5px;margin:-50.5px 0 0 -7.6px" loading="lazy" decoding="async"></span>
+  <img src="content/me/img_1458-480.avif" srcset="content/me/img_1458-480.avif 360w, content/me/img_1458-720.avif 540w, content/me/img_1458-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1537-480.avif" srcset="content/me/img_1537-480.avif 360w, content/me/img_1537-720.avif 540w, content/me/img_1537-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1542-480.avif" srcset="content/me/img_1542-480.avif 427w, content/me/img_1542-720.avif 640w, content/me/img_1542-960.avif 853w" sizes="(max-width:443px) calc(100vw - 16px), 427px" width="427" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1573_2-480.avif" srcset="content/me/img_1573_2-480.avif 360w, content/me/img_1573_2-720.avif 540w, content/me/img_1573_2-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1599-480.avif" srcset="content/me/img_1599-480.avif 360w, content/me/img_1599-720.avif 540w, content/me/img_1599-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1601_2-480.avif" srcset="content/me/img_1601_2-480.avif 360w, content/me/img_1601_2-720.avif 540w, content/me/img_1601_2-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1611-480.avif" srcset="content/me/img_1611-480.avif 360w, content/me/img_1611-720.avif 540w, content/me/img_1611-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1629_2-480.avif" srcset="content/me/img_1629_2-480.avif 360w, content/me/img_1629_2-720.avif 540w, content/me/img_1629_2-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1684-480.avif" srcset="content/me/img_1684-480.avif 360w, content/me/img_1684-720.avif 540w, content/me/img_1684-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1736-480.avif" srcset="content/me/img_1736-480.avif 360w, content/me/img_1736-720.avif 540w, content/me/img_1736-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_1972-480.avif" srcset="content/me/img_1972-480.avif 480w, content/me/img_1972-720.avif 721w, content/me/img_1972-960.avif 961w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2199-480.avif" srcset="content/me/img_2199-480.avif 360w, content/me/img_2199-720.avif 540w, content/me/img_2199-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2225-480.avif" srcset="content/me/img_2225-480.avif 274w, content/me/img_2225-720.avif 410w, content/me/img_2225-960.avif 547w" sizes="(max-width:290px) calc(100vw - 16px), 274px" width="274" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2236-480.avif" srcset="content/me/img_2236-480.avif 360w, content/me/img_2236-720.avif 540w, content/me/img_2236-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2263-480.avif" srcset="content/me/img_2263-480.avif 640w, content/me/img_2263-720.avif 960w, content/me/img_2263-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2278-480.avif" srcset="content/me/img_2278-480.avif 640w, content/me/img_2278-720.avif 960w, content/me/img_2278-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2310-320.avif" srcset="content/me/img_2310-320.avif 320w" sizes="(max-width:336px) calc(100vw - 16px), 320px" width="480" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2321-480.avif" srcset="content/me/img_2321-480.avif 360w, content/me/img_2321-720.avif 540w, content/me/img_2321-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2325-480.avif" srcset="content/me/img_2325-480.avif 360w, content/me/img_2325-720.avif 540w, content/me/img_2325-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2327-480.avif" srcset="content/me/img_2327-480.avif 640w, content/me/img_2327-720.avif 960w, content/me/img_2327-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2375-480.avif" srcset="content/me/img_2375-480.avif 360w, content/me/img_2375-720.avif 540w, content/me/img_2375-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2518-480.avif" srcset="content/me/img_2518-480.avif 345w, content/me/img_2518-720.avif 517w, content/me/img_2518-960.avif 690w" sizes="(max-width:361px) calc(100vw - 16px), 345px" width="345" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2523-480.avif" srcset="content/me/img_2523-480.avif 360w, content/me/img_2523-720.avif 540w, content/me/img_2523-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2527-480.avif" srcset="content/me/img_2527-480.avif 360w, content/me/img_2527-720.avif 540w, content/me/img_2527-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2532-480.avif" srcset="content/me/img_2532-480.avif 360w, content/me/img_2532-720.avif 540w, content/me/img_2532-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2761-480.avif" srcset="content/me/img_2761-480.avif 360w, content/me/img_2761-720.avif 540w, content/me/img_2761-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2768-480.avif" srcset="content/me/img_2768-480.avif 360w, content/me/img_2768-720.avif 540w, content/me/img_2768-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2809-480.avif" srcset="content/me/img_2809-480.avif 360w, content/me/img_2809-720.avif 540w, content/me/img_2809-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2863-480.avif" srcset="content/me/img_2863-480.avif 360w, content/me/img_2863-720.avif 540w, content/me/img_2863-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2883-480.avif" srcset="content/me/img_2883-480.avif 360w, content/me/img_2883-720.avif 540w, content/me/img_2883-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_2885-480.avif" srcset="content/me/img_2885-480.avif 360w, content/me/img_2885-720.avif 540w, content/me/img_2885-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3061-480.avif" srcset="content/me/img_3061-480.avif 360w, content/me/img_3061-720.avif 540w, content/me/img_3061-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3253-480.avif" srcset="content/me/img_3253-480.avif 360w, content/me/img_3253-720.avif 540w, content/me/img_3253-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3322-480.avif" srcset="content/me/img_3322-480.avif 378w, content/me/img_3322-720.avif 568w" sizes="(max-width:394px) calc(100vw - 16px), 378px" width="378" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3408-480.avif" srcset="content/me/img_3408-480.avif 360w, content/me/img_3408-720.avif 540w, content/me/img_3408-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3417-480.avif" srcset="content/me/img_3417-480.avif 360w, content/me/img_3417-720.avif 540w, content/me/img_3417-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <span class="crop" style="width:263.7px"><img src="content/me/img_3425-480.avif" srcset="content/me/img_3425-480.avif 221w, content/me/img_3425-720.avif 331w, content/me/img_3425-960.avif 442w" sizes="279px" width="221" height="480" alt="Universe" style="width:278.8px;height:605.5px;margin:-50.5px 0 0 -7.6px" loading="lazy" decoding="async"></span>
+  <img src="content/me/img_3446-480.avif" srcset="content/me/img_3446-480.avif 360w, content/me/img_3446-720.avif 540w, content/me/img_3446-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3467-480.avif" srcset="content/me/img_3467-480.avif 360w, content/me/img_3467-720.avif 540w, content/me/img_3467-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3468-480.avif" srcset="content/me/img_3468-480.avif 360w, content/me/img_3468-720.avif 540w, content/me/img_3468-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3484-480.avif" srcset="content/me/img_3484-480.avif 553w, content/me/img_3484-720.avif 830w, content/me/img_3484-960.avif 1106w" sizes="(max-width:569px) calc(100vw - 16px), 553px" width="553" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3488-480.avif" srcset="content/me/img_3488-480.avif 360w, content/me/img_3488-720.avif 540w, content/me/img_3488-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3497-480.avif" srcset="content/me/img_3497-480.avif 640w, content/me/img_3497-720.avif 960w, content/me/img_3497-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3664-480.avif" srcset="content/me/img_3664-480.avif 360w, content/me/img_3664-720.avif 540w, content/me/img_3664-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3670-480.avif" srcset="content/me/img_3670-480.avif 360w, content/me/img_3670-720.avif 540w, content/me/img_3670-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3671-480.avif" srcset="content/me/img_3671-480.avif 360w, content/me/img_3671-720.avif 540w, content/me/img_3671-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3674-480.avif" srcset="content/me/img_3674-480.avif 360w, content/me/img_3674-720.avif 540w, content/me/img_3674-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3677-480.avif" srcset="content/me/img_3677-480.avif 360w, content/me/img_3677-720.avif 540w, content/me/img_3677-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3744-480.avif" srcset="content/me/img_3744-480.avif 360w, content/me/img_3744-720.avif 540w, content/me/img_3744-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3751-480.avif" srcset="content/me/img_3751-480.avif 360w, content/me/img_3751-720.avif 540w, content/me/img_3751-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3767-480.avif" srcset="content/me/img_3767-480.avif 637w, content/me/img_3767-720.avif 955w, content/me/img_3767-960.avif 1274w" sizes="(max-width:653px) calc(100vw - 16px), 637px" width="637" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3803-480.avif" srcset="content/me/img_3803-480.avif 284w, content/me/img_3803-720.avif 426w, content/me/img_3803-960.avif 569w" sizes="(max-width:300px) calc(100vw - 16px), 284px" width="284" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_3831-480.avif" srcset="content/me/img_3831-480.avif 360w, content/me/img_3831-720.avif 540w, content/me/img_3831-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4043-480.avif" srcset="content/me/img_4043-480.avif 279w, content/me/img_4043-720.avif 418w, content/me/img_4043-960.avif 558w" sizes="(max-width:295px) calc(100vw - 16px), 279px" width="279" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4081-480.avif" srcset="content/me/img_4081-480.avif 360w, content/me/img_4081-720.avif 540w, content/me/img_4081-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4083-480.avif" srcset="content/me/img_4083-480.avif 360w, content/me/img_4083-720.avif 540w, content/me/img_4083-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4103-480.avif" srcset="content/me/img_4103-480.avif 360w, content/me/img_4103-720.avif 540w, content/me/img_4103-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4106-480.avif" srcset="content/me/img_4106-480.avif 360w, content/me/img_4106-720.avif 540w, content/me/img_4106-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4116-480.avif" srcset="content/me/img_4116-480.avif 360w, content/me/img_4116-720.avif 540w, content/me/img_4116-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4119-480.avif" srcset="content/me/img_4119-480.avif 360w, content/me/img_4119-720.avif 540w, content/me/img_4119-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4120-480.avif" srcset="content/me/img_4120-480.avif 360w, content/me/img_4120-720.avif 540w, content/me/img_4120-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4123-480.avif" srcset="content/me/img_4123-480.avif 360w, content/me/img_4123-720.avif 540w, content/me/img_4123-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4140-480.avif" srcset="content/me/img_4140-480.avif 360w, content/me/img_4140-720.avif 540w, content/me/img_4140-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4156-480.avif" srcset="content/me/img_4156-480.avif 360w, content/me/img_4156-720.avif 540w, content/me/img_4156-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4210-480.avif" srcset="content/me/img_4210-480.avif 360w, content/me/img_4210-720.avif 540w, content/me/img_4210-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4252-480.avif" srcset="content/me/img_4252-480.avif 360w, content/me/img_4252-720.avif 540w, content/me/img_4252-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4269-480.avif" srcset="content/me/img_4269-480.avif 640w, content/me/img_4269-720.avif 960w, content/me/img_4269-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4273-480.avif" srcset="content/me/img_4273-480.avif 640w, content/me/img_4273-720.avif 960w, content/me/img_4273-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4291-480.avif" srcset="content/me/img_4291-480.avif 360w, content/me/img_4291-720.avif 540w, content/me/img_4291-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4427-480.avif" srcset="content/me/img_4427-480.avif 640w, content/me/img_4427-720.avif 960w, content/me/img_4427-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4498-480.avif" srcset="content/me/img_4498-480.avif 360w, content/me/img_4498-720.avif 540w, content/me/img_4498-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4501-480.avif" srcset="content/me/img_4501-480.avif 640w, content/me/img_4501-720.avif 960w, content/me/img_4501-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4575-480.avif" srcset="content/me/img_4575-480.avif 360w, content/me/img_4575-720.avif 540w, content/me/img_4575-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4587-480.avif" srcset="content/me/img_4587-480.avif 360w, content/me/img_4587-720.avif 540w, content/me/img_4587-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4600-480.avif" srcset="content/me/img_4600-480.avif 360w, content/me/img_4600-720.avif 540w, content/me/img_4600-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4868-480.avif" srcset="content/me/img_4868-480.avif 360w, content/me/img_4868-720.avif 540w, content/me/img_4868-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4886-480.avif" srcset="content/me/img_4886-480.avif 360w, content/me/img_4886-720.avif 540w, content/me/img_4886-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4888-480.avif" srcset="content/me/img_4888-480.avif 360w, content/me/img_4888-720.avif 540w, content/me/img_4888-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4951-480.avif" srcset="content/me/img_4951-480.avif 360w, content/me/img_4951-720.avif 540w, content/me/img_4951-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_4961-480.avif" srcset="content/me/img_4961-480.avif 360w, content/me/img_4961-720.avif 540w, content/me/img_4961-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5083-480.avif" srcset="content/me/img_5083-480.avif 360w, content/me/img_5083-720.avif 540w, content/me/img_5083-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5100-480.avif" srcset="content/me/img_5100-480.avif 360w, content/me/img_5100-720.avif 540w, content/me/img_5100-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5104-480.avif" srcset="content/me/img_5104-480.avif 360w, content/me/img_5104-720.avif 540w, content/me/img_5104-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5173-480.avif" srcset="content/me/img_5173-480.avif 360w, content/me/img_5173-720.avif 540w, content/me/img_5173-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5220-480.avif" srcset="content/me/img_5220-480.avif 360w, content/me/img_5220-720.avif 540w, content/me/img_5220-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5226-480.avif" srcset="content/me/img_5226-480.avif 360w, content/me/img_5226-720.avif 540w, content/me/img_5226-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5269-480.avif" srcset="content/me/img_5269-480.avif 1044w, content/me/img_5269-720.avif 1565w, content/me/img_5269-960.avif 2087w" sizes="(max-width:1060px) calc(100vw - 16px), 1044px" width="1044" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5315-480.avif" srcset="content/me/img_5315-480.avif 360w, content/me/img_5315-720.avif 540w, content/me/img_5315-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5321-480.avif" srcset="content/me/img_5321-480.avif 360w, content/me/img_5321-720.avif 540w, content/me/img_5321-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5386-480.avif" srcset="content/me/img_5386-480.avif 360w, content/me/img_5386-720.avif 540w, content/me/img_5386-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5395-409.avif" srcset="content/me/img_5395-409.avif 612w" sizes="(max-width:628px) calc(100vw - 16px), 612px" width="718" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5406-480.avif" srcset="content/me/img_5406-480.avif 640w, content/me/img_5406-720.avif 960w, content/me/img_5406-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5408-480.avif" srcset="content/me/img_5408-480.avif 360w, content/me/img_5408-720.avif 540w, content/me/img_5408-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <span class="crop" style="width:263.7px"><img src="content/me/img_5409-480.avif" srcset="content/me/img_5409-480.avif 221w, content/me/img_5409-720.avif 331w, content/me/img_5409-960.avif 442w" sizes="279px" width="221" height="480" alt="Universe" style="width:278.8px;height:605.5px;margin:-50.5px 0 0 -7.6px" loading="lazy" decoding="async"></span>
+  <img src="content/me/img_5426-480.avif" srcset="content/me/img_5426-480.avif 640w, content/me/img_5426-720.avif 960w, content/me/img_5426-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5427-480.avif" srcset="content/me/img_5427-480.avif 464w, content/me/img_5427-720.avif 695w, content/me/img_5427-960.avif 927w" sizes="(max-width:480px) calc(100vw - 16px), 464px" width="464" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5430-480.avif" srcset="content/me/img_5430-480.avif 360w, content/me/img_5430-720.avif 540w, content/me/img_5430-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <span class="crop" style="width:849.0px"><img src="content/me/img_5459-480.avif" srcset="content/me/img_5459-480.avif 1044w, content/me/img_5459-720.avif 1565w, content/me/img_5459-960.avif 2087w" sizes="1044px" width="1044" height="480" alt="Universe" style="width:1043.5px;height:480.0px;margin:0.0px 0 0 -97.0px" loading="lazy" decoding="async"></span>
+  <img src="content/me/img_5488-480.avif" srcset="content/me/img_5488-480.avif 360w, content/me/img_5488-720.avif 540w, content/me/img_5488-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5568-480.avif" srcset="content/me/img_5568-480.avif 360w, content/me/img_5568-720.avif 540w, content/me/img_5568-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5614-480.avif" srcset="content/me/img_5614-480.avif 360w, content/me/img_5614-720.avif 540w, content/me/img_5614-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5660-480.avif" srcset="content/me/img_5660-480.avif 360w, content/me/img_5660-720.avif 540w, content/me/img_5660-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5708-480.avif" srcset="content/me/img_5708-480.avif 640w, content/me/img_5708-720.avif 960w, content/me/img_5708-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5711-480.avif" srcset="content/me/img_5711-480.avif 360w, content/me/img_5711-720.avif 540w, content/me/img_5711-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5749-480.avif" srcset="content/me/img_5749-480.avif 360w, content/me/img_5749-720.avif 540w, content/me/img_5749-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5750-480.avif" srcset="content/me/img_5750-480.avif 360w, content/me/img_5750-720.avif 540w, content/me/img_5750-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5775-480.avif" srcset="content/me/img_5775-480.avif 1044w, content/me/img_5775-720.avif 1565w, content/me/img_5775-960.avif 2087w" sizes="(max-width:1060px) calc(100vw - 16px), 1044px" width="1044" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5813-480.avif" srcset="content/me/img_5813-480.avif 360w, content/me/img_5813-720.avif 540w, content/me/img_5813-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5822-480.avif" srcset="content/me/img_5822-480.avif 360w, content/me/img_5822-720.avif 540w, content/me/img_5822-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5916-480.avif" srcset="content/me/img_5916-480.avif 360w, content/me/img_5916-720.avif 540w, content/me/img_5916-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5968-480.avif" srcset="content/me/img_5968-480.avif 360w, content/me/img_5968-720.avif 540w, content/me/img_5968-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5971-480.avif" srcset="content/me/img_5971-480.avif 360w, content/me/img_5971-720.avif 540w, content/me/img_5971-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5982-480.avif" srcset="content/me/img_5982-480.avif 360w, content/me/img_5982-720.avif 540w, content/me/img_5982-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5986-480.avif" srcset="content/me/img_5986-480.avif 360w, content/me/img_5986-720.avif 540w, content/me/img_5986-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_5998-480.avif" srcset="content/me/img_5998-480.avif 360w, content/me/img_5998-720.avif 540w, content/me/img_5998-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6004-480.avif" srcset="content/me/img_6004-480.avif 360w, content/me/img_6004-720.avif 540w, content/me/img_6004-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6020-480.avif" srcset="content/me/img_6020-480.avif 360w, content/me/img_6020-720.avif 540w, content/me/img_6020-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6031-480.avif" srcset="content/me/img_6031-480.avif 360w, content/me/img_6031-720.avif 540w, content/me/img_6031-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6057-480.avif" srcset="content/me/img_6057-480.avif 360w, content/me/img_6057-720.avif 540w, content/me/img_6057-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6060-480.avif" srcset="content/me/img_6060-480.avif 360w, content/me/img_6060-720.avif 540w, content/me/img_6060-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6098-480.avif" srcset="content/me/img_6098-480.avif 360w, content/me/img_6098-720.avif 540w, content/me/img_6098-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6104-480.avif" srcset="content/me/img_6104-480.avif 360w, content/me/img_6104-720.avif 540w, content/me/img_6104-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6115-480.avif" srcset="content/me/img_6115-480.avif 360w, content/me/img_6115-720.avif 540w, content/me/img_6115-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6144-480.avif" srcset="content/me/img_6144-480.avif 360w, content/me/img_6144-720.avif 540w, content/me/img_6144-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <video muted loop playsinline preload="none" poster="content/me/img_6145-poster.avif" width="270" height="480" loading="lazy" src="content/row/img_6145-row.mp4" data-full="content/me/img_6145.mp4"></video>
+  <img src="content/me/img_6219-480.avif" srcset="content/me/img_6219-480.avif 640w, content/me/img_6219-720.avif 960w, content/me/img_6219-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6274-480.avif" srcset="content/me/img_6274-480.avif 640w, content/me/img_6274-720.avif 960w, content/me/img_6274-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6275-480.avif" srcset="content/me/img_6275-480.avif 360w, content/me/img_6275-720.avif 540w, content/me/img_6275-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6279-480.avif" srcset="content/me/img_6279-480.avif 640w, content/me/img_6279-720.avif 960w, content/me/img_6279-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6327-480.avif" srcset="content/me/img_6327-480.avif 360w, content/me/img_6327-720.avif 540w, content/me/img_6327-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6363-480.avif" srcset="content/me/img_6363-480.avif 360w, content/me/img_6363-720.avif 540w, content/me/img_6363-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6374-480.avif" srcset="content/me/img_6374-480.avif 360w, content/me/img_6374-720.avif 540w, content/me/img_6374-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6401-480.avif" srcset="content/me/img_6401-480.avif 868w" sizes="(max-width:884px) calc(100vw - 16px), 868px" width="868" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6402-480.avif" srcset="content/me/img_6402-480.avif 864w" sizes="(max-width:880px) calc(100vw - 16px), 864px" width="864" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6532-480.avif" srcset="content/me/img_6532-480.avif 640w, content/me/img_6532-720.avif 960w, content/me/img_6532-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6560-480.avif" srcset="content/me/img_6560-480.avif 360w, content/me/img_6560-720.avif 540w, content/me/img_6560-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6653-480.avif" srcset="content/me/img_6653-480.avif 360w, content/me/img_6653-720.avif 540w, content/me/img_6653-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6748-480.avif" srcset="content/me/img_6748-480.avif 360w, content/me/img_6748-720.avif 540w, content/me/img_6748-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6867-480.avif" srcset="content/me/img_6867-480.avif 360w, content/me/img_6867-720.avif 540w, content/me/img_6867-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6868-480.avif" srcset="content/me/img_6868-480.avif 360w, content/me/img_6868-720.avif 540w, content/me/img_6868-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_6942-480.avif" srcset="content/me/img_6942-480.avif 272w, content/me/img_6942-720.avif 408w, content/me/img_6942-960.avif 544w" sizes="(max-width:288px) calc(100vw - 16px), 272px" width="272" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7048-480.avif" srcset="content/me/img_7048-480.avif 360w, content/me/img_7048-720.avif 540w, content/me/img_7048-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7055-480.avif" srcset="content/me/img_7055-480.avif 360w, content/me/img_7055-720.avif 540w, content/me/img_7055-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7166-480.avif" srcset="content/me/img_7166-480.avif 360w, content/me/img_7166-720.avif 540w, content/me/img_7166-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7230-480.avif" srcset="content/me/img_7230-480.avif 360w, content/me/img_7230-720.avif 540w, content/me/img_7230-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7235-480.avif" srcset="content/me/img_7235-480.avif 360w, content/me/img_7235-720.avif 540w, content/me/img_7235-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7338-480.avif" srcset="content/me/img_7338-480.avif 360w, content/me/img_7338-720.avif 540w, content/me/img_7338-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7350-480.avif" srcset="content/me/img_7350-480.avif 360w, content/me/img_7350-720.avif 540w, content/me/img_7350-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7357-480.avif" srcset="content/me/img_7357-480.avif 360w, content/me/img_7357-720.avif 540w, content/me/img_7357-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7362-480.avif" srcset="content/me/img_7362-480.avif 360w, content/me/img_7362-720.avif 540w, content/me/img_7362-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7368-480.avif" srcset="content/me/img_7368-480.avif 360w, content/me/img_7368-720.avif 540w, content/me/img_7368-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7372-480.avif" srcset="content/me/img_7372-480.avif 360w, content/me/img_7372-720.avif 540w, content/me/img_7372-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7446-480.avif" srcset="content/me/img_7446-480.avif 640w, content/me/img_7446-720.avif 960w, content/me/img_7446-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7489-480.avif" srcset="content/me/img_7489-480.avif 360w, content/me/img_7489-720.avif 540w, content/me/img_7489-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7511-480.avif" srcset="content/me/img_7511-480.avif 360w, content/me/img_7511-720.avif 540w, content/me/img_7511-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7514-480.avif" srcset="content/me/img_7514-480.avif 360w, content/me/img_7514-720.avif 540w, content/me/img_7514-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_7966-480.avif" srcset="content/me/img_7966-480.avif 360w, content/me/img_7966-720.avif 540w, content/me/img_7966-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8258-480.avif" srcset="content/me/img_8258-480.avif 360w, content/me/img_8258-720.avif 540w, content/me/img_8258-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8259-480.avif" srcset="content/me/img_8259-480.avif 360w, content/me/img_8259-720.avif 540w, content/me/img_8259-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8437-480.avif" srcset="content/me/img_8437-480.avif 360w, content/me/img_8437-720.avif 540w, content/me/img_8437-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8449-480.avif" srcset="content/me/img_8449-480.avif 360w, content/me/img_8449-720.avif 540w, content/me/img_8449-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8531-480.avif" srcset="content/me/img_8531-480.avif 360w, content/me/img_8531-720.avif 540w, content/me/img_8531-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8532-480.avif" srcset="content/me/img_8532-480.avif 360w, content/me/img_8532-720.avif 540w, content/me/img_8532-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8546-480.avif" srcset="content/me/img_8546-480.avif 360w, content/me/img_8546-720.avif 540w, content/me/img_8546-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8584-480.avif" srcset="content/me/img_8584-480.avif 360w, content/me/img_8584-720.avif 540w, content/me/img_8584-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8615-480.avif" srcset="content/me/img_8615-480.avif 360w, content/me/img_8615-720.avif 540w, content/me/img_8615-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8652-480.avif" srcset="content/me/img_8652-480.avif 640w, content/me/img_8652-720.avif 960w, content/me/img_8652-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8662-480.avif" srcset="content/me/img_8662-480.avif 384w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8699-480.avif" srcset="content/me/img_8699-480.avif 360w, content/me/img_8699-720.avif 540w, content/me/img_8699-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8709-480.avif" srcset="content/me/img_8709-480.avif 360w, content/me/img_8709-720.avif 540w, content/me/img_8709-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_8900-480.avif" srcset="content/me/img_8900-480.avif 360w, content/me/img_8900-720.avif 540w, content/me/img_8900-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_9008-480.avif" srcset="content/me/img_9008-480.avif 640w, content/me/img_9008-720.avif 960w, content/me/img_9008-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_9026-480.avif" srcset="content/me/img_9026-480.avif 360w, content/me/img_9026-720.avif 540w, content/me/img_9026-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_9453-480.avif" srcset="content/me/img_9453-480.avif 360w, content/me/img_9453-720.avif 540w, content/me/img_9453-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_9456-480.avif" srcset="content/me/img_9456-480.avif 360w, content/me/img_9456-720.avif 540w, content/me/img_9456-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_9516-480.avif" srcset="content/me/img_9516-480.avif 360w, content/me/img_9516-720.avif 540w, content/me/img_9516-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_9530-480.avif" srcset="content/me/img_9530-480.avif 360w, content/me/img_9530-720.avif 540w, content/me/img_9530-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_9673-480.avif" srcset="content/me/img_9673-480.avif 640w, content/me/img_9673-720.avif 960w, content/me/img_9673-960.avif 1280w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_9691-480.avif" srcset="content/me/img_9691-480.avif 290w, content/me/img_9691-720.avif 435w, content/me/img_9691-960.avif 581w" sizes="(max-width:306px) calc(100vw - 16px), 290px" width="290" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_9706-480.avif" srcset="content/me/img_9706-480.avif 360w, content/me/img_9706-720.avif 540w, content/me/img_9706-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/img_9831-480.avif" srcset="content/me/img_9831-480.avif 360w, content/me/img_9831-720.avif 540w, content/me/img_9831-960.avif 720w" sizes="(max-width:376px) calc(100vw - 16px), 360px" width="360" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/screenshot_2026_02_18_at_12_22_55-480.avif" srcset="content/me/screenshot_2026_02_18_at_12_22_55-480.avif 427w, content/me/screenshot_2026_02_18_at_12_22_55-720.avif 641w, content/me/screenshot_2026_02_18_at_12_22_55-960.avif 854w" sizes="(max-width:443px) calc(100vw - 16px), 427px" width="427" height="480" alt="Universe" loading="lazy" decoding="async">
+  <img src="content/me/screenshot_2026_04_08_at_23_58_24-480.avif" srcset="content/me/screenshot_2026_04_08_at_23_58_24-480.avif 963w, content/me/screenshot_2026_04_08_at_23_58_24-720.avif 1444w, content/me/screenshot_2026_04_08_at_23_58_24-960.avif 1925w" sizes="(max-width:979px) calc(100vw - 16px), 963px" width="963" height="480" alt="Universe" loading="lazy" decoding="async">
+</div>
+</details>
+
+<p class="contact"><span hidden><a href="tel:+33620113247">+33 6 20 11 32 47</a><a href="https://instagram.com/niels_schack" target="_blank" rel="noopener">@niels_schack</a><a href="mailto:schack.niels@gmail.com">schack.niels@gmail.com</a></span><a href="#contact">Contact</a></p>
+
+<dialog><button>Back</button><video playsinline loop></video><img alt=""><p class="contact"><span hidden><a href="tel:+33620113247">+33 6 20 11 32 47</a><a href="https://instagram.com/niels_schack" target="_blank" rel="noopener">@niels_schack</a><a href="mailto:schack.niels@gmail.com">schack.niels@gmail.com</a></span><a href="#contact">Contact</a></p></dialog>
+
+<script>
+// The only script. HTML can open and close a project but cannot start its films or let go
+// of them. Films carry preload="none", so a closed project fetches nothing. Opening one
+// plays its films; closing it calls load(), which drops the stream and the decoder and,
+// because of preload="none", fetches nothing again. toggle does not bubble, hence capture.
+const films = (project, act) => project.querySelectorAll("video").forEach(act);
+// Closing a project lets go of its films; while it is open, only the films on screen play (see the end).
+addEventListener("toggle", (e) => { if (!e.target.open) films(e.target, (v) => v.load()); }, true);
+// A film with data-start and data-end only shows that part, looped (in the row and full screen).
+const clip = (v, start, end) => {
+  v.addEventListener("loadedmetadata", () => { if (v.currentTime < start) v.currentTime = start; });
+  v.addEventListener("timeupdate", () => { if (v.currentTime < start - 1 || v.currentTime >= end) v.currentTime = start; });
+};
+document.querySelectorAll("details video[data-start]").forEach((v) => clip(v, +v.dataset.start, +v.dataset.end));
+if (document.querySelector("details[open]")) films(document.querySelector("details[open]"), (v) => v.play());
+// Phones (868px and narrower): each project's first photo or film fills the screen's width,
+// and the rest of its row takes the same height. Computers keep the 480px rows.
+const base = (el) => {
+  if (el.matches("a")) el = el.firstElementChild;
+  if (el.classList.contains("crop")) return parseFloat(el.style.width) || 341;
+  return parseFloat(el.style.width) || +el.getAttribute("width");
+};
+const fit = () => {
+  const phone = matchMedia("(max-width: 868px)").matches;
+  document.querySelectorAll("details > div").forEach((row) => {
+    // On phones only, some projects are shown smaller than the others; computers show every project at full size.
+    const s = { "Music": 0.85, "JDS Architects": 0.72, "Robert Mendoza": 0.95 }[row.parentElement.querySelector("summary").textContent] || 1;
+    const k = phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) * s : "";
+    for (const el of row.children) el.style.zoom = k;
+  });
+};
+fit();
+addEventListener("resize", fit);
+// Clicking a film opens it full screen in the dialog, with sound, from where it was;
+// back (or Escape) closes it and lets go of the stream.
+// A film's sound is kept in its own small file (data-sound) and only plays here, kept in
+// step with the picture.
+const dialog = document.querySelector("dialog"), big = dialog.querySelector("video"), sound = new Audio();
+sound.loop = true;
+document.querySelectorAll("details video").forEach((v) => v.addEventListener("click", () => {
+  // Full screen holds the film's whole project: swipe (or the arrow) for its other films and photos.
+  stills = [...v.closest("div").children].map(media).filter(Boolean);
+  show(stills.indexOf(v), true);
+  dialog.showModal();
+}));
+big.addEventListener("loadedmetadata", () => { if (big.dataset.end && big.currentTime < +big.dataset.start) big.currentTime = +big.dataset.start; });
+big.addEventListener("timeupdate", () => {
+  if (big.dataset.end && (big.currentTime < +big.dataset.start - 1 || big.currentTime >= +big.dataset.end)) big.currentTime = +big.dataset.start;
+  if (sound.src && !sound.paused && !sound.seeking && Math.abs(sound.currentTime - big.currentTime) > 0.4) sound.currentTime = big.currentTime;
+});
+// While the film is still loading the sound pauses, and it picks up in step once the film
+// plays: on a phone the first opening loads the film from scratch, and the sound used to
+// race ahead and keep jumping back.
+big.addEventListener("waiting", () => { if (sound.src) sound.pause(); });
+big.addEventListener("playing", () => { if (sound.src) { sound.currentTime = big.currentTime; sound.play(); } });
+// Paintings and Photography: a click opens the photo full screen, at its largest size.
+document.querySelectorAll("p.contact").forEach((ct) => ct.lastElementChild.addEventListener("click", (e) => {
+  e.preventDefault(); ct.firstElementChild.hidden = !ct.firstElementChild.hidden;
+  // When it opens lower than the screen (a project is open above it), the page glides down to show it all.
+  if (!ct.firstElementChild.hidden && !ct.closest("dialog")) requestAnimationFrame(() => {
+    const vh = visualViewport ? visualViewport.height : innerHeight, b = ct.getBoundingClientRect().bottom;
+    if (b > vh - 8) scrollBy({ top: b - vh + 8, behavior: "smooth" });
+  });
+}));
+const still = dialog.querySelector("dialog img");
+// A painting shows its label in full screen, like a gallery wall label: title in italics, then medium and size.
+const cap = document.createElement("p"); cap.className = "cap"; cap.hidden = true;
+dialog.querySelector("p.contact").before(cap);
+document.querySelectorAll("details").forEach((d) => {
+  if (!["Painting", "Photography"].includes(d.querySelector("summary").textContent)) return;
+  d.classList.add("big");
+  const imgs = [...d.querySelectorAll("div img")];
+  imgs.forEach((i) => i.addEventListener("click", () => {
+    stills = imgs; show(imgs.indexOf(i));
+    dialog.showModal();
+  }));
+});
+// In full screen, a swipe left shows the next photo or film and a swipe right the previous one.
+let stills = [], at = 0, x0 = null, y0 = 0;
+const media = (el) => (el.matches("img, video") ? el : el.querySelector("img, video"));
+function show(n, fromRow) {
+  at = (n + stills.length) % stills.length;
+  const m = stills[at], many = stills.length > 1 ? " many" : "";
+  const c = (m.dataset.cap || "").split("|");
+  cap.hidden = !m.dataset.cap;
+  if (m.dataset.cap) { cap.textContent = ""; const t = document.createElement("i"); t.textContent = c[0]; cap.append(t); c.slice(2).filter(Boolean).forEach((l) => cap.append(document.createElement("br"), l)); }
+  big.pause(); sound.pause();
+  if (m.matches("video")) {
+    still.removeAttribute("src");
+    // The row plays a light copy (content/row); full screen plays the full-quality film.
+    big.src = m.dataset.full || m.currentSrc || m.src;
+    big.dataset.start = m.dataset.start || "";
+    big.dataset.end = m.dataset.end || "";
+    big.currentTime = fromRow ? m.currentTime : +(m.dataset.start || 0);
+    big.muted = true;
+    dialog.className = many.trim();
+    big.play().catch(() => {});
+    // The sound starts with the tap (phones only allow it then), then waits for the picture.
+    if (m.dataset.sound) { sound.src = m.dataset.sound; sound.currentTime = big.currentTime; sound.play().catch(() => {}); }
+    else { sound.removeAttribute("src"); sound.load(); }
+  } else {
+    big.removeAttribute("src"); big.load();
+    sound.removeAttribute("src"); sound.load();
+    const sizes = m.srcset ? m.srcset.split(",").map((c) => c.trim().split(" ")[0]) : [];
+    still.src = sizes[sizes.length - 1] || m.src;
+    dialog.className = "still" + many;
+  }
+}
+dialog.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+dialog.addEventListener("touchend", (e) => {
+  if (x0 === null || !dialog.open) return;
+  const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
+}, { passive: true });
+// The arrow (or the arrow keys on a computer) also goes to the next one.
+const nx = document.createElement("span"); nx.className = "nx"; dialog.append(nx);
+nx.addEventListener("click", () => show(at + 1));
+addEventListener("keydown", (e) => {
+  if (!dialog.open) return;
+  if (e.key === "ArrowRight") show(at + 1);
+  if (e.key === "ArrowLeft") show(at - 1);
+});
+// Every other photo opens full screen too, with its project's films and photos one swipe away
+// (the Music photos keep their link to Spotify).
+document.querySelectorAll("details > div img").forEach((i) => {
+  if (i.closest("a") || i.closest(".big")) return;
+  i.addEventListener("click", () => {
+    stills = [...i.closest("div").children].map(media).filter(Boolean);
+    show(stills.indexOf(i));
+    dialog.showModal();
+  });
+});
+dialog.querySelector("button").addEventListener("click", () => dialog.close());
+dialog.addEventListener("close", () => {
+  big.pause(); big.removeAttribute("src"); big.load();
+  sound.pause(); sound.removeAttribute("src"); sound.load();
+  still.removeAttribute("src");
+});
+// Phones: the arrow shows while the open project has more to swipe to, and goes at the last image.
+document.querySelectorAll("details").forEach((d) => {
+  const r = d.querySelector("div"), upd = () => d.classList.toggle("more", r.scrollLeft + r.clientWidth < r.scrollWidth - 8);
+  d.addEventListener("toggle", upd); r.addEventListener("scroll", upd, { passive: true });
+  // Opening a project lower down glides the page up a little, so its photos are fully in view
+  // (phones and computers).
+  d.addEventListener("toggle", () => {
+    if (!d.open) return;
+    setTimeout(() => {
+      // The next project's name shows underneath too, so it is easy to open next (phones and computers).
+      let n = d.nextElementSibling; if (n && n.matches("details")) n = n.querySelector("summary");
+      const end = n || r;
+      const b = end.getBoundingClientRect().bottom, t = d.getBoundingClientRect().top;
+      if (matchMedia("(max-width: 868px)").matches && n) {
+        // Phones: the next project's name sits exactly at the bottom of the screen, and the one
+        // after it stays out of view, so nothing shows cut in half.
+        const vh = visualViewport ? visualViewport.height : innerHeight, after = (n.closest("details") || n).nextElementSibling;
+        const peek = b <= vh && after && after.getBoundingClientRect().top < vh - 1;
+        if (b > vh || peek) scrollBy({ top: Math.min(b - vh, t - 8), behavior: "smooth" });
+      } else if (b > innerHeight - 8) scrollBy({ top: Math.min(b - innerHeight + 16, t - 8), behavior: "smooth" });
+    }, 60);
+  });
+});
+// Smoothness: films only play while they are on screen and no full screen is open, so the
+// phone never decodes films nobody sees.
+const onScreen = new IntersectionObserver((es) => es.forEach((e) => {
+  const v = e.target;
+  if (e.isIntersecting && v.closest("details").open && !dialog.open) v.play().catch(() => {}); else v.pause();
+}), { threshold: 0.2 });
+document.querySelectorAll("details video").forEach((v) => onScreen.observe(v));
+const openFull = dialog.showModal.bind(dialog);
+dialog.showModal = () => { document.querySelectorAll("details video").forEach((v) => v.pause()); openFull(); };
+dialog.addEventListener("close", () => document.querySelectorAll("details[open] video").forEach((v) => {
+  const b = v.getBoundingClientRect(); if (b.right > 0 && b.left < innerWidth && b.bottom > 0 && b.top < innerHeight) v.play().catch(() => {});
+}));
+// Touching or pointing at a project name starts loading its first photos and film before the tap ends.
+document.querySelectorAll("summary").forEach((s) => ["pointerenter", "touchstart"].forEach((ev) => s.addEventListener(ev, () => {
+  const r = s.parentElement.querySelector("div");
+  [...r.querySelectorAll("img")].slice(0, 3).forEach((i) => (i.loading = "eager"));
+  const v = r.querySelector("video"); if (v && v.preload === "none") v.preload = "auto";
+}, { once: true, passive: true })));
+// In full screen the photos either side are fetched ahead, so a swipe shows the next one at once.
+const showOne = show;
+show = function (n, fromRow) {
+  showOne(n, fromRow);
+  [at + 1, at - 1].forEach((k) => {
+    const m = stills[(k + stills.length) % stills.length];
+    if (!m || !m.matches("img")) return;
+    const s = m.srcset ? m.srcset.split(",").map((c) => c.trim().split(" ")[0]) : [];
+    new Image().src = s[s.length - 1] || m.src;
+  });
+};
+// Computers: a two-finger sideways swipe on the trackpad goes to the next or previous one in full
+// screen (one step per swipe, and the browser's own back gesture is held off).
+let wx = 0, wLock = false, wTimer;
+dialog.addEventListener("wheel", (e) => {
+  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+  e.preventDefault();
+  clearTimeout(wTimer); wTimer = setTimeout(() => { wx = 0; wLock = false; }, 200);
+  if (wLock) return;
+  wx += e.deltaX;
+  if (Math.abs(wx) > 50) { show(at + (wx > 0 ? 1 : -1)); wLock = true; wx = 0; }
+}, { passive: false });
+</script>
