@@ -696,8 +696,11 @@ document.querySelectorAll("details").forEach((d) => {
   d.addEventListener("toggle", () => {
     if (!d.open) return;
     setTimeout(() => {
-      const b = r.getBoundingClientRect().bottom, t = d.getBoundingClientRect().top;
-      if (b > innerHeight - 8) scrollBy({ top: Math.min(b - innerHeight + 24, t - 8), behavior: "smooth" });
+      // On phones the next project's name shows underneath too, so it is easy to tap next.
+      let n = d.nextElementSibling; if (n && n.matches("details")) n = n.querySelector("summary");
+      const end = n && matchMedia("(max-width: 868px)").matches ? n : r;
+      const b = end.getBoundingClientRect().bottom, t = d.getBoundingClientRect().top;
+      if (b > innerHeight - 8) scrollBy({ top: Math.min(b - innerHeight + 16, t - 8), behavior: "smooth" });
     }, 60);
   });
 });
