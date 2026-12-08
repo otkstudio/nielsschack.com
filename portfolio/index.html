@@ -363,7 +363,6 @@ details > div::-webkit-scrollbar { display: none }
   <img data-cap="||Photographer::Lisa Michalik" src="content/music/niels_schack_albums_songs_concerts_deezer-480.avif" srcset="content/music/niels_schack_albums_songs_concerts_deezer-480.avif 480w, content/music/niels_schack_albums_songs_concerts_deezer-720.avif 720w, content/music/niels_schack_albums_songs_concerts_deezer-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Music" loading="lazy" decoding="async">
   <img src="content/music/niels_schack_car-480.avif" srcset="content/music/niels_schack_car-480.avif 659w, content/music/niels_schack_car-720.avif 989w, content/music/niels_schack_car-812.avif 1115w" sizes="(max-width:675px) calc(100vw - 16px), 659px" width="659" height="480" alt="Music" loading="lazy" decoding="async">
   <video data-cap="“April”||DOP::Colt Morgan|Director &amp; Music::Niels Schack" muted loop playsinline preload="none" poster="content/music/niels_april_horizontal-poster.avif" width="853" height="480" loading="lazy" src="content/row/niels_april_horizontal-row.mp4" data-full="content/music/niels_april_horizontal.mp4" data-sound="content/audio/niels_april_horizontal.m4a"></video>
-  <a href="https://open.spotify.com/artist/3OKemcnj5vE83dE29cd7Ma" target="_blank" rel="noopener"><img src="content/music/premiere_skyline_by_niels_schack_robin_watine-480.avif" srcset="content/music/premiere_skyline_by_niels_schack_robin_watine-480.avif 658w, content/music/premiere_skyline_by_niels_schack_robin_watine-720.avif 987w, content/music/premiere_skyline_by_niels_schack_robin_watine-960.avif 1316w" sizes="(max-width:674px) calc(100vw - 16px), 658px" width="658" height="480" alt="Music" loading="lazy" decoding="async"></a>
   <video data-cap="“Maybe blue”||Director::Adryen Barreyat|Music::Niels Schack" muted loop playsinline preload="none" poster="content/music/teaser_insta_2_29_avril_b-poster.avif" width="270" height="480" loading="lazy" src="content/row/teaser_insta_2_29_avril_b-row.mp4" data-full="content/music/teaser_insta_2_29_avril_b.mp4" data-sound="content/audio/teaser_insta_2_29_avril_b.m4a"></video>
   <video data-cap="“Pyrex/Husky”||Director::Claudio Zenger|Music &amp; Art Director::Niels Schack" muted loop playsinline preload="none" poster="content/music/pyrex_husky-poster.avif" width="619" height="480" loading="lazy" src="content/music/pyrex_husky-row.mp4" data-full="content/music/pyrex_husky.mp4" data-sound="content/music/pyrex_husky.m4a"></video>
   <video data-cap="“Skyline”||Director::Robin Watine|Art Director &amp; Music::Niels Schack|Production::Alix" data-offset="4" muted loop playsinline preload="none" poster="content/music/skyline-poster.avif" width="853" height="480" loading="lazy" src="content/music/skyline-row.mp4" data-full="content/music/skyline.mp4" data-sound="content/music/skyline.m4a"></video>
@@ -607,7 +606,7 @@ const clip = (v, start, end) => {
 document.querySelectorAll("details video[data-start]").forEach((v) => clip(v, +v.dataset.start, +v.dataset.end));
 if (document.querySelector("details[open]")) films(document.querySelector("details[open]"), (v) => v.play());
 // Phones (868px and narrower): each project's first photo or film fills the screen's width,
-// and the rest of its row takes the same height. Computers show every row 10% smaller (432px).
+// and the rest of its row takes the same height. Computers show every row a little smaller (454px).
 const base = (el) => {
   if (el.matches("a")) el = el.firstElementChild;
   if (el.classList.contains("crop")) return parseFloat(el.style.width) || 341;
@@ -618,7 +617,7 @@ const fit = () => {
   document.querySelectorAll("details > div").forEach((row) => {
     // On phones only, some projects are shown smaller than the others; computers show every project at full size.
     const s = { "Music": 0.85, "JDS Architects": 0.72, "Robert Mendoza": 0.95 }[row.parentElement.querySelector("summary").textContent] || 1;
-    const k = phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) * s : 0.9;
+    const k = phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) * s : 0.945;
     for (const el of row.children) el.style.zoom = k;
   });
 };
