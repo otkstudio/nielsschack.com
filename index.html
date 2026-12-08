@@ -6,6 +6,9 @@
 <meta name="description" content="Niels Schack, Art Director">
 <!-- An empty icon: without it every browser asks the server for /favicon.ico. -->
 <link rel="icon" href="data:,">
+<!-- The two weights of Jost start loading straight away, so the text never jumps when they arrive. -->
+<link rel="preload" href="content/fonts/jost-300.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="content/fonts/jost-400.woff" as="font" type="font/woff" crossorigin>
 <style>
 /* The whole stylesheet. Everything else is the browser's own: the 8px page margin and
    the open and closed state (the triangles are hidden). The details elements share a name, so opening one closes the others.
@@ -60,6 +63,16 @@ dialog .nx { display: none; position: absolute; right: 24px; bottom: 8px; paddin
 dialog .nx::after { content: "\2192" }
 dialog.many .nx { display: block }
 details > div img { cursor: pointer }
+/* Smoothness: no grey flash when tapping on phones; a sideways swipe in a row never turns into
+   the browser's back gesture; no scrollbar in Safari either. On phones each swipe settles neatly
+   on the next photo or film. */
+html { -webkit-tap-highlight-color: transparent }
+details > div { overscroll-behavior-x: contain }
+details > div::-webkit-scrollbar { display: none }
+@media (max-width: 868px) {
+  details > div { scroll-snap-type: x mandatory; scroll-padding: 0 8px }
+  details > div > * { scroll-snap-align: start }
+}
 </style>
 
 <h1>Niels Schack</h1>
@@ -582,7 +595,8 @@ details > div img { cursor: pointer }
 // plays its films; closing it calls load(), which drops the stream and the decoder and,
 // because of preload="none", fetches nothing again. toggle does not bubble, hence capture.
 const films = (project, act) => project.querySelectorAll("video").forEach(act);
-addEventListener("toggle", (e) => films(e.target, (v) => (e.target.open ? v.play() : v.load())), true);
+// Closing a project lets go of its films; while it is open, only the films on screen play (see the end).
+addEventListener("toggle", (e) => { if (!e.target.open) films(e.target, (v) => v.load()); }, true);
 // A film with data-start and data-end only shows that part, looped (in the row and full screen).
 const clip = (v, start, end) => {
   v.addEventListener("loadedmetadata", () => { if (v.currentTime < start) v.currentTime = start; });
@@ -712,4 +726,33 @@ document.querySelectorAll("details").forEach((d) => {
     }, 60);
   });
 });
+// Smoothness: films only play while they are on screen and no full screen is open, so the
+// phone never decodes films nobody sees.
+const onScreen = new IntersectionObserver((es) => es.forEach((e) => {
+  const v = e.target;
+  if (e.isIntersecting && v.closest("details").open && !dialog.open) v.play().catch(() => {}); else v.pause();
+}), { threshold: 0.2 });
+document.querySelectorAll("details video").forEach((v) => onScreen.observe(v));
+const openFull = dialog.showModal.bind(dialog);
+dialog.showModal = () => { document.querySelectorAll("details video").forEach((v) => v.pause()); openFull(); };
+dialog.addEventListener("close", () => document.querySelectorAll("details[open] video").forEach((v) => {
+  const b = v.getBoundingClientRect(); if (b.right > 0 && b.left < innerWidth && b.bottom > 0 && b.top < innerHeight) v.play().catch(() => {});
+}));
+// Touching or pointing at a project name starts loading its first photos and film before the tap ends.
+document.querySelectorAll("summary").forEach((s) => ["pointerenter", "touchstart"].forEach((ev) => s.addEventListener(ev, () => {
+  const r = s.parentElement.querySelector("div");
+  [...r.querySelectorAll("img")].slice(0, 3).forEach((i) => (i.loading = "eager"));
+  const v = r.querySelector("video"); if (v && v.preload === "none") v.preload = "auto";
+}, { once: true, passive: true })));
+// In full screen the photos either side are fetched ahead, so a swipe shows the next one at once.
+const showOne = show;
+show = function (n, fromRow) {
+  showOne(n, fromRow);
+  [at + 1, at - 1].forEach((k) => {
+    const m = stills[(k + stills.length) % stills.length];
+    if (!m || !m.matches("img")) return;
+    const s = m.srcset ? m.srcset.split(",").map((c) => c.trim().split(" ")[0]) : [];
+    new Image().src = s[s.length - 1] || m.src;
+  });
+};
 </script>
