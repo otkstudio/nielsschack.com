@@ -36,6 +36,9 @@ div > a { flex: none; line-height: 0 }
 details video { cursor: pointer }
 dialog { box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 8px; border: 0; background: #fff; flex-direction: column }
 dialog[open] { display: flex }
+/* Full screen fills exactly the visible screen on phones too, and the page behind it does not scroll. */
+dialog { height: 100dvh; overflow: hidden; overscroll-behavior: contain }
+html:has(dialog[open]) { overflow: hidden }
 dialog::backdrop { background: #fff }
 dialog video { flex: 1; min-height: 0; width: 100%; object-fit: contain; zoom: 1; cursor: auto }
 /* back sits where the name does, the email where it does on the page */
@@ -56,7 +59,7 @@ html p.label { margin: 2.5em 0 0 }
 /* Phones: a small grey arrow on the open project's line says the row continues to the right. */
 @media (max-width: 868px) { details[open].more > summary::after { content: "\2192"; float: right; color: #d4d4d4; font-weight: 300 } }
 /* Full screen photos: a light grey arrow at the bottom right shows you can go to the next one. */
-dialog .nx { display: none; position: absolute; right: 8px; bottom: 8px; padding-top: 1em; color: #d4d4d4; cursor: pointer }
+dialog .nx { display: none; position: absolute; right: 24px; bottom: 8px; padding-top: 1em; color: #000; cursor: pointer }
 dialog .nx::after { content: "\2192" }
 dialog.many .nx { display: block }
 details > div img { cursor: pointer }
@@ -256,7 +259,7 @@ details > div img { cursor: pointer }
 <div>
   <img src="content/painting/une_apne_e_a_deux-480.avif" srcset="content/painting/une_apne_e_a_deux-480.avif 573w" sizes="(max-width:589px) calc(100vw - 16px), 573px" width="561" height="480" style="width:561.4px;padding:30px;box-sizing:border-box" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/dscf1240w-480.avif" srcset="content/painting/dscf1240w-480.avif 843w, content/painting/dscf1240w-720.avif 1265w, content/painting/dscf1240w-960.avif 1687w" sizes="(max-width:859px) calc(100vw - 16px), 843px" width="843" height="480" alt="Painting" loading="lazy" decoding="async">
-  <img src="content/painting/rhino_painting-960.avif" srcset="content/painting/rhino_painting-960.avif 1284w" sizes="(max-width:658px) calc(100vw - 16px), 642px" width="642" height="480" alt="Painting" loading="lazy" decoding="async">
+  <img src="content/painting/rhino_painting-960.avif" srcset="content/painting/rhino_painting-960.avif 1284w" sizes="(max-width:656px) calc(100vw - 16px), 640px" width="640" height="480" alt="Painting" style="width:640px;padding:17px 22px 19px;box-sizing:border-box" loading="lazy" decoding="async">
   <img src="content/painting/img_3031-480.avif" srcset="content/painting/img_3031-480.avif 384w, content/painting/img_3031-720.avif 576w, content/painting/img_3031-960.avif 768w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/img_3032-480.avif" srcset="content/painting/img_3032-480.avif 384w, content/painting/img_3032-720.avif 576w, content/painting/img_3032-960.avif 768w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Painting" loading="lazy" decoding="async">
   <img src="content/painting/img_3582-480.avif" srcset="content/painting/img_3582-480.avif 480w, content/painting/img_3582-720.avif 720w, content/painting/img_3582-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Painting" loading="lazy" decoding="async">
@@ -674,5 +677,13 @@ dialog.addEventListener("close", () => {
 document.querySelectorAll("details").forEach((d) => {
   const r = d.querySelector("div"), upd = () => d.classList.toggle("more", r.scrollLeft + r.clientWidth < r.scrollWidth - 8);
   d.addEventListener("toggle", upd); r.addEventListener("scroll", upd, { passive: true });
+  // Phones: opening a project lower down moves the page up a little, so its photos are fully in view.
+  d.addEventListener("toggle", () => {
+    if (!d.open || !matchMedia("(max-width: 868px)").matches) return;
+    setTimeout(() => {
+      const b = r.getBoundingClientRect().bottom, t = d.getBoundingClientRect().top;
+      if (b > innerHeight - 8) scrollBy({ top: Math.min(b - innerHeight + 24, t - 8), behavior: "smooth" });
+    }, 60);
+  });
 });
 </script>
