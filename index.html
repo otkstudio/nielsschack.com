@@ -40,6 +40,9 @@ dialog[open] { display: flex }
 dialog { height: 100dvh; overflow: hidden; overscroll-behavior: contain }
 html:has(dialog[open]) { overflow: hidden }
 dialog::backdrop { background: #fff }
+/* Full screen is a fixed layer over the page rather than a browser "modal": Safari on computers
+   (26.6) stopped drawing films inside a modal while their sound played. */
+dialog { position: fixed; inset: 0; z-index: 100 }
 dialog video { flex: 1; min-height: 0; width: 100%; object-fit: contain; zoom: 1; cursor: auto }
 /* back sits where the name does, the email where it does on the page */
 dialog button { all: unset; font: inherit; padding-bottom: 1em; align-self: start; cursor: pointer }
@@ -803,7 +806,8 @@ const onScreen = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting && v.closest("details").open && !dialog.open) v.play().catch(() => {}); else v.pause();
 }), { threshold: 0.2 });
 document.querySelectorAll("details video").forEach((v) => onScreen.observe(v));
-const openFull = dialog.showModal.bind(dialog);
+const openFull = () => dialog.show();
+addEventListener("keydown", (e) => { if (e.key === "Escape" && dialog.open) dialog.close(); });
 dialog.showModal = () => { document.querySelectorAll("details video").forEach((v) => v.pause()); openFull(); };
 dialog.addEventListener("close", () => document.querySelectorAll("details[open] video").forEach((v) => {
   const b = v.getBoundingClientRect(); if (b.right > 0 && b.left < innerWidth && b.bottom > 0 && b.top < innerHeight) v.play().catch(() => {});
