@@ -387,6 +387,7 @@ details > div::-webkit-scrollbar { display: none }
   <a href="https://open.spotify.com/artist/3OKemcnj5vE83dE29cd7Ma" target="_blank" rel="noopener"><img src="content/music/niels_schack_albums_chansons_concerts_deezer-480.avif" srcset="content/music/niels_schack_albums_chansons_concerts_deezer-480.avif 480w, content/music/niels_schack_albums_chansons_concerts_deezer-720.avif 720w, content/music/niels_schack_albums_chansons_concerts_deezer-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Music" loading="lazy" decoding="async"></a>
   <img data-cap="||Photographer::Guillaume Lebel" src="content/music/niels_schack_albums_songs_concerts_deezer_3-480.avif" srcset="content/music/niels_schack_albums_songs_concerts_deezer_3-480.avif 480w, content/music/niels_schack_albums_songs_concerts_deezer_3-720.avif 720w, content/music/niels_schack_albums_songs_concerts_deezer_3-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Music" loading="lazy" decoding="async">
   <img data-cap="||Photographer::Lisa Michalik" src="content/music/niels_schack_albums_songs_concerts_deezer-480.avif" srcset="content/music/niels_schack_albums_songs_concerts_deezer-480.avif 480w, content/music/niels_schack_albums_songs_concerts_deezer-720.avif 720w, content/music/niels_schack_albums_songs_concerts_deezer-960.avif 960w" sizes="(max-width:496px) calc(100vw - 16px), 480px" width="480" height="480" alt="Music" loading="lazy" decoding="async">
+  <img src="content/music/niels_schack_car-480.avif" srcset="content/music/niels_schack_car-480.avif 659w, content/music/niels_schack_car-720.avif 989w, content/music/niels_schack_car-812.avif 1115w" sizes="(max-width:675px) calc(100vw - 16px), 659px" width="659" height="480" alt="Music" loading="lazy" decoding="async">
   <video data-cap="“April”||DOP::Colt Morgan|Director &amp; Music::Niels Schack" muted loop playsinline preload="none" poster="content/music/niels_april_horizontal-poster.avif" width="853" height="480" loading="lazy" src="content/row/niels_april_horizontal-row.mp4" data-full="content/music/niels_april_horizontal.mp4" data-sound="content/audio/niels_april_horizontal.m4a"></video>
   <a href="https://open.spotify.com/artist/3OKemcnj5vE83dE29cd7Ma" target="_blank" rel="noopener"><img src="content/music/premiere_skyline_by_niels_schack_robin_watine-480.avif" srcset="content/music/premiere_skyline_by_niels_schack_robin_watine-480.avif 658w, content/music/premiere_skyline_by_niels_schack_robin_watine-720.avif 987w, content/music/premiere_skyline_by_niels_schack_robin_watine-960.avif 1316w" sizes="(max-width:674px) calc(100vw - 16px), 658px" width="658" height="480" alt="Music" loading="lazy" decoding="async"></a>
   <video data-cap="“Maybe blue”||Director::Adryen Barreyat|Music::Niels Schack" muted loop playsinline preload="none" poster="content/music/teaser_insta_2_29_avril_b-poster.avif" width="270" height="480" loading="lazy" src="content/row/teaser_insta_2_29_avril_b-row.mp4" data-full="content/music/teaser_insta_2_29_avril_b.mp4" data-sound="content/audio/teaser_insta_2_29_avril_b.m4a"></video>
@@ -632,7 +633,7 @@ const clip = (v, start, end) => {
 document.querySelectorAll("details video[data-start]").forEach((v) => clip(v, +v.dataset.start, +v.dataset.end));
 if (document.querySelector("details[open]")) films(document.querySelector("details[open]"), (v) => v.play());
 // Phones (868px and narrower): each project's first photo or film fills the screen's width,
-// and the rest of its row takes the same height. Computers keep the 480px rows.
+// and the rest of its row takes the same height. Computers show every row 10% smaller (432px).
 const base = (el) => {
   if (el.matches("a")) el = el.firstElementChild;
   if (el.classList.contains("crop")) return parseFloat(el.style.width) || 341;
@@ -643,7 +644,7 @@ const fit = () => {
   document.querySelectorAll("details > div").forEach((row) => {
     // On phones only, some projects are shown smaller than the others; computers show every project at full size.
     const s = { "Music": 0.85, "JDS Architects": 0.72, "Robert Mendoza": 0.95 }[row.parentElement.querySelector("summary").textContent] || 1;
-    const k = phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) * s : "";
+    const k = phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) * s : 0.9;
     for (const el of row.children) el.style.zoom = k;
   });
 };
@@ -656,7 +657,43 @@ addEventListener("resize", fit);
 const dialog = document.querySelector("dialog"), big = dialog.querySelector("video"), sound = new Audio();
 // The sound does not loop on its own: it follows the picture when the film starts over.
 sound.preload = "auto";
-let drift = 0, fixedAt = 0;
+let drift = 0, fixedAt = 0, ready = "";
+// Each sound is fetched whole into memory before it plays: a sound streamed over the network
+// stalls for a moment whenever it is put back in step with the picture (it has to load again
+// from that point), which was the sound stopping for a second while the film went on.
+// In memory, it starts and catches up instantly. Each one is kept, so a film opens instantly again.
+const kept = new Map();
+const fetchSound = (url) => {
+  if (!kept.has(url)) kept.set(url, fetch(url).then((r) => { if (!r.ok) throw 0; return r.blob(); })
+    .then((b) => URL.createObjectURL(b)).catch(() => { kept.delete(url); return url; }));
+  return kept.get(url);
+};
+// A tenth of a second of silence, played with the tap: phones only let a sound start with a tap,
+// and once it has, the same player may start the real sound by itself when it is ready.
+const hush = (() => {
+  const n = 1600, v = new DataView(new ArrayBuffer(44 + n)), w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([v], { type: "audio/wav" }));
+})();
+const join = () => {
+  if (!ready || big.paused || big.readyState < 3) return;
+  sound.currentTime = big.currentTime; drift = 0; fixedAt = performance.now();
+  sound.play().catch(() => {});
+};
+const loadSound = (url) => {
+  ready = ""; sound.dataset.want = url || ""; sound.pause();
+  if (!url) { sound.removeAttribute("src"); sound.load(); return; }
+  sound.src = hush; sound.play().catch(() => {});
+  fetchSound(url).then((u) => {
+    if (sound.dataset.want !== url) return;
+    sound.src = u;
+    sound.addEventListener("canplay", () => { if (sound.dataset.want === url) { ready = url; join(); } }, { once: true });
+  });
+};
+// Pressing a film starts fetching its sound already, a moment before the click.
+document.querySelectorAll("details video[data-sound]").forEach((v) => v.addEventListener("pointerdown", () => fetchSound(v.dataset.sound), { passive: true }));
 document.querySelectorAll("details video").forEach((v) => v.addEventListener("click", () => {
   // Full screen holds the film's whole project: swipe (or the arrow) for its other films and photos.
   stills = [...v.closest("div").children].map(media).filter(Boolean);
@@ -672,7 +709,7 @@ big.addEventListener("timeupdate", () => {
   // is touched). Its gap to the picture is averaged over a few readings, since Safari reports the
   // time of the sound unevenly, and it is put back in step only when it has really drifted by
   // a tenth of a second, at most once every two seconds, or at once when the film starts over.
-  if (!sound.src || big.paused || big.seeking || sound.seeking) return;
+  if (!ready || big.paused || big.seeking || sound.seeking) return;
   if (sound.ended) { if (big.currentTime < sound.duration - 0.5) { sound.currentTime = big.currentTime; sound.play().catch(() => {}); } return; }
   if (sound.paused) return;
   const d = sound.currentTime - big.currentTime, now = performance.now();
@@ -682,8 +719,8 @@ big.addEventListener("timeupdate", () => {
 // While the film is still loading the sound pauses, and it picks up in step once the film
 // plays: on a phone the first opening loads the film from scratch, and the sound used to
 // race ahead and keep jumping back.
-big.addEventListener("waiting", () => { if (sound.src) sound.pause(); });
-big.addEventListener("playing", () => { if (sound.src) { sound.currentTime = big.currentTime; drift = 0; fixedAt = performance.now(); sound.play().catch(() => {}); } });
+big.addEventListener("waiting", () => { if (ready) sound.pause(); });
+big.addEventListener("playing", join);
 // Once a film plays, Safari is nudged to redraw it, in case it missed the first frame.
 big.addEventListener("playing", () => { big.style.opacity = "0.999"; requestAnimationFrame(() => (big.style.opacity = "")); });
 // Paintings and Photography: a click opens the photo full screen, at its largest size.
@@ -749,12 +786,14 @@ function show(n, fromRow) {
       big.addEventListener("loadedmetadata", () => { big.currentTime = Math.max(0, t - +(m.dataset.offset || 0)); }, { once: true });
       big.play().catch(() => {});
     }, 2500);
-    // The sound starts with the tap (phones only allow it then), then waits for the picture.
-    if (m.dataset.sound) { sound.src = m.dataset.sound; sound.currentTime = t0; sound.play().catch(() => {}); }
-    else { sound.removeAttribute("src"); sound.load(); }
+    // The sound is allowed with the tap, then joins the picture, in step, as soon as it is in memory.
+    loadSound(m.dataset.sound);
+    // The next film's sound is fetched meanwhile, so swiping on is instant too.
+    const next = stills.slice(at + 1).find((s) => s.dataset && s.dataset.sound);
+    if (next) fetchSound(next.dataset.sound);
   } else {
     big.removeAttribute("src"); big.load();
-    sound.removeAttribute("src"); sound.load();
+    loadSound(null);
     const sizes = m.srcset ? m.srcset.split(",").map((c) => c.trim().split(" ")[0]) : [];
     still.src = sizes[sizes.length - 1] || m.src;
     dialog.className = "still" + many;
@@ -797,7 +836,7 @@ document.querySelectorAll("details > div img").forEach((i) => {
 dialog.querySelector("button").addEventListener("click", () => dialog.close());
 dialog.addEventListener("close", () => {
   big.pause(); big.removeAttribute("src"); big.load();
-  sound.pause(); sound.removeAttribute("src"); sound.load();
+  loadSound(null);
   still.removeAttribute("src");
 });
 // Phones: the arrow shows while the open project has more to swipe to, and goes at the last image.
