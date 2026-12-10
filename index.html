@@ -94,8 +94,63 @@ details > div::-webkit-scrollbar { display: none }
   details > div { scroll-snap-type: x mandatory; scroll-padding: 0 8px }
   details > div > * { scroll-snap-align: start }
 }
+/* The way in: a full-window layer over the page, the photos of ME/HOMEPAGE one after another in
+   the middle, in negative and in a random order. The mouse on a photo stops it; a click or a tap
+   on it (or on the name) takes the layer away and shows the projects. */
+#intro { position: fixed; inset: 0; z-index: 200; box-sizing: border-box; margin: 0; padding: 8px; gap: 0; overflow: hidden; align-items: stretch; background: #fff; display: flex; flex-direction: column }
+#intro[hidden] { display: none }
+#intro header { align-self: start; cursor: pointer; line-height: normal }
+#intro header p { margin: 0 }
+#intro main { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0 }
+#intro main img { display: block; height: min(62svh, 720px); max-width: calc(100vw - 16px); object-fit: contain; filter: invert(1); cursor: pointer }
+@media (max-width: 868px) { #intro main img { height: auto; max-height: 62svh; width: calc(100vw - 16px) } }
 </style>
 
+<div id="intro" hidden><header><p>Niels Schack</p><p>Art Director</p></header><main><img alt=""></main></div>
+<script>
+// The photos chosen in ME/HOMEPAGE, as the 720px-tall copies in content/me.
+(() => {
+const intro = document.getElementById("intro");
+// A link straight to a part of the page (#contact…) goes straight there.
+if (location.hash) return;
+const photos = ["37c65489_88ab_4af3_8ce0_3ffd68baade9", "4daa5ad4_09c0_4786_8b57_ce18a930b493", "81a52196_7288_46c1_9c7b_c3290705379b", "c2a5eb58_23d8_49b1_a99c_8e0fed2d5aea", "ec783f16_24b3_43d3_9b48_5605e7be8831", "img_0093", "img_0167", "img_0301", "img_0597", "img_0739", "img_1042", "img_1458", "img_1537", "img_2199", "img_2225", "img_2236", "img_2263", "img_2278", "img_2375", "img_2523", "img_2809", "img_2863", "img_2885", "img_3061", "img_3253", "img_3417", "img_3674", "img_4083", "img_4103", "img_4106", "img_4252", "img_4269", "img_4273", "img_4291", "img_4427", "img_4498", "img_4501", "img_4587", "img_4868", "img_4886", "img_4951", "img_4961", "img_5083", "img_5226", "img_5315", "img_5321", "img_5386", "img_5406", "img_5408", "img_5426", "img_5427", "img_5430", "img_5488", "img_5568", "img_5660", "img_5822", "img_5986", "img_5998", "img_6004", "img_6219", "img_6275", "img_6363", "img_6374", "img_7048", "img_7055", "img_7230", "img_7511", "img_8258", "img_8437", "img_8584", "img_8615", "img_9026", "img_9453", "img_9691", "img_9706"];
+const ms = 240, shown = intro.querySelector("img");
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let order = shuffle(photos.slice()), at = 0, paused = false, timer;
+intro.hidden = false;
+document.documentElement.style.overflow = "hidden";
+// Photos are fetched a few ahead and only shown once drawn; one that has not loaded within
+// 4 seconds is skipped, so a slow file never stops the rest.
+const ready = new Map();
+const fetchAhead = () => {
+  for (let k = 0; k < 6; k++) {
+    const n = order[(at + k) % order.length];
+    if (!ready.has(n)) ready.set(n, new Promise((done) => {
+      const im = new Image();
+      im.onload = () => im.decode().catch(() => {}).then(() => done(im.src));
+      im.onerror = () => done(null);
+      setTimeout(() => done(null), 4000);
+      im.src = "content/me/" + n + "-720.avif";
+    }));
+  }
+};
+const step = async () => {
+  fetchAhead();
+  const src = await ready.get(order[at]);
+  if (intro.hidden) return;
+  if (!src) ready.delete(order[at]);
+  if (src && !paused) shown.src = src;
+  if (!paused) { at++; if (at >= order.length) { at = 0; order = shuffle(order); } }
+  timer = setTimeout(step, ms);
+};
+const enter = () => { intro.hidden = true; clearTimeout(timer); document.documentElement.style.overflow = ""; };
+shown.addEventListener("mouseenter", () => { paused = true; });
+shown.addEventListener("mouseleave", () => { paused = false; });
+shown.addEventListener("click", enter);
+intro.querySelector("header").addEventListener("click", enter);
+step();
+})();
+</script>
 <h1>Niels Schack</h1>
 <p>Art Director</p>
 
