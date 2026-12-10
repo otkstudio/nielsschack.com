@@ -103,7 +103,8 @@ details > div::-webkit-scrollbar { display: none }
 #intro header p { margin: 0 }
 #intro main { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0 }
 #intro main img { display: block; height: min(62svh, 720px); max-width: calc(100vw - 16px); object-fit: contain; filter: invert(1); cursor: pointer }
-@media (max-width: 868px) { #intro main img { height: auto; max-height: 62svh; width: calc(100vw - 16px) } }
+/* On phones every photo is shown in the same upright 3:4 frame; other shapes are cropped to fill it. */
+@media (max-width: 868px) { #intro main img { height: auto; max-height: none; width: min(calc(100vw - 16px), calc(62svh * 3 / 4)); aspect-ratio: 3 / 4; object-fit: cover } }
 </style>
 
 <div id="intro" hidden><header><p>Niels Schack</p><p>Art Director</p></header><main><img alt=""></main></div>
