@@ -17,9 +17,8 @@ a { color: inherit; text-decoration: none }
 main { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0 }
 main img { display: block; height: min(62svh, 720px); max-width: calc(100vw - 16px); object-fit: contain; cursor: pointer }
 @media (max-width: 868px) { main img { height: auto; max-height: 62svh; width: calc(100vw - 16px) } }
-/* With ?neg in the address: every photo in negative; the mouse on it shows it as it really is. */
+/* With ?neg in the address: every photo in negative, paused under the mouse too. */
 .neg main img { filter: invert(1) }
-.neg main img:hover { filter: none }
 </style>
 </head>
 <body>
