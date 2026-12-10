@@ -631,8 +631,8 @@ const fit = () => {
   document.querySelectorAll("details > div").forEach((row) => {
     // On phones only, some projects are shown smaller than the others; computers show every project at full size.
     const s = { "Music": 0.85, "JDS Architects": 0.72, "Robert Mendoza": 0.95 }[row.parentElement.querySelector("summary").textContent] || 1;
-    // Some projects are shown smaller on phones and computers alike.
-    const all = { "Nike Sidequest Magazine": 0.65 }[row.parentElement.querySelector("summary").textContent] || 1;
+    // Nike Sidequest Magazine is shown 35% smaller on phones and 5% smaller on computers.
+    const all = { "Nike Sidequest Magazine": phone ? 0.65 : 0.95 }[row.parentElement.querySelector("summary").textContent] || 1;
     const k = (phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) * s : 0.945) * all;
     for (const el of row.children) el.style.zoom = k;
   });
