@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Niels Schack — home page test</title>
+<link rel="preload" href="content/fonts/jost-300.woff" as="font" type="font/woff" crossorigin>
+<style>
+/* A test of a home page: the <3 photos in the middle of the window, one after another
+   every 0.3 seconds, in a random order. The mouse on the photo stops it; on a phone, a tap. */
+@font-face { font-family: Jost; src: url(content/fonts/jost-300.woff) format("woff"); font-weight: 300; font-display: swap }
+html { font-family: Jost, Futura, sans-serif; font-weight: 300; -webkit-user-select: none; user-select: none }
+body { margin: 8px; height: calc(100svh - 16px); display: flex; flex-direction: column }
+h1, p { font: inherit; margin: 0 }
+a { color: inherit; text-decoration: none }
+main { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0 }
+main img { display: block; height: min(62svh, 720px); max-width: calc(100vw - 16px); object-fit: contain; cursor: default }
+@media (max-width: 868px) { main img { height: auto; max-height: 62svh; width: calc(100vw - 16px) } }
+</style>
+</head>
+<body>
+<a href="/"><h1>Niels Schack</h1><p>Art Director</p></a>
+<main><img alt=""></main>
+<script>
+// For this test, the photos are read from the <3 project kept (hidden) in the home page, so this
+// file stays small; once the folder is edited down, the chosen ones will be listed here instead.
+const ms = +(new URLSearchParams(location.search).get("ms") || 300);
+const shown = document.querySelector("main img");
+// A random order, reshuffled each time it has gone through them all.
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let order = [], at = 0, paused = false;
+// Photos are fetched a few ahead and only shown once decoded, so none flickers in half-drawn.
+const ready = new Map();
+const fetchAhead = () => {
+  for (let k = 0; k < 6; k++) {
+    const n = order[(at + k) % order.length];
+    if (!ready.has(n)) { const im = new Image(); im.src = "content/me/" + n + "-720.avif"; ready.set(n, im.decode().then(() => im.src, () => null)); }
+  }
+};
+const step = async () => {
+  fetchAhead();
+  const src = await ready.get(order[at]);
+  if (src && !paused) shown.src = src;
+  if (!paused) { at++; if (at >= order.length) { at = 0; order = shuffle(order); } }
+  setTimeout(step, ms);
+};
+shown.addEventListener("mouseenter", () => { paused = true; });
+shown.addEventListener("mouseleave", () => { paused = false; });
+shown.addEventListener("touchstart", (e) => { paused = !paused; e.preventDefault(); }, { passive: false });
+fetch("/").then((r) => r.text()).then((html) => {
+  const part = html.slice(html.indexOf("<summary>&lt;3</summary>"));
+  const photos = [...new Set([...part.slice(0, part.indexOf("</details>")).matchAll(/ src="content\/me\/([^"]+)-480\.avif"/g)].map((m) => m[1]))];
+  order = shuffle(photos);
+  step();
+});
+</script>
+</body>
+</html>
