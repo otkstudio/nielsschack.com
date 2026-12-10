@@ -15,9 +15,11 @@ body { margin: 8px; height: calc(100svh - 16px); display: flex; flex-direction: 
 h1, p { font: inherit; margin: 0 }
 a { color: inherit; text-decoration: none }
 main { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0 }
-/* Every photo in the same square, like a record sleeve: as large as the window allows, 720px at most,
-   each photo filling it and cropped to the centre. */
-main img { display: block; width: min(70svh, calc(100vw - 16px), 720px); aspect-ratio: 1 / 1; height: auto; object-fit: cover; cursor: pointer }
+main img { display: block; height: min(62svh, 720px); max-width: calc(100vw - 16px); object-fit: contain; cursor: pointer }
+@media (max-width: 868px) { main img { height: auto; max-height: 62svh; width: calc(100vw - 16px) } }
+/* With ?neg in the address: every photo in negative; the mouse on it shows it as it really is. */
+.neg main img { filter: invert(1) }
+.neg main img:hover { filter: none }
 </style>
 </head>
 <body>
@@ -26,7 +28,8 @@ main img { display: block; width: min(70svh, calc(100vw - 16px), 720px); aspect-
 <script>
 // The photos chosen in ME/HOMEPAGE, as the 720px-tall copies in content/me.
 const photos = ["37c65489_88ab_4af3_8ce0_3ffd68baade9", "4daa5ad4_09c0_4786_8b57_ce18a930b493", "81a52196_7288_46c1_9c7b_c3290705379b", "c2a5eb58_23d8_49b1_a99c_8e0fed2d5aea", "ec783f16_24b3_43d3_9b48_5605e7be8831", "img_0093", "img_0167", "img_0301", "img_0597", "img_0739", "img_1042", "img_1458", "img_1537", "img_2199", "img_2225", "img_2236", "img_2263", "img_2278", "img_2375", "img_2523", "img_2809", "img_2863", "img_2885", "img_3061", "img_3253", "img_3417", "img_3674", "img_4083", "img_4103", "img_4106", "img_4252", "img_4269", "img_4273", "img_4291", "img_4427", "img_4498", "img_4501", "img_4587", "img_4868", "img_4886", "img_4951", "img_4961", "img_5083", "img_5226", "img_5315", "img_5321", "img_5386", "img_5406", "img_5408", "img_5426", "img_5427", "img_5430", "img_5488", "img_5568", "img_5660", "img_5822", "img_5986", "img_5998", "img_6004", "img_6219", "img_6275", "img_6363", "img_6374", "img_7048", "img_7055", "img_7230", "img_7511", "img_8258", "img_8437", "img_8584", "img_8615", "img_9026", "img_9453", "img_9691", "img_9706"];
-const ms = +(new URLSearchParams(location.search).get("ms") || 240);
+const params = new URLSearchParams(location.search), ms = +(params.get("ms") || 240);
+if (params.has("neg")) document.documentElement.classList.add("neg");
 const shown = document.querySelector("main img");
 // A random order, reshuffled each time it has gone through them all.
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
