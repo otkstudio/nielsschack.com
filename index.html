@@ -293,8 +293,9 @@ step();
   <img src="content/sean_serror/photos_serrortest6-480.avif" srcset="content/sean_serror/photos_serrortest6-480.avif 672w, content/sean_serror/photos_serrortest6-720.avif 1008w, content/sean_serror/photos_serrortest6-960.avif 1344w" sizes="(max-width:688px) calc(100vw - 16px), 672px" width="672" height="480" alt="Sean Serror" loading="lazy" decoding="async">
 </div>
 </details>
+<!-- Nike Sidequest Magazine: on the portfolio page only.
 <details name="p">
-<summary>Nike Sidequest Cover</summary>
+<summary>Nike Sidequest Magazine</summary>
 <div>
   <img src="content/nike_sidequest/nike_sidequest_leon_cover-480.avif" srcset="content/nike_sidequest/nike_sidequest_leon_cover-480.avif 349w, content/nike_sidequest/nike_sidequest_leon_cover-720.avif 523w, content/nike_sidequest/nike_sidequest_leon_cover-960.avif 697w" sizes="(max-width:365px) calc(100vw - 16px), 349px" width="349" height="480" alt="Nike Sidequest" loading="lazy" decoding="async">
   <img src="content/nike_sidequest/nike_sidequest_leon_back-480.avif" srcset="content/nike_sidequest/nike_sidequest_leon_back-480.avif 321w, content/nike_sidequest/nike_sidequest_leon_back-720.avif 482w, content/nike_sidequest/nike_sidequest_leon_back-960.avif 611w" sizes="(max-width:337px) calc(100vw - 16px), 321px" width="321" height="480" alt="Nike Sidequest" loading="lazy" decoding="async">
@@ -305,6 +306,7 @@ step();
   <img src="content/nike_sidequest/nike_sidequest_magazines-480.avif" srcset="content/nike_sidequest/nike_sidequest_magazines-480.avif 721w, content/nike_sidequest/nike_sidequest_magazines-720.avif 1024w" sizes="(max-width:737px) calc(100vw - 16px), 721px" width="721" height="480" alt="Nike Sidequest" loading="lazy" decoding="async">
 </div>
 </details>
+-->
 
 <!-- JDS: hidden for now. Delete this line and the closing one below to bring it back.
 <details name="p">
@@ -713,7 +715,7 @@ const fit = () => {
     // On phones only, some projects are shown smaller than the others; computers show every project at full size.
     const s = { "Music": 0.85, "JDS Architects": 0.72, "Robert Mendoza": 0.95 }[row.parentElement.querySelector("summary").textContent] || 1;
     // Some projects are shown smaller on phones and computers alike.
-    const all = { "Nike Sidequest Cover": 0.65 }[row.parentElement.querySelector("summary").textContent] || 1;
+    const all = { "Nike Sidequest Magazine": 0.65 }[row.parentElement.querySelector("summary").textContent] || 1;
     const k = (phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) * s : 0.945) * all;
     for (const el of row.children) el.style.zoom = k;
   });
