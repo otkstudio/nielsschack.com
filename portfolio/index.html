@@ -66,6 +66,8 @@ html p.label { margin: 2.5em 0 0 }
 @media (max-width: 868px) { details[open].more > summary::after { content: "\2192"; float: right; color: #000; font-weight: 300 } }
 /* Computers: the same arrow, light grey, when a row continues past the right edge. */
 @media (min-width: 869px) { details[open].more > summary::after { content: "\2192"; float: right; color: #c9c9c9; font-weight: 300 } }
+/* No blue focus frame around a project name, after a click or the arrow keys. */
+summary:focus, summary:focus-visible { outline: none }
 /* Full screen photos: a light grey arrow at the bottom right shows you can go to the next one. */
 dialog .nx { display: none; position: absolute; right: 24px; bottom: 8px; padding-top: 1em; color: #000; cursor: pointer }
 dialog .nx::after { content: "\2192" }
