@@ -68,6 +68,9 @@ html p.label { margin: 2.5em 0 0 }
 @media (min-width: 869px) { details[open].more > summary::after { content: "\2192"; float: right; color: #c9c9c9; font-weight: 300 } }
 /* No blue focus frame around a project name, after a click or the arrow keys. */
 summary:focus, summary:focus-visible { outline: none }
+/* Test, only with ?hint in the address: under an open project with a film, a light grey line at
+   the right says the film can be played. */
+p.hint { margin: 2px 0 0; text-align: right; color: #c9c9c9; font-weight: 300; line-height: normal }
 /* Full screen photos: a light grey arrow at the bottom right shows you can go to the next one. */
 dialog .nx { display: none; position: absolute; right: 24px; bottom: 8px; padding-top: 1em; color: #000; cursor: pointer }
 dialog .nx::after { content: "\2192" }
@@ -819,6 +822,14 @@ addEventListener("keydown", (e) => {
     stills = [...d.querySelector(":scope > div").children].map(media).filter(Boolean);
     show(0);
   }
+});
+// Test, only with ?hint in the address: the "Click to play" line under projects with a film.
+if (/hint/.test(location.search)) document.querySelectorAll("details").forEach((d) => {
+  const r = d.querySelector(":scope > div");
+  if (!r || !r.querySelector("video")) return;
+  const h = document.createElement("p"); h.className = "hint";
+  h.textContent = matchMedia("(max-width: 868px)").matches ? "Tap to play" : "Click to play";
+  r.after(h);
 });
 // Computers: with a project open on the page, down (or up) opens the next (or previous) project
 // and its row of photos; with none open, down opens the first one.
