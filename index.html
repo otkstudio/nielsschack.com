@@ -846,6 +846,21 @@ addEventListener("keydown", (e) => {
     show(0);
   }
 });
+// Computers: with a project open on the page, down (or up) opens the next (or previous) project
+// and its row of photos; with none open, down opens the first one.
+addEventListener("keydown", (e) => {
+  if (dialog.open || (e.key !== "ArrowDown" && e.key !== "ArrowUp") || e.altKey || e.metaKey || e.ctrlKey) return;
+  const intro = document.getElementById("intro");
+  if (intro && !intro.hidden) return;
+  const all = [...document.querySelectorAll("details")].filter((d) => d.querySelector(":scope > div"));
+  const cur = all.findIndex((d) => d.open);
+  if (cur < 0 && e.key === "ArrowUp") return;
+  const d = all[cur < 0 ? 0 : cur + (e.key === "ArrowDown" ? 1 : -1)];
+  if (!d) return;
+  e.preventDefault();
+  d.open = true;
+  d.querySelector("summary").focus({ preventScroll: true });
+});
 // Every other photo opens full screen too, with its project's films and photos one swipe away
 // (the Music photos that still link to Spotify keep that link).
 document.querySelectorAll("details > div img").forEach((i) => {
