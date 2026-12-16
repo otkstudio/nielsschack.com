@@ -59,8 +59,8 @@ img, video { flex: none }
 /* "Art Director" and the "Personal" label in grey; personal work after a pause. */
 body > p { color: #999 }
 html p.label { margin: 2.5em 0 0 }
-/* Phones: a small grey arrow on the open project's line says the row continues to the right. */
-@media (max-width: 868px) { details[open].more > summary::after { content: "\2192"; float: right; color: #c9c9c9; font-weight: 300 } }
+/* Phones: a small black arrow on the open project's line says the row continues to the right. */
+@media (max-width: 868px) { details[open].more > summary::after { content: "\2192"; float: right; color: #000; font-weight: 300 } }
 /* Full screen photos: a light grey arrow at the bottom right shows you can go to the next one. */
 dialog .nx { display: none; position: absolute; right: 24px; bottom: 8px; padding-top: 1em; color: #000; cursor: pointer }
 dialog .nx::after { content: "\2192" }
