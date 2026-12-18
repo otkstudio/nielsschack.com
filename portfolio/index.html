@@ -367,8 +367,7 @@ step();
 <details name="p">
 <summary>Robert Mendoza</summary>
 <div>
-  <img data-cap="||Art Director::Niels Schack|Photographer::Sarah Meurle" src="content/rob_mendoza/robert_mendoza_smeurle_selects_9-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects_9-480.avif 513w, content/rob_mendoza/robert_mendoza_smeurle_selects_9-720.avif 770w, content/rob_mendoza/robert_mendoza_smeurle_selects_9-960.avif 1026w" sizes="(max-width:529px) calc(100vw - 16px), 513px" width="513" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
-  <img src="content/rob_mendoza/robert_mendoza_smeurle_selects-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects-480.avif 383w, content/rob_mendoza/robert_mendoza_smeurle_selects-720.avif 574w, content/rob_mendoza/robert_mendoza_smeurle_selects-960.avif 765w" sizes="(max-width:399px) calc(100vw - 16px), 383px" width="383" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
+  <img data-cap="||Art Director::Niels Schack|Photographer::Sarah Meurle" src="content/rob_mendoza/robert_mendoza_smeurle_selects-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects-480.avif 383w, content/rob_mendoza/robert_mendoza_smeurle_selects-720.avif 574w, content/rob_mendoza/robert_mendoza_smeurle_selects-960.avif 765w" sizes="(max-width:399px) calc(100vw - 16px), 383px" width="383" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
   <img src="content/rob_mendoza/robert_mendoza_smeurle_selects_11-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects_11-480.avif 713w, content/rob_mendoza/robert_mendoza_smeurle_selects_11-720.avif 1070w, content/rob_mendoza/robert_mendoza_smeurle_selects_11-960.avif 1427w" sizes="(max-width:729px) calc(100vw - 16px), 713px" width="713" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
   <img src="content/rob_mendoza/robert_mendoza_smeurle_selects_2-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects_2-480.avif 383w, content/rob_mendoza/robert_mendoza_smeurle_selects_2-720.avif 575w, content/rob_mendoza/robert_mendoza_smeurle_selects_2-960.avif 767w" sizes="(max-width:399px) calc(100vw - 16px), 383px" width="383" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
   <img src="content/rob_mendoza/robert_mendoza_smeurle_selects_4-480.avif" srcset="content/rob_mendoza/robert_mendoza_smeurle_selects_4-480.avif 384w, content/rob_mendoza/robert_mendoza_smeurle_selects_4-720.avif 575w, content/rob_mendoza/robert_mendoza_smeurle_selects_4-960.avif 767w" sizes="(max-width:400px) calc(100vw - 16px), 384px" width="384" height="480" alt="Robert Mendoza" loading="lazy" decoding="async">
@@ -708,7 +707,7 @@ const fit = () => {
   const phone = matchMedia("(max-width: 868px)").matches;
   document.querySelectorAll("details > div").forEach((row) => {
     // On phones only, some projects are shown smaller than the others; computers show every project at full size.
-    const s = { "Music": 0.85, "JDS Architects": 0.72, "Robert Mendoza": 0.95 }[row.parentElement.querySelector("summary").textContent] || 1;
+    const s = { "Music": 0.85, "JDS Architects": 0.72, "Robert Mendoza": 0.71 }[row.parentElement.querySelector("summary").textContent] || 1;
     // Nike Sidequest Magazine is shown 35% smaller on phones; on computers it is about the size of the other projects.
     const all = { "Nike Sidequest Magazine": phone ? 0.65 : 0.99 }[row.parentElement.querySelector("summary").textContent] || 1;
     const k = (phone ? (document.documentElement.clientWidth - 16) / base(row.firstElementChild) * s : 0.945) * all;
