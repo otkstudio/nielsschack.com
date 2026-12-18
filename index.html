@@ -65,6 +65,7 @@ html p.label { margin: 2.5em 0 0 }
 @media (min-width: 869px) { details[open].more > summary::after { content: "\2192"; float: right; color: #c9c9c9; font-weight: 300 } }
 /* No blue focus frame around a project name, after a click or the arrow keys. */
 summary:focus, summary:focus-visible { outline: none }
+body > h1, body > h1 + p { cursor: pointer }
 /* Full screen photos: a light grey arrow at the bottom right shows you can go to the next one. */
 dialog .nx { display: none; position: absolute; right: 24px; bottom: 8px; padding-top: 1em; color: #000; cursor: pointer }
 dialog .nx::after { content: "\2192" }
@@ -847,6 +848,12 @@ addEventListener("keydown", (e) => {
     show(0);
   }
 });
+// A click or a tap on the name (or "Art Director") closes every project and goes back to the
+// top, as when the page first opens.
+document.querySelectorAll("body > h1, body > h1 + p").forEach((el) => el.addEventListener("click", () => {
+  document.querySelectorAll("details[open]").forEach((d) => { d.open = false; });
+  scrollTo({ top: 0, behavior: "smooth" });
+}));
 // Computers: with a project open on the page, down (or up) opens the next (or previous) project
 // and its row of photos; with none open, down opens the first one.
 addEventListener("keydown", (e) => {
